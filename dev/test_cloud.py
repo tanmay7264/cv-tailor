@@ -43,7 +43,7 @@ try:
         pg.click('#suDemo'); pg.click('#setupSave'); pg.wait_for_selector('#app:not([hidden])', timeout=15000)
         d = dump(); prof = d['book']['Profiles']
         check(len(prof) == 2 and prof[1][0] == 'student1@college.edu' and 'Alex Morgan' in ''.join(map(str, prof[1][7:])), 'profile saved to the Sheet')
-        check(d['book']['Users'][1][0] == 'student1@college.edu', 'user row created')
+        check(d['book']['Users'][1][0] == 'student1@college.edu', 'user row created right under the header (even with checkbox rows below)')
         pg.check('input[name="tpl"][value="classic"]'); pg.click('#exampleJd'); pg.click('#go')
         pg.wait_for_selector('#evBox:not([hidden])', timeout=30000); pg.click('#evSkip')
         pg.wait_for_selector('#planBox:not([hidden])', timeout=60000)
@@ -91,6 +91,7 @@ try:
         pg5.click('#suDelAcct'); pg5.click('#suDelAcct'); pg5.wait_for_selector('#login:not([hidden])', timeout=15000)
         d = dump()
         check(not any('student1@college.edu' in json.dumps(v) for k, v in d['book'].items() if k != 'Log'), 'delete my data removes the user, profile and CVs')
+        check(len(d['book']['Log']) > 1 and all(r and r[0] != '' for r in d['book']['Log'][1:]), 'log rows are contiguous')
         pg5.screenshot(path=str(R / 'shot_login.png'))
         b.close()
 finally:

@@ -99,7 +99,7 @@ function me_(user) {
       rec = sh.getRange(row, 1, 1, SHEETS.Users.length).getValues()[0];
     } else {
       rec = [user.email, user.name, user.picture, now, now, admin, '', 'active', 0];
-      sh.appendRow(rec);
+      append_(sh, rec);
       log_(user.email, 'signup', '');
     }
   });
@@ -130,7 +130,7 @@ function saveProfile_(user, profile) {
   const sh = sheet_('Profiles');
   withLock_(() => {
     let row = findRow_(sh, 1, user.email);
-    if (!row) { sh.appendRow([user.email]); row = sh.getLastRow(); }
+    if (!row) row = append_(sh, [user.email]);
     sh.getRange(row, 1, 1, DATA_COL.Profiles - 1).setValues([[user.email, new Date(), pe.name || '', pe.headline || '', pe.phone || '', pe.location || '', d.template || '']]);
     writeData_(sh, row, DATA_COL.Profiles, s);
   });
@@ -164,7 +164,7 @@ function saveCV_(user, id, rec) {
   withLock_(() => {
     let row = findRow_(sh, 1, id);
     if (row && sh.getRange(row, 2).getValue() !== user.email) throw err_('forbidden');
-    if (!row) { sh.appendRow([id]); row = sh.getLastRow(); isNew = true; }
+    if (!row) { row = append_(sh, [id]); isNew = true; }
     sh.getRange(row, 1, 1, DATA_COL.CVs - 1).setValues([[id, user.email, new Date(rec.createdAt || Date.now()), new Date(rec.updatedAt || Date.now()),
       String(rec.title || '').slice(0, 200), String(rec.company || '').slice(0, 200), String(rec.role || '').slice(0, 200), rec.tplName || rec.tpl || '', rec.ats == null ? '' : rec.ats]]);
     writeData_(sh, row, DATA_COL.CVs, s);
@@ -261,7 +261,7 @@ function bumpUsage_(email) {
     const sh = sheet_('Usage'), n = sh.getLastRow(), d = today_();
     if (n >= 2) { const v = sh.getRange(2, 1, n - 1, 3).getValues();
       for (let i = 0; i < v.length; i++) if (fmtDate_(v[i][0]) === d && v[i][1] === email) { sh.getRange(i + 2, 3).setValue((Number(v[i][2]) || 0) + 1); return; } }
-    sh.appendRow([d, email, 1]);
+    append_(sh, [d, email, 1]);
   });
 }
 function fmtDate_(v) { return v instanceof Date ? Utilities.formatDate(v, Session.getScriptTimeZone(), 'yyyy-MM-dd') : String(v); }
@@ -275,8 +275,27 @@ function setup() {
     if (sh.getLastRow() === 0) { sh.appendRow(SHEETS[name]); sh.setFrozenRows(1); sh.getRange(1, 1, 1, SHEETS[name].length).setFontWeight('bold'); }
   });
   const def = ss.getSheetByName('Sheet1'); if (def && def.getLastRow() === 0 && ss.getSheets().length > 1) ss.deleteSheet(def);
-  sheet_('Users').getRange('F2:F').insertCheckboxes();
   return 'Sheets ready. Now set GOOGLE_CLIENT_ID (and optionally AI_PROVIDER, AI_MODEL, AI_KEY, DAILY_CAP, ADMIN_EMAILS) in Project Settings → Script Properties, then Deploy → New deployment → Web app.';
+}
+/* append after the last row with something in column A (formatting or validation further down doesn't count) */
+function append_(sh, values) {
+  const n = sh.getLastRow(); let last = 1;
+  if (n > 1) { const a = sh.getRange(2, 1, n - 1, 1).getValues(); for (let i = a.length - 1; i >= 0; i--) if (a[i][0] !== '' && a[i][0] !== null) { last = i + 2; break; } }
+  const row = last + 1;
+  if (sh.getMaxRows() < row) sh.insertRowsAfter(sh.getMaxRows(), row - sh.getMaxRows());
+  sh.getRange(row, 1, 1, values.length).setValues([values]);
+  return row;
+}
+/* one-off tidy-up: removes checkbox validation and moves rows written far down back under the header */
+function repair() {
+  Object.keys(SHEETS).forEach(name => {
+    const sh = sheet_(name), n = sh.getLastRow(), w = Math.max(sh.getLastColumn(), 1);
+    if (n < 2) return;
+    const v = sh.getRange(2, 1, n - 1, w).getValues().filter(r => r[0] !== '' && r[0] !== null);
+    sh.getRange(2, 1, n - 1, w).clearDataValidations().clearContent();
+    if (v.length) sh.getRange(2, 1, v.length, w).setValues(v);
+  });
+  return 'Repaired';
 }
 function sheet_(name) { const sh = SpreadsheetApp.getActive().getSheetByName(name); if (!sh) throw err_('run_setup_first'); return sh; }
 function findRow_(sh, col, value) {
@@ -301,6 +320,6 @@ function admins_() { return String(prop_('ADMIN_EMAILS') || '').toLowerCase().sp
 function prop_(k) { return PropertiesService.getScriptProperties().getProperty(k); }
 function sha_(s) { return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, s).map(b => ((b + 256) % 256).toString(16).padStart(2, '0')).join(''); }
 function withLock_(fn) { const l = LockService.getScriptLock(); l.waitLock(20000); try { return fn(); } finally { l.releaseLock(); } }
-function log_(email, action, detail) { try { sheet_('Log').appendRow([new Date(), email, action, detail]); } catch (e) {} }
+function log_(email, action, detail) { try { append_(sheet_('Log'), [new Date(), email, action, detail]); } catch (e) {} }
 function err_(code, message) { const e = new Error(message || code); e.code = code; return e; }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }

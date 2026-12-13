@@ -7,12 +7,14 @@ class Range { constructor(sh, r, c, h, w) { Object.assign(this, { sh, r, c, h, w
   setValues(v) { v.forEach((row, i) => row.forEach((x, j) => this.sh.set(this.r + i, this.c + j, x))); return this; }
   getValue() { return this.sh.get(this.r, this.c); } setValue(x) { this.sh.set(this.r, this.c, x); return this; }
   setFontWeight() { return this; } insertCheckboxes() { return this; }
+  clearDataValidations() { return this; } clearContent() { for (let i = 0; i < this.h; i++) for (let j = 0; j < this.w; j++) { const row = this.sh.rows[this.r + i - 1]; if (row && row.length >= this.c + j) row[this.c + j - 1] = ''; } while (this.sh.rows.length && this.sh.rows[this.sh.rows.length - 1].every(x => x === '')) this.sh.rows.pop(); return this; }
   createTextFinder(t) { const self = this; return { matchEntireCell() { return this; }, findNext() {
     for (let i = 0; i < self.h; i++) for (let j = 0; j < self.w; j++) if (String(self.sh.get(self.r + i, self.c + j)) === t) return { getRow: () => self.r + i }; return null; } }; } }
 class Sheet { constructor(name) { this.name = name; this.rows = []; this.maxCols = 26; }
   get(r, c) { const row = this.rows[r - 1] || []; const v = row[c - 1]; return v === undefined ? '' : v; }
   set(r, c, x) { while (this.rows.length < r) this.rows.push([]); const row = this.rows[r - 1]; while (row.length < c) row.push(''); row[c - 1] = (typeof x === 'string' && x[0] === "'") ? x.slice(1) : x; if (c > this.maxCols) throw new Error('column out of range ' + c); }
   getLastRow() { return this.rows.length; } getLastColumn() { return Math.max(0, ...this.rows.map(r => { let n = r.length; while (n && r[n - 1] === '') n--; return n; })); }
+  getMaxRows() { return Math.max(1000, this.rows.length); } insertRowsAfter() {}
   getMaxColumns() { return this.maxCols; } insertColumnsAfter(a, n) { this.maxCols += n; }
   getRange(a, b, h, w) { if (typeof a === 'string') return new Range(this, 2, 6, 1, 1); return new Range(this, a, b, h || 1, w || 1); }
   appendRow(v) { this.rows.push([]); v.forEach((x, j) => this.set(this.rows.length, j + 1, x)); }
@@ -44,6 +46,8 @@ const ctx = {
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'backend', 'Code.gs'), 'utf8'), ctx);
 vm.runInContext('setup()', ctx);
+// reproduce real Sheets: checkbox cells (FALSE) down to row 1000 in Users!F make getLastRow() = 1000
+for (let r = 2; r <= 1000; r++) book.Users.set(r, 6, false);
 http.createServer((req, res) => {
   const cors = { 'access-control-allow-origin': '*', 'content-type': 'application/json' };
   if (req.method === 'GET' && req.url.startsWith('/__dump')) { res.writeHead(200, cors); return res.end(JSON.stringify({ book: Object.fromEntries(Object.entries(book).map(([k, v]) => [k, v.rows])), aiCalls: ctx.__aiCalls || 0 })); }
