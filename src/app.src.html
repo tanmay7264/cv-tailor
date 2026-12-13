@@ -263,9 +263,13 @@ fieldset.su legend{font-weight:600;padding:0 6px}
       <h2 id="inTitle">Which layout, and for which job?</h2>
 
       <fieldset class="tplpick"><legend>1 · Layout</legend>
-        <label class="tpl"><input type="radio" name="tpl" value="classic"><span><b>Classic</b><span class="mu">One column. The most ATS-friendly.</span></span></label>
-        <label class="tpl"><input type="radio" name="tpl" value="sidebar"><span><b>Sidebar</b><span class="mu">Two columns: contact, education and skills on the left.</span></span></label>
-        <label class="tpl"><input type="radio" name="tpl" value="weschool"><span><b>WeSchool</b><span class="mu">The fixed WeSchool final-placements format.</span></span></label>
+        <label class="tpl"><input type="radio" name="tpl" value="weschool"><span><b>WeSchool CV</b><span class="mu">Campus placements: the fixed WeSchool format.</span></span></label>
+        <label class="tpl"><input type="radio" name="tpl" value="classic"><span><b>Standard CV</b><span class="mu">Off-campus applications: one column, ATS-friendly.</span></span></label>
+        <label class="tpl"><input type="radio" name="tpl" value="sidebar"><span><b>Sidebar CV</b><span class="mu">Two columns (general use).</span></span></label>
+      </fieldset>
+      <fieldset class="tplpick" id="placeBox" hidden><legend>1b · Placement type (WeSchool footer)</legend>
+        <label class="tpl"><input type="radio" name="place" value="final" checked><span><b>Final placement</b><span class="mu" id="placeFinalTxt">Footer: Final Placements 2027</span></span></label>
+        <label class="tpl"><input type="radio" name="place" value="internship"><span><b>Internship</b><span class="mu" id="placeInternTxt">Footer: Summer Placements 2026</span></span></label>
       </fieldset>
 
       <label for="jdText">2 · Job description</label>
@@ -689,7 +693,7 @@ function shade(hex,a){ const h=String(hex||"#3949ab").replace("#",""); const n=p
 function DZ(){ const d=prof().design||{}, pe=prof().person||{};
   if(T&&T.id==="weschool") return {acc:"#6aa84f",bg:"#E4B8F6",dark:"#5B2C83",font:"Serif",cssFont:'CVSerif,"Times New Roman",serif',page:"A4",PW:595.28,PH:841.89,
     qr:d.qr!==false&&!!pe.website?pe.website:"",logo:WS_LOGO,fl:"",fr:"",eduTop:false}; const acc=/^#[0-9a-f]{6}$/i.test(d.accent||"")?d.accent:"#3949ab", letter=d.page==="LETTER";
-  return {acc,bg:tint(acc,0.80),dark:shade(acc,0.25),font:d.font==="garamond"?"Garamond":"Serif",cssFont:d.font==="garamond"?'CVGaramond,Garamond,serif':'CVSerif,"Times New Roman",serif',
+  return {acc,bg:tint(acc,0.80),dark:/^#2212c2$/i.test(acc)?"#1155CC":shade(acc,0.25),font:d.font==="garamond"?"Garamond":"Serif",cssFont:d.font==="garamond"?'CVGaramond,Garamond,serif':'CVSerif,"Times New Roman",serif',
     page:letter?"LETTER":"A4",PW:letter?612:595.28,PH:letter?792:841.89,
     qr:d.qr!==false&&!!pe.website?pe.website:"",logo:/^data:image\/(png|jpe?g);base64,/.test(d.logo||"")?d.logo:"",fl:d.footerLeft||"",fr:d.footerRight||"",eduTop:d.eduPos==="top"}; }
 const httpz=u=>/^(https?:|mailto:|tel:)/.test(u)?u:"https://"+u;
@@ -750,7 +754,7 @@ function makeTemplates(){ const p=prof(), d=DZ(), secs=(p.sections||[]).filter(s
   TPL.sidebar=Object.assign({},base,{id:"sidebar",name:"Sidebar",desc:"two columns, contact and education on the left",BUDGET:400,
     SRANGE:[8.2,11.8],LH:gar?1.0:1.08,SBASE:10,COLX:[165,d.PW-15],CPL:Math.round((gar?100:92)*lw),
     docDef:sideDocDef,renderProof:sideRenderProof});
-  TPL.classic=Object.assign({},base,{id:"classic",name:"Classic",desc:"one column, the most ATS-friendly",BUDGET:430,
+  TPL.classic=Object.assign({},base,{id:"classic",name:"Standard",desc:"one column, the most ATS-friendly (off-campus and general applications)",BUDGET:430,
     SRANGE:[9,12.8],LH:gar?0.9:1.0,SBASE:gar?11:10.5,COLX:[30,d.PW-30],CPL:Math.round((gar?118:108)*lw),
     docDef:classicDocDef,renderProof:classicRenderProof});
   const WP=wsParts();
@@ -914,7 +918,7 @@ async function svOpen(id){
   setTemplate(r.tpl); const radio=document.querySelector(`input[name="tpl"][value="${r.tpl}"]`); if(radio) radio.checked=true;
   $("company").value=r.company||""; $("role").value=r.role||""; $("jdText").value=r.jd||"";
   CV=fixCV(JSON.parse(JSON.stringify(r.cv))); ANALYSIS=JSON.parse(JSON.stringify(r.analysis||{})); PLAN=r.plan||null; if(PLAN) PLAN.tpl=r.tpl; SEL=new Set(r.sel||[]);
-  SVNOTES=r.notes||""; SOURCE=T.BASE+"\n"+SVNOTES+"\n"+CTX; CURID=id;
+  SVNOTES=r.notes||""; SOURCE=T.BASE+"\n"+SVNOTES+"\n"+CTX; CURID=id; setPlacementRadio(CV.placement); syncPlacementBox();
   $("evBox").hidden=true; $("planBox").hidden=true; $("finalBox").hidden=false; $("backPlan").disabled=!PLAN;
   renderAnalysis(); renderScores(); renderProof(); await buildPdf(); renderAts(); renderLists(); unlockStage2();
   st.textContent=`Opened "${r.title}". Edit the proof, then Download or Save changes.`; svRender();
@@ -1165,6 +1169,7 @@ function renderPfit(measuring){
   el.className="ok"; el.innerHTML=`Exactly one page, tightly packed (${r.s}pt text, ${r.room?"1 spare line":"no empty lines"}).${m}`;
 }
 function fixCV(c){
+  if(c.placement!=="internship"&&c.placement!=="final") c.placement=chosenPlacement();
   if(PROFILE){ const h=profileHeader(); ["name","headline","email","phone","linkedin","website","github","location","dob"].forEach(k=>c[k]=h[k]); if(h.education.length) c.education=h.education; if(!(c.languages||[]).length) c.languages=h.languages; }
   c.sections=SECTIONS.map((t,si)=>{const k=t.toUpperCase().replace(/\s+/g,"");
     const x=(c.sections||[]).find(y=>String(y.title||"").toUpperCase().replace(/\s+/g,"")===k)||(c.sections||[])[si]||{};
@@ -1498,7 +1503,10 @@ function classicRenderProof(){
 /* ---------- WeSchool final-placements template: the exact layout of the original (lavender bars, Times New Roman, logo, timeline, footer); content comes from the profile ---------- */
 const WS_LOGO_SVG=__WS_LOGO_SVG__; const WS_LOGO="data:image/svg+xml;base64,"+btoa(WS_LOGO_SVG); /* the WeSchool logo, always top right on this template */
 const WS_LAV="#E4B8F6", WS_LINK="#5B2C83", WS_GREEN="#6aa84f";
-function wsCfg(){ const w=(prof().design||{}).ws||{}; return {exchange:w.exchange!==false,country:String(w.country||"").trim(),ngo:String(w.ngo||"").trim(),year:String(w.year||"2027").trim()}; }
+function wsCfg(){ const w=(prof().design||{}).ws||{}; return {exchange:w.exchange!==false,country:String(w.country||"").trim(),ngo:String(w.ngo||"").trim(),year:String(w.year||"2027").trim(),placement:w.placement==="internship"?"internship":"final"}; }
+/* footer, right side: "Final Placements <year>" or, for internship CVs, "Summer Placements <year - 1>" */
+function wsPlacement(c){ const p=(c&&c.placement)||chosenPlacement(); return p==="internship"?"internship":"final"; }
+function wsFooter(c){ const y=parseInt(wsCfg().year,10)||2027; return wsPlacement(c)==="internship"?"Summer Placements "+(y-1):"Final Placements "+y; }
 function wsParts(){ const w=wsCfg(); const P=[
   {id:"sip",title:"SUMMER INTERNSHIP PROJECT (SIP)",kind:"bullets"},
   {id:"sirp",title:"SUMMER INTERNSHIP RESEARCH PROJECT (SIRP)",kind:"bullets"},
@@ -1518,7 +1526,8 @@ const WS_DESC={
 function wsRules(t){ const pe=prof().person||{}, P=wsParts();
   return `TEMPLATE (FIXED: the WeSchool final-placements CV. Never change the structure, the order, the section titles or the layout; only the content inside changes. The whole CV is set in Times New Roman.)
 Sidebar, top to bottom: contact (DOB, Mobile, Email, LinkedIn, ADDRESS)${pe.website?" · QR code to the portfolio":""} · ACADEMIC PROFILE (timeline, newest first; the fixed rows from the profile) · CORE SKILLS (5–7 bullets, 1–4 words each) · CERTIFICATIONS (3–5 bullets, short names) · LANGUAGES (one bullet) · HOBBIES AND INTERESTS (3–5 short bullets).
-Main column: the name and the programme line with the WeSchool logo, then these sections with these exact titles, in this order. Map the PROFILE FACTS into them by meaning (the profile's own section names may differ); if the profile has no facts for a section, leave its entries empty rather than inventing anything:
+Main column: the name and the programme line with the WeSchool logo, then these sections with these exact titles, in this order. Map the PROFILE FACTS into them by meaning (the profile's own section names may differ); if the profile has no facts for a section, leave its entries empty rather than inventing anything (an empty section is left off the page):
+${wsPlacement(CV)==='internship'?'This CV is for SUMMER INTERNSHIP placements (first-year PGDM): there is usually no SIP or SIRP yet, so those sections stay empty unless the profile has them; lead with work experience, ventures, projects and achievements.\n':'This CV is for FINAL placements.\n'}
 ${P.map((x,i)=>`${i+1}. ${x.title}: ${WS_DESC[x.id]}.`).join("\n")}
 Bold: wrap the lead verb and the one key metric or phrase of each bullet/paragraph in **double asterisks**, sparingly, like the template.
 Page budget: ONE A4 page, about ${t.BUDGET} words of body text across the main column.
@@ -1578,7 +1587,7 @@ function wsDocDef(c,s,lhh=1.08,sb){ c=clean(c); const sMain=s; if(sb!=null) s=sb
     Object.assign(line(MW),{margin:[0,2,0,0]})
   ];
   const arrow=()=>({canvas:[{type:"polyline",closePath:true,color:"#111",lineColor:"#111",lineWidth:0.5,points:[{x:0,y:2},{x:8,y:5.6},{x:0,y:9.2},{x:2.6,y:5.6}]}]});
-  (c.sections||[]).forEach((x,i)=>{ const kind=KINDS[i];
+  (c.sections||[]).forEach((x,i)=>{ const kind=KINDS[i]; if(!(x.entries||[]).length) return;
     main.push({table:{widths:["*","auto"],body:[[{text:x.title||"",bold:true},{text:NODATES.includes(i)?"":(x.dates||""),bold:true,alignment:"right"}]]},
       layout:{fillColor:()=>LAV,hLineWidth:()=>0,vLineWidth:()=>0,paddingLeft:()=>2,paddingRight:()=>4,paddingTop:()=>2.2,paddingBottom:()=>2.2},fontSize:s+0.9,margin:[-2,6,-8,3]});
     let projHead=false;
@@ -1598,7 +1607,7 @@ function wsDocDef(c,s,lhh=1.08,sb){ c=clean(c); const sMain=s; if(sb!=null) s=sb
   });
   return {pageSize:"A4",pageMargins:[18,14,15,28],
     background:()=>({canvas:[{type:"rect",x:14,y:12,w:145,h:805,color:LAV}]}),
-    footer:()=>({columns:[{text:"S P Mandali’s Prin. L. N. Welingkar Institute of Management Development and Research",italics:true},{text:"Final Placements "+w.year,italics:true,alignment:"right",width:"auto"}],font:"Serif",fontSize:10,margin:[30,6,15,0]}),
+    footer:()=>({columns:[{text:"S P Mandali’s Prin. L. N. Welingkar Institute of Management Development and Research",italics:true},{text:wsFooter(c),italics:true,alignment:"right",width:"auto"}],font:"Serif",fontSize:10,margin:[30,6,15,0]}),
     content:[{columns:[{width:SW,stack:side,font:"Serif",fontSize:sideS+0.3,lineHeight:sb!=null?1.08:lhh},{width:"*",stack:main}],columnGap:6}],
     defaultStyle:{font:"Serif",fontSize:s,lineHeight:lhh,color:"#0D0D0D"},
     info:{title:(c.name||"CV")+" – CV",author:c.name||"",creator:"CV Tailor (open source, by __BRAND_NAME__)"}};
@@ -1618,7 +1627,7 @@ function wsRenderProof(){
   <h4>LANGUAGES</h4><ul>${ed("languages",(c.languages||[]).join(", "),"li")}</ul>
   <h4>HOBBIES AND INTERESTS</h4><ul>${(c.hobbies||[]).map((x,i)=>ed(`hobbies.${i}`,x,"li")).join("")}</ul>
   </aside><main class="mn"><div class="hd"><div>${ed("name",c.name,"div","nm")}${ed("headline",c.headline,"div","nm")}</div>${d.logo?`<img src="${d.logo}" alt="WeSchool">`:""}</div>`;
-  sec.forEach((x,i)=>{ const kind=KINDS[i];
+  sec.forEach((x,i)=>{ const kind=KINDS[i]; if(!(x.entries||[]).length) return;
     s+=`<div class="br"><span>${esc(x.title)}</span>${NODATES.includes(i)?"":ed(`sections.${i}.dates`,x.dates)}</div>`;
     const E=(j,f,v,tag="span",cls="")=>ed(`sections.${i}.entries.${j}.${f}`,v,tag,cls);
     let projHead=false;
@@ -1631,7 +1640,7 @@ function wsRenderProof(){
       else { s+=`<div class="ach"><span class="ar"></span><div>${E(j,"label",e.label,"b")}: ${E(j,"text",e.text)}</div></div>`; }
     });
   });
-  s+=`</main><div class="ft"><span>S P Mandali’s Prin. L. N. Welingkar Institute of Management Development and Research</span><span>Final Placements ${esc(w.year)}</span></div></div>`;
+  s+=`</main><div class="ft"><span>S P Mandali’s Prin. L. N. Welingkar Institute of Management Development and Research</span><span>${esc(wsFooter(c))}</span></div></div>`;
   $("proofScale").innerHTML=s; proofVars($("proofScale").firstElementChild); fitProof(); wireProof();
 }
 const getBuf=dd=>new Promise((res,rej)=>{try{pdfMake.createPdf(dd).getBuffer(b=>res(b))}catch(e){rej(e)}});
@@ -2199,7 +2208,7 @@ const blankProfile=()=>({v:1,person:{name:"",headline:"",email:"",phone:"",linke
             {title:"PROJECTS",kind:"ventures",entries:[{org:"",role:"",dates:"",link:"",facts:""}]},
             {title:"AWARDS & ACTIVITIES",kind:"list",entries:[{org:"",role:"",dates:"",link:"",facts:""}]}],
   skills:[],certifications:[],languages:[],interests:[],notes:"",rules:"",cvText:"",
-  design:{template:"classic",font:"garamond",accent:"#2d4fa3",page:"A4",qr:true,logo:"",footerLeft:"",footerRight:"",eduPos:"bottom"}});
+  design:{template:"weschool",font:"garamond",accent:"#2212C2",page:"A4",qr:true,logo:"",footerLeft:"",footerRight:"",eduPos:"bottom"}});
 const DEMO=()=>{ const p=blankProfile(); Object.assign(p.person,{name:"Alex Morgan",headline:"MBA (Marketing), Northfield Business School",email:"alex.morgan@example.com",phone:"+1 555 0100",linkedin:"linkedin.com/in/alex-morgan-example",website:"alexmorgan.example.com",location:"Chicago, IL"});
   p.education=[{degree:"MBA, Marketing",institute:"Northfield Business School",score:"GPA 3.7/4",dates:"2025 – 2027"},{degree:"B.Sc. Computer Science",institute:"Lakeside University",score:"GPA 3.5/4",dates:"2017 – 2021"}];
   p.sections=[{title:"PROFESSIONAL SUMMARY",kind:"para",entries:[{facts:"Product-minded marketer with 3 years as a software engineer and an MBA in marketing; I turn customer research into roadmaps and campaigns."}]},
@@ -2257,15 +2266,18 @@ function renderSetup(){
     <label>Rules the AI must always follow (optional)</label><textarea data-k="rules" rows="3" placeholder="e.g. Always include my case-competition win. Never mention my first job. Spell it 'organisation'.">${esc(p.rules||"")}</textarea></fieldset>
   <fieldset class="su"><legend>Design</legend>
     <div class="row" style="gap:10px;flex-wrap:wrap">
-      <label class="tpl"><input type="radio" name="suTpl" value="classic" ${d.template!=="sidebar"?"checked":""}><span><b>Classic</b><span class="mu">One column, the most ATS-friendly.</span></span></label>
-      <label class="tpl"><input type="radio" name="suTpl" value="sidebar" ${d.template==="sidebar"?"checked":""}><span><b>Sidebar</b><span class="mu">Two columns: contact, education and skills on the left.</span></span></label>
-      <label class="tpl"><input type="radio" name="suTpl" value="weschool" ${d.template==="weschool"?"checked":""}><span><b>WeSchool</b><span class="mu">The fixed WeSchool final-placements format (lavender bars, Times New Roman, footer).</span></span></label></div>
+      <label class="tpl"><input type="radio" name="suTpl" value="weschool" ${d.template==="weschool"?"checked":""}><span><b>WeSchool CV</b><span class="mu">The fixed WeSchool placement format (lavender bars, Times New Roman, institute footer).</span></span></label>
+      <label class="tpl"><input type="radio" name="suTpl" value="classic" ${d.template==="classic"||!d.template?"checked":""}><span><b>Standard CV</b><span class="mu">One column, the most ATS-friendly. For off-campus applications.</span></span></label>
+      <label class="tpl"><input type="radio" name="suTpl" value="sidebar" ${d.template==="sidebar"?"checked":""}><span><b>Sidebar CV</b><span class="mu">Two columns: contact, education and skills on the left.</span></span></label>
+</div>
     <div class="susec" id="suWs"><b>WeSchool layout</b> <span class="mu">Used only by the WeSchool template. Its layout, section order and font never change; font, colour, page size and footer below don't apply to it. The WeSchool logo is built in, top right.</span>
       <div class="sugrid">
         <div><label><input type="checkbox" data-k="design.ws.exchange" ${(d.ws||{}).exchange!==false?"checked":""}> I did an international student exchange</label></div>
         <div><label>Exchange country (section title)</label>${inp("design.ws.country",(d.ws||{}).country,"e.g. Germany")}</div>
         <div><label>Global Citizen Leadership NGO</label>${inp("design.ws.ngo",(d.ws||{}).ngo,"e.g. <NGO name> (NGO)")}</div>
-        <div><label>Final placements year (footer)</label>${inp("design.ws.year",(d.ws||{}).year||"2027","2027")}</div></div></div>
+        <div><label>Final placements year (your batch's last year)</label>${inp("design.ws.year",(d.ws||{}).year||"2027","2027")}</div>
+        <div><label>Usually building CVs for</label><select data-k="design.ws.placement"><option value="final" ${(d.ws||{}).placement!=="internship"?"selected":""}>Final placements</option><option value="internship" ${(d.ws||{}).placement==="internship"?"selected":""}>Summer internship placements</option></select></div></div>
+      <p class="mu" style="font-size:12.5px;margin:4px 0 0">Footer: "Final Placements ${esc((d.ws||{}).year||"2027")}" or, for internship CVs, "Summer Placements ${esc((parseInt((d.ws||{}).year,10)||2027)-1)}". You can switch per CV on the main screen.</p></div>
     <div class="sugrid">
       <div><label>Font</label><select data-k="design.font"><option value="garamond" ${d.font==="garamond"?"selected":""}>Garamond</option><option value="serif" ${d.font!=="garamond"?"selected":""}>Times New Roman</option></select></div>
       <div><label>Accent colour</label><input type="color" data-k="design.accent" value="${esc(/^#[0-9a-f]{6}$/i.test(d.accent||"")?d.accent:"#2d4fa3")}"></div>
@@ -2352,7 +2364,7 @@ function exportProfile(){ const p=readSetup(); const blob=new Blob([JSON.stringi
 function openSetup(focus){ SD=JSON.parse(JSON.stringify(PROFILE||loadProfile()||blankProfile())); renderSetup(); $("setup").hidden=false; $("app").hidden=true; $("setupClose").hidden=!PROFILE;
   setTimeout(()=>{ const el=focus==="ai"?$("su-ai"):$("setup"); el&&el.scrollIntoView({behavior:"smooth",block:"start"}); },50); }
 function closeSetup(){ $("setup").hidden=true; $("app").hidden=false; }
-function applyProfile(){ CTX=buildCTX(PROFILE); makeTemplates(); const r=document.querySelector(`input[name="tpl"][value="${T.id}"]`); if(r) r.checked=true;
+function applyProfile(){ CTX=buildCTX(PROFILE); makeTemplates(); const r=document.querySelector(`input[name="tpl"][value="${T.id}"]`); if(r) r.checked=true; setPlacementRadio(((PROFILE.design||{}).ws||{}).placement); syncPlacementBox();
   $("who").textContent=P_NAME(); }
 $("setupSave").onclick=saveSetup; $("setupExport").onclick=exportProfile; $("setupClose").onclick=closeSetup; $("openSetup").onclick=()=>openSetup();
 
@@ -2360,7 +2372,13 @@ function docDef(c,s,lh,sb){ return T.docDef(c,s,lh,sb); }
 function renderProof(){ const r=T.renderProof(); setProofScale(); return r; }
 const chosenTpl=()=>{ const r=document.querySelector('input[name="tpl"]:checked'); return r?r.value:""; };
 function dlBlob(blob,fn){ const u=URL.createObjectURL(blob), a=document.createElement("a"); a.href=u; a.download=fn; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(u); a.remove(); },1500); }
-document.querySelectorAll('input[name="tpl"]').forEach(r=>r.onchange=()=>{ if(PROFILE) setTemplate(r.value); });
+document.querySelectorAll('input[name="tpl"]').forEach(r=>r.onchange=()=>{ if(PROFILE) setTemplate(r.value); syncPlacementBox(); });
+/* placement type (WeSchool footer): chosen per CV; changing it on a built CV updates the footer straight away */
+const chosenPlacement=()=>{ const r=document.querySelector('input[name="place"]:checked'); return r?r.value:"final"; };
+function setPlacementRadio(v){ const r=document.querySelector(`input[name="place"][value="${v==="internship"?"internship":"final"}"]`); if(r) r.checked=true; }
+function syncPlacementBox(){ const ws=chosenTpl()==="weschool"; $("placeBox").hidden=!ws; if(!PROFILE) return; const y=parseInt(wsCfg().year,10)||2027;
+  $("placeFinalTxt").textContent="Footer: Final Placements "+y; $("placeInternTxt").textContent="Footer: Summer Placements "+(y-1); }
+document.querySelectorAll('input[name="place"]').forEach(r=>r.onchange=async()=>{ if(CV&&T&&T.id==="weschool"&&!$("finalBox").hidden){ CV.placement=r.value; renderProof(); await buildPdf(); $("dlStatus").textContent="Footer updated: "+wsFooter(CV)+"."; } });
 /* ---------- start: load the profile (browser first, then the Claude account store), or run first-time setup ---------- */
 (async()=>{
   if(cloudOn()){ $("openSetup").hidden=true; const s=sessGet(); if(s){ IDT=s.t; await afterLogin(); if(USER) return; } showLogin(); return; }

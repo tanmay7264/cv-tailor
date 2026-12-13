@@ -118,6 +118,18 @@ with sync_playwright() as p:
     for t in ['SUMMER INTERNSHIP PROJECT (SIP)', 'GLOBAL CITIZEN LEADERSHIP |Asha Foundation (NGO)', 'WORK EXPERIENCE PRE, WeSchool', 'RESPONSIBILITIES AND ACHIEVEMENTS', 'ACADEMIC PROFILE', 'HOBBIES AND INTERESTS', 'Final Placements 2027', 'Welingkar Institute']:
         check(''.join(t.split()) in ''.join(info['text'].split()), f'weschool: "{t}" present')
     check('INTERNATIONAL STUDENT EXCHANGE' not in info['text'], 'weschool: exchange section dropped when not done')
+    check(pg.is_visible('#placeBox'), 'weschool: placement type choice shown')
+    pg.check('input[name="place"][value="internship"]')
+    pg.wait_for_function('LASTINFO&&LASTINFO.text.includes("Summer Placements")', timeout=60000)
+    t2 = pg.evaluate('LASTINFO.text'); 
+    check('Summer Placements 2026' in t2 and 'Final Placements' not in t2 and pg.evaluate('CV.placement') == 'internship', 'weschool: Internship switches the footer to "Summer Placements 2026"')
+    check(pg.evaluate('LASTINFO.pages') == 1, 'weschool: still one page after switching')
+    pg.locator('#proofScale').screenshot(path=str(R / 'shot_weschool_intern.png'))
+    pg.check('input[name="place"][value="final"]')
+    pg.wait_for_function('LASTINFO&&LASTINFO.text.includes("Final Placements 2027")', timeout=60000)
+    check(True, 'weschool: Final placement switches it back')
+    pg.check('input[name="tpl"][value="classic"]'); check(pg.is_hidden('#placeBox'), 'placement choice hidden for the Standard CV')
+    check('Standard CV' in pg.inner_text('.tplpick') and 'WeSchool CV' in pg.inner_text('.tplpick'), 'WeSchool CV and Standard CV offered')
     check(not info['miss'], 'weschool: every approved item is in the final CV')
     pg.locator('#proofScale').screenshot(path=str(R / 'shot_weschool.png'))
     buf = pg.evaluate('Array.from(new Uint8Array(PDFBUF))'); (R / 'out_weschool.pdf').write_bytes(bytes(buf))

@@ -36,7 +36,7 @@ The first time you open the page, a setup screen asks for:
 | **Education** | Degree, institute, grade and dates, newest first. These rows are copied onto every CV exactly. |
 | **CV sections** | Your own sections, in your own order. Each one has a layout: bullets per role, paragraph, projects/ventures, "Label: text" achievements, or a plain list. Write facts one per line, with real numbers. |
 | **Skills and more** | Skills, certifications, languages and interests. There's also a box for any other true facts, and one for rules the AI must always follow. |
-| **Design** | *Classic* (one column, the most ATS-friendly), *Sidebar* (two columns) or *WeSchool* (the fixed WeSchool final-placements format, see below), font (Garamond or Times New Roman), accent colour, A4 or US Letter, QR code, logo, footer text and where education goes. |
+| **Design** | *WeSchool CV* (the fixed WeSchool placement format, see below), *Standard CV* (one column, the most ATS-friendly, for off-campus applications) or *Sidebar CV* (two columns), font (Garamond or Times New Roman), accent colour, A4 or US Letter, QR code, logo, footer text and where education goes. |
 
 You can change all of this later under **Profile & settings**.
 
@@ -44,7 +44,7 @@ You can change all of this later under **Profile & settings**.
 
 For WeSchool (Welingkar) PGDM students, the WeSchool layout reproduces the final-placements CV exactly. Its layout never changes:
 
-- **Look:** lavender section bars, Times New Roman throughout, the institute footer with "Final Placements <year>", one A4 page.
+- **Look:** lavender section bars, Times New Roman throughout, one A4 page, and the institute footer. For each CV the student picks **Final placement** (footer "Final Placements 2027") or **Internship** (footer "Summer Placements 2026"); the year comes from their batch. Sections with nothing in them, like SIP on a first-year internship CV, are left off.
 - **Sidebar:** DOB, Mobile, Email, LinkedIn and ADDRESS, then a QR code to your portfolio, the ACADEMIC PROFILE timeline, CORE SKILLS, CERTIFICATIONS, LANGUAGES and HOBBIES AND INTERESTS.
 - **Main sections, always in this order:** SUMMER INTERNSHIP PROJECT (SIP) · SUMMER INTERNSHIP RESEARCH PROJECT (SIRP) · INTERNATIONAL STUDENT EXCHANGE, <COUNTRY> (only if you did one) · GLOBAL CITIZEN LEADERSHIP |<NGO> · WORK EXPERIENCE PRE, WeSchool · ENTREPRENEURIAL VENTURE & PROJECTS · RESPONSIBILITIES AND ACHIEVEMENTS.
 
