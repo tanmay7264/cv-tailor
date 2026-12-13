@@ -91,10 +91,38 @@ with sync_playwright() as p:
         check(any(s.endswith('.pdf') for s in pg.evaluate('window.__saved||[]')), f'{tpl}: download works')
         # save the PDF for inspection
         buf = pg.evaluate('Array.from(new Uint8Array(PDFBUF))'); (R / f'out_{tpl}.pdf').write_bytes(bytes(buf))
+    # WeSchool template with a fictional WeSchool student profile
+    pg.evaluate("""()=>{ const c=document.createElement('canvas'); c.width=236; c.height=80; const x=c.getContext('2d'); x.fillStyle='#6b2fa0'; x.fillRect(0,0,236,80); x.fillStyle='#fff'; x.font='bold 30px serif'; x.fillText('LOGO',70,52);
+      const p=DEMO(); p.person.headline='PGDM E-Business 2025-2027'; p.person.dob='01/01/2001'; p.person.location='Mumbai, Maharashtra';
+      p.education=[{degree:'PGDM E-Business',institute:'WeSchool, Mumbai',score:'8.1 CGPA',dates:'2025 – 2027'},{degree:'B.Com',institute:'Mumbai University',score:'7.6 CGPA',dates:'2020 – 2023'},{degree:'HSC',institute:'',score:'85%',dates:'2020'}];
+      p.sections=[{title:'SUMMER INTERNSHIP PROJECT (SIP)',kind:'bullets',entries:[{org:'Harbor Foods, Mumbai',role:'Marketing Intern',dates:'Apr – Jun 2026',facts:'Ran a customer survey of 420 shoppers and presented 3 segment personas\\nBuilt a 90-day go-to-market plan for a new snack line'}]},
+        {title:'SUMMER INTERNSHIP RESEARCH PROJECT (SIRP)',kind:'bullets',entries:[{org:'',role:'Quick-commerce adoption in Tier-2 cities',dates:'May – Jun 2026',facts:'Surveyed 210 respondents across 4 cities on quick-commerce usage'}]},
+        {title:'GLOBAL CITIZEN LEADERSHIP |Asha Foundation (NGO)',kind:'para',entries:[{facts:'Taught digital literacy to 60 students over 12 weekend sessions.'}]},
+        {title:'WORK EXPERIENCE PRE, WeSchool',kind:'bullets',entries:[{org:'Brightline Software, Pune',role:'Analyst',dates:'24 Months',facts:'Cut report turnaround by 30% by automating SQL dashboards\\nReduced defects by 40% with regression tests'}]},
+        {title:'ENTREPRENEURIAL VENTURE & PROJECTS',kind:'ventures',entries:[{org:'Campus Swap',role:'Student marketplace',link:'campusswap.example.com',facts:'Peer-to-peer textbook marketplace used by 600+ students'}]},
+        {title:'RESPONSIBILITIES AND ACHIEVEMENTS',kind:'achieve',entries:[{org:'Case competition',facts:'Winner, Northfield Case Challenge 2026 (out of 48 teams)'}]}];
+      p.design=Object.assign(p.design,{template:'weschool',logo:c.toDataURL('image/png'),ws:{exchange:false,ngo:'Asha Foundation (NGO)',year:'2027'}});
+      PROFILE=p; lsSet(PK,p); applyProfile(); }""")
+    tpl = 'weschool'
+    pg.check('input[name="tpl"][value="weschool"]')
+    pg.click('#exampleJd'); pg.click('#go')
+    pg.wait_for_selector('#evBox:not([hidden])', timeout=30000); pg.click('#evSkip')
+    pg.wait_for_selector('#planBox:not([hidden])', timeout=60000)
+    pg.wait_for_function('!document.querySelector("#proc")||document.querySelector("#proc").hidden||getComputedStyle(document.querySelector("#proc")).display==="none"', timeout=60000)
+    pg.click('#approve'); pg.wait_for_selector('#finalBox:not([hidden])', timeout=90000)
+    pg.wait_for_function('LASTINFO&&LASTINFO.pages&&T.id==="weschool"', timeout=90000); pg.wait_for_timeout(1500)
+    info = pg.evaluate('({pages:LASTINFO.pages,text:LASTINFO.text,miss:missingApproved(),secs:SECTIONS})')
+    check(info['pages'] == 1, 'weschool: exactly one page')
+    for t in ['SUMMER INTERNSHIP PROJECT (SIP)', 'GLOBAL CITIZEN LEADERSHIP |Asha Foundation (NGO)', 'WORK EXPERIENCE PRE, WeSchool', 'RESPONSIBILITIES AND ACHIEVEMENTS', 'ACADEMIC PROFILE', 'HOBBIES AND INTERESTS', 'Final Placements 2027', 'Welingkar Institute']:
+        check(''.join(t.split()) in ''.join(info['text'].split()), f'weschool: "{t}" present')
+    check('INTERNATIONAL STUDENT EXCHANGE' not in info['text'], 'weschool: exchange section dropped when not done')
+    check(not info['miss'], 'weschool: every approved item is in the final CV')
+    pg.locator('#proofScale').screenshot(path=str(R / 'shot_weschool.png'))
+    buf = pg.evaluate('Array.from(new Uint8Array(PDFBUF))'); (R / 'out_weschool.pdf').write_bytes(bytes(buf))
     rows = pg.evaluate('SVROWS.length'); check(rows >= 2, f'saved CVs listed ({rows})')
     check(not pg.evaluate('window.__unknown||[]'), 'no unexpected AI prompts: ' + str(pg.evaluate('window.__unknown||[]')))
     calls = '\n'.join(pg.evaluate('window.__calls'))
-    for bad in ['Tanmay', 'WeSchool', 'Apexon', 'Bamberg', 'BatchMates']:
+    for bad in ['Tanmay', 'Apexon', 'Bamberg', 'BatchMates', 'Lonavala', 'Vatsalya']:
         check(bad not in calls, f'no "{bad}" in any AI prompt')
     check(not errs, 'no page errors ' + str(errs[:3]))
     # outside Claude: setup asks for a key

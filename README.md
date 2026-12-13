@@ -36,9 +36,19 @@ The first time you open the page, a setup screen asks for:
 | **Education** | Degree, institute, grade and dates, newest first. These rows are copied onto every CV exactly. |
 | **CV sections** | Your own sections, in your own order. Each one has a layout: bullets per role, paragraph, projects/ventures, "Label: text" achievements, or a plain list. Write facts one per line, with real numbers. |
 | **Skills and more** | Skills, certifications, languages and interests. There's also a box for any other true facts, and one for rules the AI must always follow. |
-| **Design** | *Classic* (one column, the most ATS-friendly) or *Sidebar* (two columns), font (Garamond or Times New Roman), accent colour, A4 or US Letter, QR code, logo, footer text and where education goes. |
+| **Design** | *Classic* (one column, the most ATS-friendly), *Sidebar* (two columns) or *WeSchool* (the fixed WeSchool final-placements format, see below), font (Garamond or Times New Roman), accent colour, A4 or US Letter, QR code, logo, footer text and where education goes. |
 
 You can change all of this later under **Profile & settings**.
+
+### WeSchool template
+
+For WeSchool (Welingkar) PGDM students, the WeSchool layout reproduces the final-placements CV exactly. Its layout never changes:
+
+- **Look:** lavender section bars, Times New Roman throughout, the institute footer with "Final Placements <year>", one A4 page.
+- **Sidebar:** DOB, Mobile, Email, LinkedIn and ADDRESS, then a QR code to your portfolio, the ACADEMIC PROFILE timeline, CORE SKILLS, CERTIFICATIONS, LANGUAGES and HOBBIES AND INTERESTS.
+- **Main sections, always in this order:** SUMMER INTERNSHIP PROJECT (SIP) · SUMMER INTERNSHIP RESEARCH PROJECT (SIRP) · INTERNATIONAL STUDENT EXCHANGE, <COUNTRY> (only if you did one) · GLOBAL CITIZEN LEADERSHIP |<NGO> · WORK EXPERIENCE PRE, WeSchool · ENTREPRENEURIAL VENTURE & PROJECTS · RESPONSIBILITIES AND ACHIEVEMENTS.
+
+In setup you only enter your exchange country, your GCL NGO and your placements year. You also upload the WeSchool logo yourself, because the institute's logo isn't shipped in this repo. The AI then maps your profile facts into these fixed sections.
 
 ## AI providers
 

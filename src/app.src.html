@@ -188,6 +188,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .cvs ul{margin:0 0 2pt;padding-left:14pt}.cvs .pa{margin:0 0 2pt}
 .cv .ft{position:absolute;left:30pt;right:15pt;bottom:8pt;display:flex;justify-content:space-between;font-style:italic;font-size:calc(var(--k,1)*10pt)}
 .sbchips{display:flex;flex-wrap:wrap;gap:6px}
+.cv.ws .sdbg{height:805pt;bottom:auto}.cv.ws .ft{top:820pt;bottom:auto}
+.cv.ws .hd .nm{font-size:calc(var(--k,1)*14.6pt)}.cv.ws .hd img{width:118pt;max-width:none;max-height:none}
+.cv.ws .ac{grid-template-columns:26pt 12pt 1fr}.cv.ws .ac .yr{font-size:calc(var(--k,1)*12pt)}
 .cvs .ftc{position:absolute;left:30pt;right:30pt;bottom:8pt;display:flex;justify-content:space-between;font-style:italic;font-size:calc(var(--k,1)*10pt)}
 .brand{font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:var(--panel)}.brand b{color:var(--accent)}
 .brandfoot{text-align:center;font-size:12.5px;color:var(--muted);padding:6px 0 0}.brandfoot a{color:var(--accent)}
@@ -250,6 +253,7 @@ fieldset.su legend{font-weight:600;padding:0 6px}
       <fieldset class="tplpick"><legend>1 · Layout</legend>
         <label class="tpl"><input type="radio" name="tpl" value="classic"><span><b>Classic</b><span class="mu">One column. The most ATS-friendly.</span></span></label>
         <label class="tpl"><input type="radio" name="tpl" value="sidebar"><span><b>Sidebar</b><span class="mu">Two columns: contact, education and skills on the left.</span></span></label>
+        <label class="tpl"><input type="radio" name="tpl" value="weschool"><span><b>WeSchool</b><span class="mu">The fixed WeSchool final-placements format.</span></span></label>
       </fieldset>
 
       <label for="jdText">2 · Job description</label>
@@ -668,7 +672,9 @@ function buildBase(p){ p=p||prof(); if(String(p.cvText||"").trim().length>300) r
 /* design tokens from the profile */
 function tint(hex,a){ const h=String(hex||"#3949ab").replace("#",""); const n=parseInt(h.length===3?h.split("").map(x=>x+x).join(""):h,16)||0x3949ab; const f=x=>Math.round(x+(255-x)*a); return "#"+[n>>16&255,n>>8&255,n&255].map(f).map(x=>x.toString(16).padStart(2,"0")).join(""); }
 function shade(hex,a){ const h=String(hex||"#3949ab").replace("#",""); const n=parseInt(h.length===3?h.split("").map(x=>x+x).join(""):h,16)||0x3949ab; const f=x=>Math.round(x*(1-a)); return "#"+[n>>16&255,n>>8&255,n&255].map(f).map(x=>x.toString(16).padStart(2,"0")).join(""); }
-function DZ(){ const d=prof().design||{}, pe=prof().person||{}; const acc=/^#[0-9a-f]{6}$/i.test(d.accent||"")?d.accent:"#3949ab", letter=d.page==="LETTER";
+function DZ(){ const d=prof().design||{}, pe=prof().person||{};
+  if(T&&T.id==="weschool") return {acc:"#6aa84f",bg:"#E4B8F6",dark:"#5B2C83",font:"Serif",cssFont:'CVSerif,"Times New Roman",serif',page:"A4",PW:595.28,PH:841.89,
+    qr:d.qr!==false&&!!pe.website?pe.website:"",logo:/^data:image\/(png|jpe?g);base64,/.test(d.logo||"")?d.logo:"",fl:"",fr:"",eduTop:false}; const acc=/^#[0-9a-f]{6}$/i.test(d.accent||"")?d.accent:"#3949ab", letter=d.page==="LETTER";
   return {acc,bg:tint(acc,0.80),dark:shade(acc,0.25),font:d.font==="garamond"?"Garamond":"Serif",cssFont:d.font==="garamond"?'CVGaramond,Garamond,serif':'CVSerif,"Times New Roman",serif',
     page:letter?"LETTER":"A4",PW:letter?612:595.28,PH:letter?792:841.89,
     qr:d.qr!==false&&!!pe.website?pe.website:"",logo:/^data:image\/(png|jpe?g);base64,/.test(d.logo||"")?d.logo:"",fl:d.footerLeft||"",fr:d.footerRight||"",eduTop:d.eduPos==="top"}; }
@@ -733,8 +739,15 @@ function makeTemplates(){ const p=prof(), d=DZ(), secs=(p.sections||[]).filter(s
   TPL.classic=Object.assign({},base,{id:"classic",name:"Classic",desc:"one column, the most ATS-friendly",BUDGET:430,
     SRANGE:[9,12.8],LH:gar?0.9:1.0,SBASE:gar?11:10.5,COLX:[30,d.PW-30],CPL:Math.round((gar?118:108)*lw),
     docDef:classicDocDef,renderProof:classicRenderProof});
+  const WP=wsParts();
+  TPL.weschool=Object.assign({},base,{id:"weschool",name:"WeSchool",desc:"WeSchool final-placements format (fixed)",BUDGET:400,
+    SECTIONS:WP.map(x=>x.title),KINDS:WP.map(x=>x.kind),NODATES:WP.map((x,i)=>x.id==="vent"||x.id==="ra"?i:-1).filter(i=>i>=0),SPLIT:Math.ceil(WP.length/2),
+    SBKEYS:[["coreSkills","Core skills","check"],["certifications","Certifications","check"],["hobbies","Hobbies and interests","check"]],
+    SRANGE:[8.2,11.8],LH:1.08,SBASE:10,COLX:[165,580],CPL:92,SIDE_TITLE:"SIDEBAR",SIDE_PART:"Sidebar: core skills and certifications",
+    docDef:wsDocDef,renderProof:wsRenderProof});
+  TPL.weschool.RULES=()=>wsRules(TPL.weschool); TPL.weschool.PLAN_NOTES=()=>wsPlanNotes(TPL.weschool); TPL.weschool.ASSEMBLE=()=>wsAssemble(); TPL.weschool.BASE=buildBase(p);
   [TPL.sidebar,TPL.classic].forEach(t=>{ t.RULES=()=>rulesFor(t); t.PLAN_NOTES=()=>planNotesFor(t); t.ASSEMBLE=()=>assembleFor(t); t.BASE=buildBase(p); });
-  setTemplate((T&&TPL[T.id])?T.id:((p.design||{}).template==="classic"?"classic":"sidebar"));
+  setTemplate((T&&TPL[T.id])?T.id:(TPL[(p.design||{}).template]?(p.design||{}).template:"sidebar"));
 }
 function setTemplate(id){ T=TPL[id]||TPL.sidebar; if(!T) return; ({SECTIONS,KINDS,NODATES,BUDGET,RULES,SBKEYS,CV_SHAPE}=T); }
 
@@ -1467,6 +1480,146 @@ function classicRenderProof(){
   h+=(d.fl||d.fr)?`<div class="ftc"><span>${esc(d.fl)}</span><span>${esc(d.fr)}</span></div>`:""; h+=`</div>`;
   $("proofScale").innerHTML=h; proofVars($("proofScale").firstElementChild); fitProof(); wireProof();
 }
+
+/* ---------- WeSchool final-placements template: the exact layout of the original (lavender bars, Times New Roman, logo, timeline, footer); content comes from the profile ---------- */
+const WS_LAV="#E4B8F6", WS_LINK="#5B2C83", WS_GREEN="#6aa84f";
+function wsCfg(){ const w=(prof().design||{}).ws||{}; return {exchange:w.exchange!==false,country:String(w.country||"").trim(),ngo:String(w.ngo||"").trim(),year:String(w.year||"2027").trim()}; }
+function wsParts(){ const w=wsCfg(); const P=[
+  {id:"sip",title:"SUMMER INTERNSHIP PROJECT (SIP)",kind:"bullets"},
+  {id:"sirp",title:"SUMMER INTERNSHIP RESEARCH PROJECT (SIRP)",kind:"bullets"},
+  ...(w.exchange?[{id:"exch",title:"INTERNATIONAL STUDENT EXCHANGE"+(w.country?", "+w.country.toUpperCase():""),kind:"para"}]:[]),
+  {id:"gcl",title:"GLOBAL CITIZEN LEADERSHIP"+(w.ngo?" |"+w.ngo:""),kind:"para"},
+  {id:"pre",title:"WORK EXPERIENCE PRE, WeSchool",kind:"bullets"},
+  {id:"vent",title:"ENTREPRENEURIAL VENTURE & PROJECTS",kind:"ventures"},
+  {id:"ra",title:"RESPONSIBILITIES AND ACHIEVEMENTS",kind:"achieve"}]; return P; }
+const WS_DESC={
+  sip:'the summer internship: one entry, left "Organisation, City | Role", right "" or the duration, 3–4 bullets. Section dates = the internship span',
+  sirp:"the summer internship research project: one entry, left = the project title, 1–2 bullets. Section dates = its span",
+  exch:"one paragraph (2–3 sentences) on the international exchange, no bullets, no emoji. Section dates = the exchange span",
+  gcl:"one paragraph (1–2 sentences) on the Global Citizen Leadership project, no bullets. Section dates = its span",
+  pre:'work experience before the PGDM: one entry per role, left "Organisation, City | Role", right = the duration (like "30 Months"), 3–4 bullets for the main role. Section dates = the overall span',
+  vent:'ventures first (group "VENTURES", left like "Name (Role):", one short paragraph each), then group "PROJECTS" (left like "Name | What it is:", link where the profile has one, one short paragraph each). No section dates',
+  ra:'3–4 items, each a bold label and one sentence (label like "Recognition", "Leadership", "Case competition Winnings"). No section dates'};
+function wsRules(t){ const pe=prof().person||{}, P=wsParts();
+  return `TEMPLATE (FIXED: the WeSchool final-placements CV. Never change the structure, the order, the section titles or the layout; only the content inside changes. The whole CV is set in Times New Roman.)
+Sidebar, top to bottom: contact (DOB, Mobile, Email, LinkedIn, ADDRESS)${pe.website?" · QR code to the portfolio":""} · ACADEMIC PROFILE (timeline, newest first; the fixed rows from the profile) · CORE SKILLS (5–7 bullets, 1–4 words each) · CERTIFICATIONS (3–5 bullets, short names) · LANGUAGES (one bullet) · HOBBIES AND INTERESTS (3–5 short bullets).
+Main column: the name and the programme line with the WeSchool logo, then these sections with these exact titles, in this order. Map the PROFILE FACTS into them by meaning (the profile's own section names may differ); if the profile has no facts for a section, leave its entries empty rather than inventing anything:
+${P.map((x,i)=>`${i+1}. ${x.title}: ${WS_DESC[x.id]}.`).join("\n")}
+Bold: wrap the lead verb and the one key metric or phrase of each bullet/paragraph in **double asterisks**, sparingly, like the template.
+Page budget: ONE A4 page, about ${t.BUDGET} words of body text across the main column.
+Line fill: every bullet, paragraph and achievement must end on a well-filled last line, never on 1–4 dangling words. At this layout a full line holds about ${t.CPL} characters, so aim for roughly ${t.CPL-12}–${t.CPL} characters (one line) or ${2*t.CPL-20}–${2*t.CPL-2} (two lines), and longer paragraphs in the same multiples.
+
+HARD RULES
+- Content comes only from the PROFILE FACTS, the candidate's notes and their current CV. Never invent new metrics, titles, employers, clients, user counts, dates, tools, certifications or awards. JD-aligned reframes are allowed only as described in the plan step (basis "reframe"): the kind of work their real role plausibly involved, in the JD's language, with no new numbers.
+- Keep every number exactly as in the sources. Never merge separate metrics. Never repeat the same achievement twice.
+- Name, contact details, academic rows and grades are fixed: copy them exactly from the profile.
+- Bullet formula: Did [X], measured by [Y], by doing [Z]. Lead with the result. Y is a real documented number or a real scope measure (stakeholder segments, phases, a 90-day roadmap, members). Max 30 words per bullet.
+- Mirror the JD's exact wording. Power verbs that match the work. No emoji.${String(prof().rules||"").trim()?"\n- The candidate's own rules (in the PROFILE FACTS) always apply.":""}`; }
+function wsPlanNotes(t){ const P=wsParts(), n=k=>P.map((x,i)=>x.kind===k?i+1:0).filter(Boolean).join(", ");
+  return `- Bullet sections (${n("bullets")}): one item per candidate bullet (4–6 candidates for the SIP and the main pre-PGDM role; 2–3 for the SIRP); left/right = the entry heading (identical on all items of that entry), org "", text = the bullet.
+- Paragraph sections (${n("para")}): 2 alternative paragraphs with different emphasis; exactly one recommended.
+- ${P.find(x=>x.id==="vent").title}: one item per venture (group "VENTURES") and per project (group "PROJECTS") in the profile; left = heading, link where one exists, text = one short paragraph.
+- ${P.find(x=>x.id==="ra").title}: 5–7 candidates (label + text), drawn from competitions, recognitions, leadership and community.
+Section "dates": the span for the section bar ("" for the last two sections).
+sidebar: core skills (8–12 candidates, 1–4 words each, lead with JD terms they really have; about 6 recommended), certifications (all real ones from the profile; 3–5 recommended), hobbies and interests (4–6 candidates from the profile; 3–4 recommended).`; }
+function wsAssemble(){ const P=wsParts();
+  return `- Bullet sections: one entry per distinct left/right heading, its approved bullets in "bullets". Paragraph sections: one entry with "text". ${P.find(x=>x.id==="vent").title}: one entry per approved venture/project (group, left, link, text), VENTURES before PROJECTS. ${P.find(x=>x.id==="ra").title}: one entry per approved item (label, text).
+- coreSkills, certifications, hobbies and languages come from the approved sidebar and the header; name, contact and education come from the header, unchanged.`; }
+const wsLeft=e=>[e.org,e.left].filter(Boolean).join(" | ");
+function wsDocDef(c,s,lhh=1.08,sb){ c=clean(c); const sMain=s; if(sb!=null) s=sb; /* the sidebar has its own size, so a full sidebar never stops the main column from filling the page */
+  const d=DZ(), w=wsCfg(), LAV=WS_LAV, LINK=WS_LINK;
+  const SW=141, MW=595.28-18-15-SW-6;
+  const em=c.email||"", emSize=Math.min(s,(SW-2)/(Math.max(em.length,1)*0.5));
+  const line=(wd)=>({canvas:[{type:"line",x1:0,y1:0,x2:wd,y2:0,lineWidth:0.8,lineColor:"#444"}]});
+  const tlW=SW-26-12-2, cw=s*0.5, lh=s*1.2;
+  const acad=(c.education||[]);
+  const tl={table:{widths:[26,12,"*"],body:acad.map((a,i)=>{ const parts=[a.score,a.degree,a.institute].filter(Boolean);
+      const lines=parts.reduce((n,t)=>n+Math.max(1,Math.ceil(String(t).length*cw/tlW)),0); const h=lines*lh+4;
+      const last=i===acad.length-1;
+      return [{text:yearOf(a.dates),bold:true,fontSize:s+2,noWrap:true,margin:[0,lines>1?lh*(lines-1)/2-1:0,0,0]},
+        {canvas:(cy=>[{type:"line",x1:6,y1:i>0?-4:cy,x2:6,y2:last?cy:h+8,lineWidth:3.2,lineColor:WS_GREEN},
+          {type:"ellipse",x:6,y:cy,r1:4.2,r2:4.2,color:"#ffffff",lineColor:"#9a9a9a",lineWidth:0.8}])(6+(lines>1?lh*(lines-1)/2-1:0))},
+        {stack:parts.map(t=>({text:t,bold:true}))}]; })},
+    layout:{hLineWidth:()=>0,vLineWidth:()=>0,paddingLeft:()=>0,paddingRight:()=>2,paddingTop:()=>1,paddingBottom:()=>4},margin:[0,0,0,2]};
+  const H=(t,center)=>({text:t,bold:true,decoration:"underline",fontSize:s+0.4,margin:[0,9,0,3],alignment:center?"center":"left"});
+  const UL=a=>({ul:a.filter(Boolean).map(x=>({text:runs(x),bold:true})),margin:[10,0,0,0]});
+  const side=[
+    {text:[{text:"DOB",bold:true,decoration:"underline"},{text:": "+(c.dob||""),bold:true}],margin:[0,0,0,9]},
+    {text:[{text:"Mobile: ",bold:true},{text:c.phone||"",bold:true,color:LINK,decoration:"underline",...(c.phone?{link:"tel:"+String(c.phone).replace(/[^\d+]/g,"")}:{})}],margin:[0,0,0,1]},
+    {text:"Email:",bold:true},
+    {text:em,bold:true,fontSize:emSize,noWrap:true,color:LINK,decoration:"underline",margin:[0,0,0,1],...(em?{link:"mailto:"+em}:{})},
+    {text:c.linkedin||"",bold:true,color:LINK,decoration:"underline",...(c.linkedin?{link:httpz(c.linkedin)}:{}),fontSize:Math.min(s,(SW-2)/((c.linkedin||"x").length*0.5))},
+    {text:[{text:"ADDRESS:",bold:true,decoration:"underline"},{text:" "+(c.location||"")}],margin:[0,9,0,0]},
+    ...(d.qr?[{columns:[{qr:httpz(d.qr),fit:54,width:54,link:httpz(d.qr)},{text:[{text:"Portfolio",bold:true,color:LINK,decoration:"underline",link:httpz(d.qr)},{text:"\nScan to view my work",fontSize:s-1}],margin:[7,15,0,0]}],columnGap:0,margin:[0,7,0,0]}]:[]),
+    H("ACADEMIC PROFILE",true), tl,
+    H("CORE SKILLS"), UL(c.coreSkills||[]),
+    H("CERTIFICATIONS"), UL(c.certifications||[]),
+    H("LANGUAGES"), UL([(c.languages||[]).join(", ")]),
+    H("HOBBIES AND INTERESTS"), UL(c.hobbies||[])
+  ];
+  const sideS=s; s=sMain;
+  const main=[
+    {columns:[{stack:[{text:c.name||"",bold:true},{text:c.headline||"",bold:true}],font:"Serif",fontSize:s+4.6,lineHeight:1.05,margin:[0,2,0,0]},...(d.logo?[{image:"logo",width:118,alignment:"right"}]:[])]},
+    Object.assign(line(MW),{margin:[0,2,0,0]})
+  ];
+  const arrow=()=>({canvas:[{type:"polyline",closePath:true,color:"#111",lineColor:"#111",lineWidth:0.5,points:[{x:0,y:2},{x:8,y:5.6},{x:0,y:9.2},{x:2.6,y:5.6}]}]});
+  (c.sections||[]).forEach((x,i)=>{ const kind=KINDS[i];
+    main.push({table:{widths:["*","auto"],body:[[{text:x.title||"",bold:true},{text:NODATES.includes(i)?"":(x.dates||""),bold:true,alignment:"right"}]]},
+      layout:{fillColor:()=>LAV,hLineWidth:()=>0,vLineWidth:()=>0,paddingLeft:()=>2,paddingRight:()=>4,paddingTop:()=>2.2,paddingBottom:()=>2.2},fontSize:s+0.9,margin:[-2,6,-8,3]});
+    let projHead=false;
+    (x.entries||[]).forEach(e=>{
+      if(kind==="bullets"){
+        main.push({columns:[{text:wsLeft(e),bold:true},{text:e.right||"",bold:true,alignment:"right",width:"auto"}],columnGap:8,fontSize:s+0.6,margin:[0,1,0,1]});
+        const b=(e.bullets||[]).filter(Boolean); if(b.length) main.push({ul:b.map(t=>({text:runs(t)})),margin:[16,0,0,2]});
+      } else if(kind==="para"){ main.push({text:runs(e.text),margin:[0,1,0,2]}); }
+      else if(kind==="ventures"){
+        if(e.group==="PROJECTS"&&!projHead){ projHead=true; main.push({table:{widths:["*"],body:[[{text:"PROJECTS:",bold:true}]]},layout:{fillColor:()=>LAV,hLineWidth:()=>0,vLineWidth:()=>0,paddingLeft:()=>2,paddingRight:()=>4,paddingTop:()=>2.2,paddingBottom:()=>2.2},fontSize:s+0.9,margin:[-2,6,-8,3]}); }
+        main.push({text:[{text:(e.left||"")+(e.link?" ":""),bold:true},...(e.link?[{text:e.link,bold:true,color:"#1155CC",decoration:"underline",link:httpz(e.link)}]:[])],fontSize:s+0.6,margin:[0,1,0,0]});
+        main.push({text:runs(e.text),margin:[e.group==="PROJECTS"?18:36,0,0,1]});
+      } else {
+        main.push({columns:[{width:14,stack:[arrow()]},{width:"*",text:[{text:(e.label||"")+": ",bold:true},...runs(e.text)]}],margin:[4,1,0,1]});
+      }
+    });
+  });
+  return {pageSize:"A4",pageMargins:[18,14,15,28],
+    background:()=>({canvas:[{type:"rect",x:14,y:12,w:145,h:805,color:LAV}]}),
+    footer:()=>({columns:[{text:"S P Mandali’s Prin. L. N. Welingkar Institute of Management Development and Research",italics:true},{text:"Final Placements "+w.year,italics:true,alignment:"right",width:"auto"}],font:"Serif",fontSize:10,margin:[30,6,15,0]}),
+    images:d.logo?{logo:d.logo}:{},
+    content:[{columns:[{width:SW,stack:side,font:"Serif",fontSize:sideS+0.3,lineHeight:sb!=null?1.08:lhh},{width:"*",stack:main}],columnGap:6}],
+    defaultStyle:{font:"Serif",fontSize:s,lineHeight:lhh,color:"#0D0D0D"},
+    info:{title:(c.name||"CV")+" – CV",author:c.name||"",creator:"CV Tailor (open source, by __BRAND_NAME__)"}};
+}
+function wsRenderProof(){
+  const c=CV, d=DZ(), w=wsCfg(); const sec=(c.sections||[]);
+  let s=`<div class="cv ws"><div class="sdbg"></div><aside class="sd">
+  <div class="ct"><u>DOB</u>: ${ed("dob",c.dob)}</div>
+  <div class="ct" style="margin-top:8pt">Mobile: ${ed("phone",c.phone,"span","lk")}</div>
+  <div class="ct">Email:</div><div class="ct em">${ed("email",c.email,"span","lk")}</div>
+  <div class="ct">${ed("linkedin",c.linkedin,"span","lk")}</div>
+  <div class="ct" style="margin-top:8pt"><u>ADDRESS:</u> <span style="font-weight:400">${ed("location",c.location)}</span></div>
+  ${d.qr?`<div class="qrw">${qrSvg(d.qr,54)}<div><span class="lk" style="font-weight:700">Portfolio</span><br><span style="font-size:9.3pt">Scan to view my work</span></div></div>`:""}
+  <h4 style="text-align:center">ACADEMIC PROFILE</h4><div class="tl">${(c.education||[]).map((a,i)=>`<div class="ac"><div class="yr">${esc(yearOf(a.dates))}</div><div class="nd"></div><div>${ed(`education.${i}.score`,a.score,"div")}${ed(`education.${i}.degree`,a.degree,"div")}${a.institute?ed(`education.${i}.institute`,a.institute,"div"):""}</div></div>`).join("")}</div>
+  <h4>CORE SKILLS</h4><ul>${(c.coreSkills||[]).map((x,i)=>ed(`coreSkills.${i}`,x,"li")).join("")}</ul>
+  <h4>CERTIFICATIONS</h4><ul>${(c.certifications||[]).map((x,i)=>ed(`certifications.${i}`,x,"li")).join("")}</ul>
+  <h4>LANGUAGES</h4><ul>${ed("languages",(c.languages||[]).join(", "),"li")}</ul>
+  <h4>HOBBIES AND INTERESTS</h4><ul>${(c.hobbies||[]).map((x,i)=>ed(`hobbies.${i}`,x,"li")).join("")}</ul>
+  </aside><main class="mn"><div class="hd"><div>${ed("name",c.name,"div","nm")}${ed("headline",c.headline,"div","nm")}</div>${d.logo?`<img src="${d.logo}" alt="WeSchool">`:""}</div>`;
+  sec.forEach((x,i)=>{ const kind=KINDS[i];
+    s+=`<div class="br"><span>${esc(x.title)}</span>${NODATES.includes(i)?"":ed(`sections.${i}.dates`,x.dates)}</div>`;
+    const E=(j,f,v,tag="span",cls="")=>ed(`sections.${i}.entries.${j}.${f}`,v,tag,cls);
+    let projHead=false;
+    (x.entries||[]).forEach((e,j)=>{
+      if(kind==="bullets"){ s+=`<div class="rl"><span>${e.org?E(j,"org",e.org)+" | ":""}${E(j,"left",e.left)}</span>${e.right?E(j,"right",e.right):""}</div><ul class="bl">${(e.bullets||[]).map((b,k)=>E(j,"bullets."+k,b,"li")).join("")}</ul>`; }
+      else if(kind==="para"){ s+=E(j,"text",e.text,"div","pa"); }
+      else if(kind==="ventures"){
+        if(e.group==="PROJECTS"&&!projHead){ projHead=true; s+=`<div class="pj">PROJECTS:</div>`; }
+        s+=`<div class="vh">${E(j,"left",e.left)}${e.link?" "+E(j,"link",e.link,"span","lk"):""}</div>${E(j,"text",e.text,"div",e.group==="PROJECTS"?"vt pt":"vt")}`; }
+      else { s+=`<div class="ach"><span class="ar"></span><div>${E(j,"label",e.label,"b")}: ${E(j,"text",e.text)}</div></div>`; }
+    });
+  });
+  s+=`</main><div class="ft"><span>S P Mandali’s Prin. L. N. Welingkar Institute of Management Development and Research</span><span>Final Placements ${esc(w.year)}</span></div></div>`;
+  $("proofScale").innerHTML=s; proofVars($("proofScale").firstElementChild); fitProof(); wireProof();
+}
 const getBuf=dd=>new Promise((res,rej)=>{try{pdfMake.createPdf(dd).getBuffer(b=>res(b))}catch(e){rej(e)}});
 /* ---------- one exact page: largest font that fits, then line spacing to fill the page ---------- */
 let FIT={s:null,lh:null,fits:true,free:0,room:0};
@@ -1482,7 +1635,7 @@ async function sideCap(cv){ const e={...cv,sections:(cv.sections||[]).map(x=>({.
   for(let i=0;i<6;i++){ const m=Math.round((a+b)*20)/40; if(m<=a||m>=b) break; if((await renderCvAt(e,lo,T.LH,m)).info.pages===1) a=m; else b=m; } return a; }
 /* the real fit: largest font that keeps one page, then line spacing to fill it; measured, not estimated */
 async function fitSearch(cv){
-  const [lo,hi]=T.SRANGE, base=T.LH, cap=T.id==="sidebar"?await sideCap(cv):null, SB=s=>cap==null?undefined:Math.min(s,cap);
+  const [lo,hi]=T.SRANGE, base=T.LH, cap=(T.id==="sidebar"||T.id==="weschool")?await sideCap(cv):null, SB=s=>cap==null?undefined:Math.min(s,cap);
   const R=(s,lh)=>renderCvAt(cv,s,lh,SB(s));
   let best=null, r=await R(hi,base);
   if(r.info.pages===1) best={...r,s:hi};
@@ -2027,7 +2180,14 @@ function renderSetup(){
   <fieldset class="su"><legend>Design</legend>
     <div class="row" style="gap:10px;flex-wrap:wrap">
       <label class="tpl"><input type="radio" name="suTpl" value="classic" ${d.template!=="sidebar"?"checked":""}><span><b>Classic</b><span class="mu">One column, the most ATS-friendly.</span></span></label>
-      <label class="tpl"><input type="radio" name="suTpl" value="sidebar" ${d.template==="sidebar"?"checked":""}><span><b>Sidebar</b><span class="mu">Two columns: contact, education and skills on the left.</span></span></label></div>
+      <label class="tpl"><input type="radio" name="suTpl" value="sidebar" ${d.template==="sidebar"?"checked":""}><span><b>Sidebar</b><span class="mu">Two columns: contact, education and skills on the left.</span></span></label>
+      <label class="tpl"><input type="radio" name="suTpl" value="weschool" ${d.template==="weschool"?"checked":""}><span><b>WeSchool</b><span class="mu">The fixed WeSchool final-placements format (lavender bars, Times New Roman, footer).</span></span></label></div>
+    <div class="susec" id="suWs"><b>WeSchool layout</b> <span class="mu">Used only by the WeSchool template. Its layout, section order and font never change; font, colour, page size and footer below don't apply to it. Upload the WeSchool logo under Logo.</span>
+      <div class="sugrid">
+        <div><label><input type="checkbox" data-k="design.ws.exchange" ${(d.ws||{}).exchange!==false?"checked":""}> I did an international student exchange</label></div>
+        <div><label>Exchange country (section title)</label>${inp("design.ws.country",(d.ws||{}).country,"e.g. Germany")}</div>
+        <div><label>Global Citizen Leadership NGO</label>${inp("design.ws.ngo",(d.ws||{}).ngo,"e.g. <NGO name> (NGO)")}</div>
+        <div><label>Final placements year (footer)</label>${inp("design.ws.year",(d.ws||{}).year||"2027","2027")}</div></div></div>
     <div class="sugrid">
       <div><label>Font</label><select data-k="design.font"><option value="garamond" ${d.font==="garamond"?"selected":""}>Garamond</option><option value="serif" ${d.font!=="garamond"?"selected":""}>Times New Roman</option></select></div>
       <div><label>Accent colour</label><input type="color" data-k="design.accent" value="${esc(/^#[0-9a-f]{6}$/i.test(d.accent||"")?d.accent:"#2d4fa3")}"></div>
