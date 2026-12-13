@@ -48,7 +48,7 @@ For WeSchool (Welingkar) PGDM students, the WeSchool layout reproduces the final
 - **Sidebar:** DOB, Mobile, Email, LinkedIn and ADDRESS, then a QR code to your portfolio, the ACADEMIC PROFILE timeline, CORE SKILLS, CERTIFICATIONS, LANGUAGES and HOBBIES AND INTERESTS.
 - **Main sections, always in this order:** SUMMER INTERNSHIP PROJECT (SIP) · SUMMER INTERNSHIP RESEARCH PROJECT (SIRP) · INTERNATIONAL STUDENT EXCHANGE, <COUNTRY> (only if you did one) · GLOBAL CITIZEN LEADERSHIP |<NGO> · WORK EXPERIENCE PRE, WeSchool · ENTREPRENEURIAL VENTURE & PROJECTS · RESPONSIBILITIES AND ACHIEVEMENTS.
 
-In setup you only enter your exchange country, your GCL NGO and your placements year. You also upload the WeSchool logo yourself, because the institute's logo isn't shipped in this repo. The AI then maps your profile facts into these fixed sections.
+In setup you only enter your exchange country, your GCL NGO and your placements year. The WeSchool logo is built in (top right). The AI then maps your profile facts into these fixed sections.
 
 ## AI providers
 
@@ -98,4 +98,4 @@ The libraries load from jsDelivr: pdfmake 0.2.10, pdf.js 3.11.174, JSZip 3.10.1,
 
 Built by **Tanmay Narnaware**: [tanmayportfolio.me](https://tanmayportfolio.me) · [LinkedIn](https://www.linkedin.com/in/ktanmayn).
 
-Code: MIT, see `LICENSE`. Fonts: SIL Open Font License 1.1, see `fonts/OFL.txt`.
+Code: MIT, see `LICENSE`. The WeSchool logo (`assets/weschool-logo.png`) belongs to S P Mandali's Prin. L. N. Welingkar Institute of Management Development and Research. It's included only so students can make the institute's placement CV format, and it isn't covered by the MIT licence. Fonts: SIL Open Font License 1.1, see `fonts/OFL.txt`.

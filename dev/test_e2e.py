@@ -101,7 +101,7 @@ with sync_playwright() as p:
         {title:'WORK EXPERIENCE PRE, WeSchool',kind:'bullets',entries:[{org:'Brightline Software, Pune',role:'Analyst',dates:'24 Months',facts:'Cut report turnaround by 30% by automating SQL dashboards\\nReduced defects by 40% with regression tests'}]},
         {title:'ENTREPRENEURIAL VENTURE & PROJECTS',kind:'ventures',entries:[{org:'Campus Swap',role:'Student marketplace',link:'campusswap.example.com',facts:'Peer-to-peer textbook marketplace used by 600+ students'}]},
         {title:'RESPONSIBILITIES AND ACHIEVEMENTS',kind:'achieve',entries:[{org:'Case competition',facts:'Winner, Northfield Case Challenge 2026 (out of 48 teams)'}]}];
-      p.design=Object.assign(p.design,{template:'weschool',logo:c.toDataURL('image/png'),ws:{exchange:false,ngo:'Asha Foundation (NGO)',year:'2027'}});
+      p.design=Object.assign(p.design,{template:'weschool',logo:'',ws:{exchange:false,ngo:'Asha Foundation (NGO)',year:'2027'}});
       PROFILE=p; lsSet(PK,p); applyProfile(); }""")
     tpl = 'weschool'
     pg.check('input[name="tpl"][value="weschool"]')

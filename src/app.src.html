@@ -674,7 +674,7 @@ function tint(hex,a){ const h=String(hex||"#3949ab").replace("#",""); const n=pa
 function shade(hex,a){ const h=String(hex||"#3949ab").replace("#",""); const n=parseInt(h.length===3?h.split("").map(x=>x+x).join(""):h,16)||0x3949ab; const f=x=>Math.round(x*(1-a)); return "#"+[n>>16&255,n>>8&255,n&255].map(f).map(x=>x.toString(16).padStart(2,"0")).join(""); }
 function DZ(){ const d=prof().design||{}, pe=prof().person||{};
   if(T&&T.id==="weschool") return {acc:"#6aa84f",bg:"#E4B8F6",dark:"#5B2C83",font:"Serif",cssFont:'CVSerif,"Times New Roman",serif',page:"A4",PW:595.28,PH:841.89,
-    qr:d.qr!==false&&!!pe.website?pe.website:"",logo:/^data:image\/(png|jpe?g);base64,/.test(d.logo||"")?d.logo:"",fl:"",fr:"",eduTop:false}; const acc=/^#[0-9a-f]{6}$/i.test(d.accent||"")?d.accent:"#3949ab", letter=d.page==="LETTER";
+    qr:d.qr!==false&&!!pe.website?pe.website:"",logo:WS_LOGO,fl:"",fr:"",eduTop:false}; const acc=/^#[0-9a-f]{6}$/i.test(d.accent||"")?d.accent:"#3949ab", letter=d.page==="LETTER";
   return {acc,bg:tint(acc,0.80),dark:shade(acc,0.25),font:d.font==="garamond"?"Garamond":"Serif",cssFont:d.font==="garamond"?'CVGaramond,Garamond,serif':'CVSerif,"Times New Roman",serif',
     page:letter?"LETTER":"A4",PW:letter?612:595.28,PH:letter?792:841.89,
     qr:d.qr!==false&&!!pe.website?pe.website:"",logo:/^data:image\/(png|jpe?g);base64,/.test(d.logo||"")?d.logo:"",fl:d.footerLeft||"",fr:d.footerRight||"",eduTop:d.eduPos==="top"}; }
@@ -1482,6 +1482,7 @@ function classicRenderProof(){
 }
 
 /* ---------- WeSchool final-placements template: the exact layout of the original (lavender bars, Times New Roman, logo, timeline, footer); content comes from the profile ---------- */
+const WS_LOGO="data:image/png;base64,__WS_LOGO__"; /* the WeSchool logo, always top right on this template */
 const WS_LAV="#E4B8F6", WS_LINK="#5B2C83", WS_GREEN="#6aa84f";
 function wsCfg(){ const w=(prof().design||{}).ws||{}; return {exchange:w.exchange!==false,country:String(w.country||"").trim(),ngo:String(w.ngo||"").trim(),year:String(w.year||"2027").trim()}; }
 function wsParts(){ const w=wsCfg(); const P=[
@@ -2182,7 +2183,7 @@ function renderSetup(){
       <label class="tpl"><input type="radio" name="suTpl" value="classic" ${d.template!=="sidebar"?"checked":""}><span><b>Classic</b><span class="mu">One column, the most ATS-friendly.</span></span></label>
       <label class="tpl"><input type="radio" name="suTpl" value="sidebar" ${d.template==="sidebar"?"checked":""}><span><b>Sidebar</b><span class="mu">Two columns: contact, education and skills on the left.</span></span></label>
       <label class="tpl"><input type="radio" name="suTpl" value="weschool" ${d.template==="weschool"?"checked":""}><span><b>WeSchool</b><span class="mu">The fixed WeSchool final-placements format (lavender bars, Times New Roman, footer).</span></span></label></div>
-    <div class="susec" id="suWs"><b>WeSchool layout</b> <span class="mu">Used only by the WeSchool template. Its layout, section order and font never change; font, colour, page size and footer below don't apply to it. Upload the WeSchool logo under Logo.</span>
+    <div class="susec" id="suWs"><b>WeSchool layout</b> <span class="mu">Used only by the WeSchool template. Its layout, section order and font never change; font, colour, page size and footer below don't apply to it. The WeSchool logo is built in, top right.</span>
       <div class="sugrid">
         <div><label><input type="checkbox" data-k="design.ws.exchange" ${(d.ws||{}).exchange!==false?"checked":""}> I did an international student exchange</label></div>
         <div><label>Exchange country (section title)</label>${inp("design.ws.country",(d.ws||{}).country,"e.g. Germany")}</div>
