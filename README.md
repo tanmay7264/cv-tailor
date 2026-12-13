@@ -44,7 +44,7 @@ You can change all of this later under **Profile & settings**.
 
 For WeSchool (Welingkar) PGDM students, the WeSchool layout reproduces the final-placements CV exactly. Its layout never changes:
 
-- **Look:** lavender section bars, Times New Roman throughout, one A4 page, and the institute footer. For each CV the student picks **Final placement** (footer "Final Placements 2027") or **Internship** (footer "Summer Placements 2026"); the year comes from their batch. Sections with nothing in them, like SIP on a first-year internship CV, are left off.
+- **Look:** lavender section bars, Times New Roman throughout, one A4 page, and the institute footer. For each CV the student picks **Final placement** (footer "Final Placements <batch end year>") or **Summer internship** for juniors (footer "Summer Internship 2027" for the 2026–2028 batch); years come from the batch end year in their profile. Sections with nothing in them, like SIP on a first-year internship CV, are left off.
 - **Sidebar:** DOB, Mobile, Email, LinkedIn and ADDRESS, then a QR code to your portfolio, the ACADEMIC PROFILE timeline, CORE SKILLS, CERTIFICATIONS, LANGUAGES and HOBBIES AND INTERESTS.
 - **Main sections, always in this order:** SUMMER INTERNSHIP PROJECT (SIP) · SUMMER INTERNSHIP RESEARCH PROJECT (SIRP) · INTERNATIONAL STUDENT EXCHANGE, <COUNTRY> (only if you did one) · GLOBAL CITIZEN LEADERSHIP |<NGO> · WORK EXPERIENCE PRE, WeSchool · ENTREPRENEURIAL VENTURE & PROJECTS · RESPONSIBILITIES AND ACHIEVEMENTS.
 

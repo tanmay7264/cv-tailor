@@ -269,7 +269,7 @@ fieldset.su legend{font-weight:600;padding:0 6px}
       </fieldset>
       <fieldset class="tplpick" id="placeBox" hidden><legend>1b · Placement type (WeSchool footer)</legend>
         <label class="tpl"><input type="radio" name="place" value="final" checked><span><b>Final placement</b><span class="mu" id="placeFinalTxt">Footer: Final Placements 2027</span></span></label>
-        <label class="tpl"><input type="radio" name="place" value="internship"><span><b>Internship</b><span class="mu" id="placeInternTxt">Footer: Summer Placements 2026</span></span></label>
+        <label class="tpl"><input type="radio" name="place" value="internship"><span><b>Summer internship</b><span class="mu" id="placeInternTxt">Footer: Summer Internship 2027</span></span></label>
       </fieldset>
 
       <label for="jdText">2 · Job description</label>
@@ -1503,10 +1503,10 @@ function classicRenderProof(){
 /* ---------- WeSchool final-placements template: the exact layout of the original (lavender bars, Times New Roman, logo, timeline, footer); content comes from the profile ---------- */
 const WS_LOGO_SVG=__WS_LOGO_SVG__; const WS_LOGO="data:image/svg+xml;base64,"+btoa(WS_LOGO_SVG); /* the WeSchool logo, always top right on this template */
 const WS_LAV="#E4B8F6", WS_LINK="#5B2C83", WS_GREEN="#6aa84f";
-function wsCfg(){ const w=(prof().design||{}).ws||{}; return {exchange:w.exchange!==false,country:String(w.country||"").trim(),ngo:String(w.ngo||"").trim(),year:String(w.year||"2027").trim(),placement:w.placement==="internship"?"internship":"final"}; }
-/* footer, right side: "Final Placements <year>" or, for internship CVs, "Summer Placements <year - 1>" */
+function wsCfg(){ const w=(prof().design||{}).ws||{}; return {exchange:w.exchange!==false,country:String(w.country||"").trim(),ngo:String(w.ngo||"").trim(),year:String(w.year||yearOf(((prof().education||[])[0]||{}).dates)||"2027").trim(),placement:w.placement==="internship"?"internship":"final"}; }
+/* footer, right side: "Final Placements <batch end year>" or, for internship CVs (juniors), "Summer Internship <batch end year - 1>" */
 function wsPlacement(c){ const p=(c&&c.placement)||chosenPlacement(); return p==="internship"?"internship":"final"; }
-function wsFooter(c){ const y=parseInt(wsCfg().year,10)||2027; return wsPlacement(c)==="internship"?"Summer Placements "+(y-1):"Final Placements "+y; }
+function wsFooter(c){ const y=parseInt(wsCfg().year,10)||2027; return wsPlacement(c)==="internship"?"Summer Internship "+(y-1):"Final Placements "+y; }
 function wsParts(){ const w=wsCfg(); const P=[
   {id:"sip",title:"SUMMER INTERNSHIP PROJECT (SIP)",kind:"bullets"},
   {id:"sirp",title:"SUMMER INTERNSHIP RESEARCH PROJECT (SIRP)",kind:"bullets"},
@@ -2275,9 +2275,9 @@ function renderSetup(){
         <div><label><input type="checkbox" data-k="design.ws.exchange" ${(d.ws||{}).exchange!==false?"checked":""}> I did an international student exchange</label></div>
         <div><label>Exchange country (section title)</label>${inp("design.ws.country",(d.ws||{}).country,"e.g. Germany")}</div>
         <div><label>Global Citizen Leadership NGO</label>${inp("design.ws.ngo",(d.ws||{}).ngo,"e.g. <NGO name> (NGO)")}</div>
-        <div><label>Final placements year (your batch's last year)</label>${inp("design.ws.year",(d.ws||{}).year||"2027","2027")}</div>
-        <div><label>Usually building CVs for</label><select data-k="design.ws.placement"><option value="final" ${(d.ws||{}).placement!=="internship"?"selected":""}>Final placements</option><option value="internship" ${(d.ws||{}).placement==="internship"?"selected":""}>Summer internship placements</option></select></div></div>
-      <p class="mu" style="font-size:12.5px;margin:4px 0 0">Footer: "Final Placements ${esc((d.ws||{}).year||"2027")}" or, for internship CVs, "Summer Placements ${esc((parseInt((d.ws||{}).year,10)||2027)-1)}". You can switch per CV on the main screen.</p></div>
+        <div><label>Batch end year (e.g. 2028 for PGDM 2026–2028; blank = from your first education row)</label>${inp("design.ws.year",(d.ws||{}).year,"e.g. 2028")}</div>
+        <div><label>Usually building CVs for</label><select data-k="design.ws.placement"><option value="final" ${(d.ws||{}).placement!=="internship"?"selected":""}>Final placements</option><option value="internship" ${(d.ws||{}).placement==="internship"?"selected":""}>Summer internship (juniors)</option></select></div></div>
+      <p class="mu" style="font-size:12.5px;margin:4px 0 0">Footer: "Final Placements &lt;batch end year&gt;" (seniors) or "Summer Internship &lt;batch end year − 1&gt;" (juniors). For PGDM 2026–2028: Summer Internship 2027, Final Placements 2028. You can switch per CV on the main screen.</p></div>
     <div class="sugrid">
       <div><label>Font</label><select data-k="design.font"><option value="garamond" ${d.font==="garamond"?"selected":""}>Garamond</option><option value="serif" ${d.font!=="garamond"?"selected":""}>Times New Roman</option></select></div>
       <div><label>Accent colour</label><input type="color" data-k="design.accent" value="${esc(/^#[0-9a-f]{6}$/i.test(d.accent||"")?d.accent:"#2d4fa3")}"></div>
@@ -2377,7 +2377,7 @@ document.querySelectorAll('input[name="tpl"]').forEach(r=>r.onchange=()=>{ if(PR
 const chosenPlacement=()=>{ const r=document.querySelector('input[name="place"]:checked'); return r?r.value:"final"; };
 function setPlacementRadio(v){ const r=document.querySelector(`input[name="place"][value="${v==="internship"?"internship":"final"}"]`); if(r) r.checked=true; }
 function syncPlacementBox(){ const ws=chosenTpl()==="weschool"; $("placeBox").hidden=!ws; if(!PROFILE) return; const y=parseInt(wsCfg().year,10)||2027;
-  $("placeFinalTxt").textContent="Footer: Final Placements "+y; $("placeInternTxt").textContent="Footer: Summer Placements "+(y-1); }
+  $("placeFinalTxt").textContent="Footer: Final Placements "+y; $("placeInternTxt").textContent="Footer: Summer Internship "+(y-1); }
 document.querySelectorAll('input[name="place"]').forEach(r=>r.onchange=async()=>{ if(CV&&T&&T.id==="weschool"&&!$("finalBox").hidden){ CV.placement=r.value; renderProof(); await buildPdf(); $("dlStatus").textContent="Footer updated: "+wsFooter(CV)+"."; } });
 /* ---------- start: load the profile (browser first, then the Claude account store), or run first-time setup ---------- */
 (async()=>{
