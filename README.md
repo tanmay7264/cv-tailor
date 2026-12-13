@@ -50,6 +50,18 @@ For WeSchool (Welingkar) PGDM students, the WeSchool layout reproduces the final
 
 In setup you only enter your exchange country, your GCL NGO and your placements year. The WeSchool logo is built in (top right). The AI then maps your profile facts into these fixed sections.
 
+## Accounts mode: Google sign-in with data in your Google Sheet
+
+Running CV Tailor for a class or a whole college? Deploy the small Google Apps Script backend in `backend/`. You get:
+
+- **Sign in with Google** for every student; signup is open.
+- **Saved data in your Google Sheet:** every profile and every CV, with student, company, role, JD, ATS score, plan and final CV. Students can reopen their CVs on any device.
+- **Downloads stay local:** PDFs download to the student's device.
+- **Keys:** students bring their own AI key, which stays in their browser. You can also switch on **your** key for chosen students, with a daily cap, by ticking a box in the Sheet. Your key never reaches the browser.
+- **Delete my account and all my data**, one click for each student.
+
+The step-by-step setup (Sheet, Apps Script, OAuth client ID, deploy, build) is in [`backend/README.md`](backend/README.md). Without a backend, the app runs in local mode: no login, and everything is saved in the browser.
+
 ## AI providers
 
 | Provider | Default model | Get a key |
@@ -82,12 +94,15 @@ src/app.src.html   the whole app (HTML, CSS, JS)
 fonts/             Liberation Serif + EB Garamond (SIL OFL 1.1), embedded in the PDF
 build.py           embeds the fonts and branding and writes index.html
 index.html         the built app (what GitHub Pages serves)
-dev/test_e2e.py    Playwright end-to-end test with a mocked AI
+dev/test_e2e.py    Playwright end-to-end test with a mocked AI (local mode)
+dev/test_cloud.py  accounts mode: real Code.gs on an in-memory Sheet, mocked Google sign-in
+backend/Code.gs    the Apps Script backend
 ```
 
 ```bash
 python3 build.py                 # rebuild index.html after editing src/app.src.html
 python3 dev/test_e2e.py          # needs: pip install playwright && playwright install chromium
+python3 dev/test_cloud.py        # also needs node
 ```
 
 The libraries load from jsDelivr: pdfmake 0.2.10, pdf.js 3.11.174, JSZip 3.10.1, marked 12.0.2 and qrcode-generator 1.4.4. To run the test offline, put those npm packages in `dev/vendor/` (see the paths in the test).

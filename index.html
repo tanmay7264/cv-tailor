@@ -188,7 +188,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .cvs ul{margin:0 0 2pt;padding-left:14pt}.cvs .pa{margin:0 0 2pt}
 .cv .ft{position:absolute;left:30pt;right:15pt;bottom:8pt;display:flex;justify-content:space-between;font-style:italic;font-size:calc(var(--k,1)*10pt)}
 .sbchips{display:flex;flex-wrap:wrap;gap:6px}
-.cv.ws .sdbg{height:805pt;bottom:auto}.cv.ws .ft{top:820pt;bottom:auto}
+.cv.ws .sdbg{height:805pt;bottom:auto}
+.login{max-width:720px;margin:40px auto;display:grid;gap:14px;justify-items:start}.login #gbtn{min-height:44px}
+.acct{display:inline-flex;align-items:center;gap:8px;font-size:13px}.acct img{width:26px;height:26px;border-radius:50%}.cv.ws .ft{top:820pt;bottom:auto}
 .cv.ws .hd .nm{font-size:calc(var(--k,1)*14.6pt)}.cv.ws .hd img{width:118pt;max-width:none;max-height:none}
 .cv.ws .ac{grid-template-columns:26pt 12pt 1fr}.cv.ws .ac .yr{font-size:calc(var(--k,1)*12pt)}
 .cvs .ftc{position:absolute;left:30pt;right:30pt;bottom:8pt;display:flex;justify-content:space-between;font-style:italic;font-size:calc(var(--k,1)*10pt)}
@@ -231,9 +233,18 @@ fieldset.su legend{font-weight:600;padding:0 6px}
     <div class="row brandrow" style="gap:8px;align-items:center">
       <a class="brand" href="https://tanmayportfolio.me" target="_blank" rel="noopener">Built by <b>Tanmay Narnaware</b></a>
       <a class="link" href="https://github.com/tanmay7264/cv-tailor" target="_blank" rel="noopener">Open source on GitHub</a>
+      <span id="acct" class="acct" hidden><img id="acctPic" alt="" referrerpolicy="no-referrer"><span id="acctName"></span><button type="button" class="link" id="signOut">Sign out</button></span>
       <button type="button" id="openSetup">Profile &amp; settings</button>
     </div>
   </header>
+
+  <section class="card login" id="login" hidden aria-labelledby="loginTitle">
+    <h2 id="loginTitle">Sign in to build your CV</h2>
+    <p class="note">Tailor your CV to any job description: truthful, one page, ATS-checked. Your profile and saved CVs follow you to any device.</p>
+    <div id="gbtn"></div>
+    <div class="status" id="loginSt" role="status"></div>
+    <p class="mu" style="font-size:12.5px;max-width:560px">By signing in you agree that your name, email, profile details and the CVs you create are stored on this app's server (a Google Sheet run by the app's owner) to provide the service. Your AI key never leaves your browser. You can delete your account and all your data any time under Profile &amp; settings.</p>
+  </section>
 
   <section class="card" id="setup" hidden aria-labelledby="setupTitle">
     <div class="step">First-time setup</div>
@@ -430,7 +441,7 @@ Requirements: MBA or equivalent; 1–3 years in product, consulting or technolog
 let PLAN=null, SEL=new Set(), CV=null, ANALYSIS=null, SOURCE="", PDFBUF=null, GUIDE="", QS=[], QI=0, GRADES=[];
 $("exampleJd").onclick=()=>{ $("jdText").value=EXAMPLE_JD; $("company").value="Acme Fintech"; $("role").value="Associate Product Manager"; };
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-function errMsg(e){return e&&e.code==="rate_limited"?"Too many requests just now. Wait a minute and try again."
+function errMsg(e){if(typeof CLOUD_MSG!=="undefined"&&e&&CLOUD_MSG[e.code]) return CLOUD_MSG[e.code]; return e&&e.code==="rate_limited"?"Too many requests just now. Wait a minute and try again."
   :e&&e.code==="not_granted"?"Permission to ask Claude was declined, so this step can't run."
   :e&&e.code==="invalid_json"?"Claude's answer came back incomplete. Try once more."
   :e&&e.code==="cancelled"?"Stopped."
@@ -449,7 +460,8 @@ const AI_PROV={
 const AIK="cvtailor.ai.v1";
 const lsGet=(k,d)=>{ try{ const v=localStorage.getItem(k); return v==null?d:JSON.parse(v); }catch(e){ return d; } };
 const lsSet=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); return true; }catch(e){ return false; } };
-const aiCfg=()=>lsGet(AIK,null);
+const AIKey=()=>AIK+(typeof USER!=="undefined"&&USER?":"+USER.email:"");
+const aiCfg=()=>lsGet(AIKey(),null);
 let IN_CLAUDE=null;
 async function inClaude(){ if(IN_CLAUDE!=null) return IN_CLAUDE; if(!(window.claude&&window.claude.use)) return IN_CLAUDE=false; try{ IN_CLAUDE=!!(await CL.use("sample")); }catch(e){ IN_CLAUDE=false; } return IN_CLAUDE; }
 async function sseRead(res,onDelta,signal){
@@ -495,6 +507,7 @@ httpSample.json=async(prompt,opts={})=>parseLooseJSON(await httpText(prompt+"\n\
 async function getSample(st){
   if(await inClaude()){ const s=await CL.use("sample"); if(s) return s; }
   const c=aiCfg(); if(c&&c.key) return httpSample;
+  if(ME&&ME.ownerKey) return cloudSample;
   if(st){ st.className="status err"; st.textContent="Add an AI key first: Profile & settings → AI access (or open this tool inside Claude, where no key is needed)."; }
   openSetup("ai"); return null; }
 
@@ -2114,6 +2127,66 @@ Return ONLY JSON with this exact shape:
 
 ${I.tail}`;}
 
+/* ---------- accounts: Sign in with Google + the Apps Script backend (Google Sheet). Off when no backend is configured. ---------- */
+const CLOUD={url:"",clientId:""};
+const cloudOn=()=>/^https:\/\//.test(CLOUD.url)&&/apps\.googleusercontent\.com$/.test(CLOUD.clientId);
+let USER=null, ME=null, IDT=null;
+const SK="cvtailor.session.v1";
+function sessGet(){ try{ const s=JSON.parse(sessionStorage.getItem(SK)||"null"); return s&&s.exp>Date.now()/1000+60?s:null; }catch(e){ return null; } }
+function sessSet(t){ try{ const p=JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))); sessionStorage.setItem(SK,JSON.stringify({t,exp:p.exp})); return p; }catch(e){ return null; } }
+function sessClear(){ try{ sessionStorage.removeItem(SK); }catch(e){} IDT=null; }
+async function api(action,payload={}){
+  if(!IDT){ const s=sessGet(); IDT=s&&s.t; }
+  if(!IDT) throw {code:"not_signed_in"};
+  let res;
+  try{ res=await fetch(CLOUD.url,{method:"POST",headers:{"content-type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({action,idToken:IDT},payload)),redirect:"follow"}); }
+  catch(e){ throw {code:"network",message:"Couldn't reach the CV Tailor server."}; }
+  let j=null; try{ j=await res.json(); }catch(e){ throw {code:"server_error",message:"The server sent an unexpected reply."}; }
+  if(!j.ok){ if(/^(bad_token|token_expired|not_signed_in)$/.test(j.error)){ sessClear(); showLogin("Your session expired. Sign in again."); }
+    throw {code:j.error||"server_error",message:j.message||""}; }
+  return j;
+}
+const CLOUD_MSG={daily_cap:"You've reached today's limit on the shared AI key. Add your own key under Profile & settings → AI access, or try again tomorrow.",
+  owner_key_off:"The shared AI key isn't switched on for your account. Add your own key under Profile & settings → AI access.",
+  owner_key_rejected:"The shared AI key was rejected. Add your own key under Profile & settings → AI access.",
+  blocked:"This account has been blocked by the admin.",forbidden:"That item belongs to another account.",
+  run_setup_first:"The server isn't set up yet (the admin needs to run setup()).",bad_audience:"Sign-in is misconfigured (client ID mismatch)."};
+/* shared-key AI through the backend (only if the admin switched it on for this account) */
+const cloudSample=async(prompt,opts={})=>{ const r=await api("ai",{prompt}); opts.onText&&opts.onText({text:r.text}); if(!String(r.text||"").trim()) throw {code:"empty_completion"}; return {text:r.text,truncated:false}; };
+cloudSample.json=async(prompt,opts={})=>{ const r=await api("ai",{prompt,json:true}); opts.onText&&opts.onText({text:r.text}); return parseLooseJSON(r.text); };
+/* saved CVs in the Google Sheet */
+function cloudSV(){ return {kind:"cloud",
+  list:async()=>(await api("listCVs")).cvs||[],
+  get:async id=>{ const r=await api("getCV",{id}); return r.cv; },
+  put:async(id,rec)=>{ await api("saveCV",{id,record:rec}); },
+  patch:async(id,p)=>{ await api("patchCV",{id,patch:p}); },
+  del:async id=>{ await api("deleteCV",{id}); }}; }
+/* ---------- login screen ---------- */
+let GIS_READY=null;
+function loadGIS(){ if(GIS_READY) return GIS_READY; GIS_READY=new Promise((res,rej)=>{ const s=document.createElement("script"); s.src="https://accounts.google.com/gsi/client"; s.async=true; s.onload=res; s.onerror=()=>rej(new Error("gis")); document.head.appendChild(s); }); return GIS_READY; }
+function showLogin(msg){ $("login").hidden=false; $("app").hidden=true; $("setup").hidden=true; $("acct").hidden=true; $("openSetup").hidden=true; $("loginSt").className="status"+(msg?" err":""); $("loginSt").textContent=msg||"";
+  loadGIS().then(()=>{ google.accounts.id.initialize({client_id:CLOUD.clientId,callback:onCredential,auto_select:true,itp_support:true,use_fedcm_for_prompt:true});
+    google.accounts.id.renderButton($("gbtn"),{theme:"filled_blue",size:"large",shape:"pill",text:"continue_with",logo_alignment:"left"}); google.accounts.id.prompt(); })
+  .catch(()=>{ $("loginSt").className="status err"; $("loginSt").textContent="Couldn't load Google sign-in. Check your connection or ad blocker, then reload."; }); }
+async function onCredential(r){ const p=sessSet(r.credential); IDT=r.credential; if(!p){ $("loginSt").textContent="Sign-in failed. Try again."; return; } await afterLogin(); }
+async function afterLogin(){
+  const st=$("loginSt"); st.className="status"; st.textContent="Signing you in…";
+  try{ ME=await api("me"); }catch(e){ st.className="status err"; st.textContent=CLOUD_MSG[e.code]||errMsg(e); return; }
+  USER=ME.user; $("login").hidden=true; $("openSetup").hidden=false;
+  $("acct").hidden=false; $("acctName").textContent=USER.name||USER.email; $("acctPic").src=USER.picture||""; $("acctPic").hidden=!USER.picture;
+  SV=cloudSV(); $("svWhere").textContent="Saved to your account"; CURID=null; svRefresh();
+  PROFILE=ME.profile||null; if(PROFILE) lsSet(PKey(),PROFILE);
+  if(PROFILE){ applyProfile(); closeSetup(); $("status").className="status"; $("status").textContent=`Signed in as ${USER.email}. Paste a job description and click Plan my CV.`; }
+  else openSetup();
+}
+function signOut(){ try{ google.accounts.id.disableAutoSelect(); }catch(e){} sessClear(); USER=null; ME=null; PROFILE=null; SV=null; SVROWS=[]; CV=null; PLAN=null;
+  $("svList").innerHTML=""; $("result").hidden=true; $("emptyState").hidden=false; showLogin("Signed out."); }
+async function deleteAccount(){ const b=$("suDelAcct"), st=$("setupSt");
+  if(b.dataset.armed!=="1"){ b.dataset.armed="1"; b.textContent="Yes, delete my profile, all my saved CVs and my account"; st.className="status err"; st.textContent="This permanently deletes your data from the server. Click again to confirm."; return; }
+  try{ await api("deleteMyData"); try{ localStorage.removeItem(PKey()); }catch(e){} signOut(); $("loginSt").className="status"; $("loginSt").textContent="Your account and all its data were deleted."; }
+  catch(e){ st.className="status err"; st.textContent=CLOUD_MSG[e.code]||errMsg(e); } }
+$("signOut").onclick=signOut;
+
 /* ---------- first-time setup: the user's profile (facts, sections, design) and AI access ---------- */
 const PK="cvtailor.profile.v1";
 let SD=null;
@@ -2134,8 +2207,9 @@ const DEMO=()=>{ const p=blankProfile(); Object.assign(p.person,{name:"Alex Morg
     {title:"AWARDS & ACTIVITIES",kind:"list",entries:[{facts:"Winner, Northfield Case Challenge 2026 (out of 48 teams)"},{facts:"Vice President, Product Club (120 members)"}]}];
   p.skills=["Product Management","Market Research","Go-to-Market Strategy","SQL","React","Agile / Scrum"]; p.certifications=["Google – Digital Marketing | Mar 2025"]; p.languages=["English","Spanish"]; p.interests=["Running","Board games"];
   p.notes="This is a fictional demo profile. Replace it with your own facts."; return p; };
-function loadProfile(){ return lsGet(PK,null); }
-async function storeProfile(p){ p.updated=ymd(); lsSet(PK,p); try{ if(SV&&SV.kind==="db") await SV.put("profile",{profile:p,updatedAt:Date.now(),title:"__profile"}); }catch(e){} }
+const PKey=()=>PK+(USER?":"+USER.email:"");
+function loadProfile(){ return lsGet(PKey(),null); }
+async function storeProfile(p){ p.updated=ymd(); lsSet(PKey(),p); if(USER){ await api("saveProfile",{profile:p}); return; } try{ if(SV&&SV.kind==="db") await SV.put("profile",{profile:p,updatedAt:Date.now(),title:"__profile"}); }catch(e){} }
 const fieldsP=[["name","Full name *"],["headline","Headline / programme line (e.g. MBA, Marketing · 2025–2027)"],["email","Email *"],["phone","Phone"],["linkedin","LinkedIn URL"],["website","Portfolio / website (used for the QR code)"],["github","GitHub URL"],["location","City, country"],["dob","Date of birth (only if your market expects it)"]];
 const inp=(k,v,ph,extra="")=>`<input type="text" data-k="${k}" value="${esc(v||"")}" placeholder="${esc(ph||"")}" aria-label="${esc(ph||k)}" ${extra}>`;
 function renderSetup(){
@@ -2149,6 +2223,7 @@ function renderSetup(){
     <div class="status" id="suImpSt" role="status"></div></fieldset>
   <fieldset class="su" id="su-ai"><legend>AI access</legend>
     <div id="suAiClaude" class="note" hidden><b>Running inside Claude:</b> no key needed. Claude does the writing.</div>
+    ${ME&&ME.ownerKey?`<div class="note"><b>Shared key available:</b> your account can use the shared AI key (${esc(ME.cap)} AI calls a day; a CV takes about 5–8). Add your own key below for unlimited use; your own key is used first.</div>`:""}
     <div id="suAiKey"><p class="note">This tool runs in your browser. Bring your own API key: it is stored only in this browser and sent only to the provider you pick. Or open the tool inside Claude, where no key is needed.</p>
     <div class="row"><div><label for="suProv">Provider</label><select id="suProv">${Object.entries(AI_PROV).map(([k,v])=>`<option value="${k}" ${c.provider===k?"selected":""}>${esc(v.label)}</option>`).join("")}</select></div>
     <div><label for="suModel">Model</label><input type="text" id="suModel" value="${esc(c.model||AI_PROV[c.provider||"anthropic"].model)}" placeholder="model id"></div></div>
@@ -2156,6 +2231,7 @@ function renderSetup(){
     <label for="suKey">API key</label><input type="password" id="suKey" value="${esc(c.key||"")}" placeholder="paste your key" autocomplete="off">
     <div class="row" style="gap:8px"><button type="button" id="suTest">Test the key</button><a id="suKeyLink" class="link" target="_blank" rel="noopener" href="${esc(AI_PROV[c.provider||"anthropic"].keyUrl||"#")}">Where do I get a key?</a></div>
     <div class="status" id="suAiSt" role="status"></div></div></fieldset>
+  ${USER?`<fieldset class="su"><legend>Account</legend><p class="note">Signed in as <b>${esc(USER.email)}</b>. Your profile and saved CVs are stored on the CV Tailor server (a Google Sheet run by the app's owner) so you can use them on any device. Your AI key stays in this browser only. PDFs download to your device.</p><div><button type="button" class="del" id="suDelAcct">Delete my account and all my data</button></div></fieldset>`:""}
   <fieldset class="su"><legend>About you</legend><div class="sugrid">${fieldsP.map(([k,ph])=>`<div><label>${esc(ph)}</label>${inp("person."+k,(p.person||{})[k],ph)}</div>`).join("")}</div></fieldset>
   <fieldset class="su"><legend>Education <span class="mu">(newest first; copied onto every CV exactly)</span></legend><div id="suEdu">${(p.education||[]).map((e,i)=>`<div class="surow">${inp(`education.${i}.degree`,e.degree,"Degree / programme")}${inp(`education.${i}.institute`,e.institute,"Institute")}${inp(`education.${i}.score`,e.score,"Grade (e.g. 8.2 CGPA)","style='max-width:150px'")}${inp(`education.${i}.dates`,e.dates,"Dates (2021 – 2025)","style='max-width:150px'")}<button type="button" data-del="edu.${i}" aria-label="Remove education row">✕</button></div>`).join("")}</div>
     <button type="button" class="link" id="suAddEdu">+ Add education</button></fieldset>
@@ -2218,7 +2294,7 @@ function wireSetup(){
   $("suAddEdu").onclick=()=>{ readSetup(); SD.education.push({degree:"",institute:"",score:"",dates:""}); renderSetup(); };
   $("suAddSec").onclick=()=>{ readSetup(); SD.sections.push({title:"NEW SECTION",kind:"bullets",entries:[{org:"",role:"",dates:"",link:"",facts:""}]}); renderSetup(); };
   $("suProv").onchange=()=>{ const v=$("suProv").value; $("suModel").value=AI_PROV[v].model; $("suBaseRow").hidden=v!=="compat"; $("suKeyLink").href=AI_PROV[v].keyUrl||"#"; };
-  $("suTest").onclick=async()=>{ const st=$("suAiSt"); lsSet(AIK,readAi()); st.className="status"; st.textContent="Testing…";
+  $("suTest").onclick=async()=>{ const st=$("suAiSt"); lsSet(AIKey(),readAi()); st.className="status"; st.textContent="Testing…";
     try{ const r=await httpSample.json('Return {"ok":true}'); st.textContent=r&&r.ok?"Works. You're set.":"Connected, but the answer was unexpected. It may still work."; }catch(e){ st.className="status err"; st.textContent=errMsg(e); } };
   $("suDemo").onclick=()=>{ SD=DEMO(); renderSetup(); $("suImpSt").textContent="Demo profile loaded (fictional). Replace it with your own facts before you use it for real."; };
   $("suImp").onclick=()=>$("suJson").click();
@@ -2226,6 +2302,7 @@ function wireSetup(){
   $("suCv").onclick=()=>$("suCvFile").click();
   $("suCvFile").onchange=()=>importCvToProfile();
   $("suLogo").onchange=async()=>{ const f=$("suLogo").files[0]; if(!f) return; readSetup(); SD.design.logo=await imgToPng(f); renderSetup(); };
+  if($("suDelAcct")) $("suDelAcct").onclick=deleteAccount;
   if($("suLogoX")) $("suLogoX").onclick=()=>{ readSetup(); SD.design.logo=""; renderSetup(); };
   inClaude().then(v=>{ $("suAiClaude").hidden=!v; $("suAiKey").hidden=!!v; });
 }
@@ -2233,7 +2310,7 @@ function imgToPng(f){ return new Promise((res,rej)=>{ const r=new FileReader(); 
 async function docxText(buf){ const z=await JSZip.loadAsync(buf); const xml=await z.file("word/document.xml").async("string"); return xml.replace(/<w:tab\/>/g," ").split(/<\/w:p>/).map(p=>p.replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').trim()).filter(Boolean).join("\n"); }
 async function importCvToProfile(){
   const f=$("suCvFile").files[0]; $("suCvFile").value=""; if(!f) return; const st=$("suImpSt"); st.className="status";
-  if(!(await inClaude())) lsSet(AIK,readAi());
+  if(!(await inClaude())) lsSet(AIKey(),readAi());
   const sample=await getSample(st); if(!sample) return;
   Proc.start("Reading your CV",["Reading the file","Turning it into your profile"]);
   try{ Proc.step(0); const buf=await f.arrayBuffer();
@@ -2264,8 +2341,9 @@ async function saveSetup(){
   p.sections=(p.sections||[]).filter(s=>String(s.title||"").trim()).map(s=>Object.assign(s,{title:String(s.title).trim(),entries:(s.entries||[]).filter(e=>Object.values(e).some(v=>String(v||"").trim()))}));
   p.education=(p.education||[]).filter(e=>e.degree||e.institute);
   const miss=validateProfile(p); if(miss.length){ st.className="status err"; st.textContent="Please add "+miss.join(", ")+"."; return; }
-  if(!(await inClaude())){ const a=readAi(); lsSet(AIK,a); if(!a.key){ st.className="status err"; st.textContent="Add an AI key under AI access (or open this tool inside Claude)."; $("su-ai").scrollIntoView({behavior:"smooth"}); return; } }
-  PROFILE=p; await storeProfile(p); applyProfile(); closeSetup();
+  if(!(await inClaude())){ const a=readAi(); lsSet(AIKey(),a); if(!a.key&&!(ME&&ME.ownerKey)){ st.className="status err"; st.textContent="Add an AI key under AI access (or open this tool inside Claude)."; $("su-ai").scrollIntoView({behavior:"smooth"}); return; } }
+  try{ await storeProfile(p); }catch(e){ st.className="status err"; st.textContent="Couldn't save your profile to your account: "+(CLOUD_MSG[e.code]||errMsg(e)); return; }
+  PROFILE=p; applyProfile(); closeSetup();
   $("status").className="status"; $("status").textContent=`Profile saved. Paste a job description and click Plan my CV.`;
 }
 function exportProfile(){ const p=readSetup(); const blob=new Blob([JSON.stringify({app:"cv-tailor",profile:p},null,1)],{type:"application/json"}); dlBlob(blob,((p.person||{}).name||"profile").replace(/\s+/g,"_")+"_cv-tailor-profile.json"); }
@@ -2283,8 +2361,9 @@ function dlBlob(blob,fn){ const u=URL.createObjectURL(blob), a=document.createEl
 document.querySelectorAll('input[name="tpl"]').forEach(r=>r.onchange=()=>{ if(PROFILE) setTemplate(r.value); });
 /* ---------- start: load the profile (browser first, then the Claude account store), or run first-time setup ---------- */
 (async()=>{
+  if(cloudOn()){ $("openSetup").hidden=true; const s=sessGet(); if(s){ IDT=s.t; await afterLogin(); if(USER) return; } showLogin(); return; }
   PROFILE=loadProfile();
-  try{ await SVREADY; if(!PROFILE&&SV&&SV.kind==="db"){ const r=await SV.get("profile"); if(r&&r.profile){ PROFILE=r.profile; lsSet(PK,PROFILE); } } }catch(e){}
+  try{ await SVREADY; if(!PROFILE&&SV&&SV.kind==="db"){ const r=await SV.get("profile"); if(r&&r.profile){ PROFILE=r.profile; lsSet(PKey(),PROFILE); } } }catch(e){}
   if(PROFILE){ applyProfile(); closeSetup(); }
   else openSetup();
   inClaude();
