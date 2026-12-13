@@ -194,7 +194,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .cv.ws .hd .nm{font-size:calc(var(--k,1)*14.6pt)}.cv.ws .hd img{width:118pt;max-width:none;max-height:none}
 .cv.ws .ac{grid-template-columns:26pt 12pt 1fr}.cv.ws .ac .yr{font-size:calc(var(--k,1)*12pt)}
 .cvs .ftc{position:absolute;left:30pt;right:30pt;bottom:8pt;display:flex;justify-content:space-between;font-style:italic;font-size:calc(var(--k,1)*10pt)}
-.brand{font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:var(--panel)}.brand b{color:var(--accent)}
+.brand{white-space:nowrap;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:var(--panel)}.brand b{color:var(--accent)}
 .brandfoot{text-align:center;font-size:12.5px;color:var(--muted);padding:6px 0 0}.brandfoot a{color:var(--accent)}
 fieldset.su{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px;display:grid;gap:8px}
 fieldset.su legend{font-weight:600;padding:0 6px}
@@ -406,7 +406,7 @@ fieldset.su legend{font-weight:600;padding:0 6px}
       </div>
     </section>
   </div>
-  <footer class="brandfoot">CV Tailor is free and open source (MIT) · built by <a href="__BRAND_URL__" target="_blank" rel="noopener">__BRAND_NAME__</a> · <a href="__REPO_URL__" target="_blank" rel="noopener">source on GitHub</a> · your data stays in your browser</footer>
+  <footer class="brandfoot">CV Tailor is free and open source (MIT) · built by <a href="__BRAND_URL__" target="_blank" rel="noopener">__BRAND_NAME__</a> · <a href="__REPO_URL__" target="_blank" rel="noopener">source on GitHub</a> · <span id="dataNote">your data stays in your browser</span></footer>
 </div>
 
 <aside id="lpDrawer" class="lpd" hidden aria-labelledby="lpTitle">
@@ -2180,12 +2180,13 @@ async function afterLogin(){
   else openSetup();
 }
 function signOut(){ try{ google.accounts.id.disableAutoSelect(); }catch(e){} sessClear(); USER=null; ME=null; PROFILE=null; SV=null; SVROWS=[]; CV=null; PLAN=null;
-  $("svList").innerHTML=""; $("result").hidden=true; $("emptyState").hidden=false; showLogin("Signed out."); }
+  $("who").textContent="not signed in"; $("svList").innerHTML=""; $("result").hidden=true; $("emptyState").hidden=false; showLogin("Signed out."); }
 async function deleteAccount(){ const b=$("suDelAcct"), st=$("setupSt");
   if(b.dataset.armed!=="1"){ b.dataset.armed="1"; b.textContent="Yes, delete my profile, all my saved CVs and my account"; st.className="status err"; st.textContent="This permanently deletes your data from the server. Click again to confirm."; return; }
   try{ await api("deleteMyData"); try{ localStorage.removeItem(PKey()); }catch(e){} signOut(); $("loginSt").className="status"; $("loginSt").textContent="Your account and all its data were deleted."; }
   catch(e){ st.className="status err"; st.textContent=CLOUD_MSG[e.code]||errMsg(e); } }
 $("signOut").onclick=signOut;
+if(cloudOn()){ const f=$("dataNote"); if(f) f.textContent="profiles and CVs saved to your account; your AI key stays in your browser"; }
 
 /* ---------- first-time setup: the user's profile (facts, sections, design) and AI access ---------- */
 const PK="cvtailor.profile.v1";
