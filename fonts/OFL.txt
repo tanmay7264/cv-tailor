@@ -1,0 +1,9 @@
+The fonts in this folder are licensed under the SIL Open Font License, Version 1.1
+(https://openfontlicense.org/open-font-license-official-text/):
+
+- Liberation Serif (Regular, Bold, Italic, Bold Italic). Copyright (c) 2012 Red Hat, Inc.
+  Liberation is a trademark of Red Hat, Inc. Metric-compatible with Times New Roman.
+- EB Garamond (Regular, Bold, Italic, Bold Italic). Copyright 2017 The EB Garamond Project Authors
+  (https://github.com/octaviopardo/EBGaramond12).
+
+They are embedded unmodified into the generated PDFs.

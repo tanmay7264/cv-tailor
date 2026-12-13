@@ -1,0 +1,17 @@
+"""Build index.html (the whole app, one self-contained file) from src/app.src.html + the open fonts in fonts/.
+Usage: python3 build.py            (writes index.html at the repo root, ready for GitHub Pages)
+Branding and the repo link can be changed with environment variables: CVT_BRAND_NAME, CVT_BRAND_URL, CVT_REPO_URL."""
+import base64, json, os
+from pathlib import Path
+R = Path(__file__).resolve().parent
+fonts = {f.name: base64.b64encode(f.read_bytes()).decode() for f in sorted((R / 'fonts').glob('*.ttf'))}
+assert len(fonts) == 8, 'expected the 8 TTFs in fonts/'
+s = (R / 'src' / 'app.src.html').read_text()
+for k, v in {'__FONTS__': json.dumps(fonts),
+             '__BRAND_NAME__': os.environ.get('CVT_BRAND_NAME', 'Tanmay Narnaware'),
+             '__BRAND_URL__': os.environ.get('CVT_BRAND_URL', 'https://tanmayportfolio.me'),
+             '__REPO_URL__': os.environ.get('CVT_REPO_URL', 'https://github.com/tanmay7264/cv-tailor')}.items():
+    assert k in s, k
+    s = s.replace(k, v)
+(R / 'index.html').write_text(s)
+print('built index.html', len(s))
