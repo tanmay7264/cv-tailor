@@ -8,7 +8,7 @@ fonts = {f.name: base64.b64encode(f.read_bytes()).decode() for f in sorted((R / 
 assert len(fonts) == 8, 'expected the 8 TTFs in fonts/'
 s = (R / 'src' / 'app.src.html').read_text()
 for k, v in {'__FONTS__': json.dumps(fonts),
-             '__WS_LOGO__': base64.b64encode((R / 'assets' / 'weschool-logo.png').read_bytes()).decode(),
+             '__WS_LOGO_SVG__': json.dumps((R / 'assets' / 'weschool-logo.svg').read_text()).replace('</', '<\\/'),
              '__BRAND_NAME__': os.environ.get('CVT_BRAND_NAME', 'Tanmay Narnaware'),
              '__BRAND_URL__': os.environ.get('CVT_BRAND_URL', 'https://tanmayportfolio.me'),
              '__REPO_URL__': os.environ.get('CVT_REPO_URL', 'https://github.com/tanmay7264/cv-tailor')}.items():

@@ -98,4 +98,4 @@ The libraries load from jsDelivr: pdfmake 0.2.10, pdf.js 3.11.174, JSZip 3.10.1,
 
 Built by **Tanmay Narnaware**: [tanmayportfolio.me](https://tanmayportfolio.me) · [LinkedIn](https://www.linkedin.com/in/ktanmayn).
 
-Code: MIT, see `LICENSE`. The WeSchool logo (`assets/weschool-logo.png`) belongs to S P Mandali's Prin. L. N. Welingkar Institute of Management Development and Research. It's included only so students can make the institute's placement CV format, and it isn't covered by the MIT licence. Fonts: SIL Open Font License 1.1, see `fonts/OFL.txt`.
+Code: MIT, see `LICENSE`. The WeSchool logo (`assets/weschool-logo.svg`) belongs to S P Mandali's Prin. L. N. Welingkar Institute of Management Development and Research. It's included only so students can make the institute's placement CV format, and it isn't covered by the MIT licence. Fonts: SIL Open Font License 1.1, see `fonts/OFL.txt`.

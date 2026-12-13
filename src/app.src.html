@@ -1482,7 +1482,7 @@ function classicRenderProof(){
 }
 
 /* ---------- WeSchool final-placements template: the exact layout of the original (lavender bars, Times New Roman, logo, timeline, footer); content comes from the profile ---------- */
-const WS_LOGO="data:image/png;base64,__WS_LOGO__"; /* the WeSchool logo, always top right on this template */
+const WS_LOGO_SVG=__WS_LOGO_SVG__; const WS_LOGO="data:image/svg+xml;base64,"+btoa(WS_LOGO_SVG); /* the WeSchool logo, always top right on this template */
 const WS_LAV="#E4B8F6", WS_LINK="#5B2C83", WS_GREEN="#6aa84f";
 function wsCfg(){ const w=(prof().design||{}).ws||{}; return {exchange:w.exchange!==false,country:String(w.country||"").trim(),ngo:String(w.ngo||"").trim(),year:String(w.year||"2027").trim()}; }
 function wsParts(){ const w=wsCfg(); const P=[
@@ -1560,7 +1560,7 @@ function wsDocDef(c,s,lhh=1.08,sb){ c=clean(c); const sMain=s; if(sb!=null) s=sb
   ];
   const sideS=s; s=sMain;
   const main=[
-    {columns:[{stack:[{text:c.name||"",bold:true},{text:c.headline||"",bold:true}],font:"Serif",fontSize:s+4.6,lineHeight:1.05,margin:[0,2,0,0]},...(d.logo?[{image:"logo",width:118,alignment:"right"}]:[])]},
+    {columns:[{stack:[{text:c.name||"",bold:true},{text:c.headline||"",bold:true}],font:"Serif",fontSize:s+4.6,lineHeight:1.05,margin:[0,2,0,0]},{svg:WS_LOGO_SVG,width:118,alignment:"right"}]},
     Object.assign(line(MW),{margin:[0,2,0,0]})
   ];
   const arrow=()=>({canvas:[{type:"polyline",closePath:true,color:"#111",lineColor:"#111",lineWidth:0.5,points:[{x:0,y:2},{x:8,y:5.6},{x:0,y:9.2},{x:2.6,y:5.6}]}]});
@@ -1585,7 +1585,6 @@ function wsDocDef(c,s,lhh=1.08,sb){ c=clean(c); const sMain=s; if(sb!=null) s=sb
   return {pageSize:"A4",pageMargins:[18,14,15,28],
     background:()=>({canvas:[{type:"rect",x:14,y:12,w:145,h:805,color:LAV}]}),
     footer:()=>({columns:[{text:"S P Mandali’s Prin. L. N. Welingkar Institute of Management Development and Research",italics:true},{text:"Final Placements "+w.year,italics:true,alignment:"right",width:"auto"}],font:"Serif",fontSize:10,margin:[30,6,15,0]}),
-    images:d.logo?{logo:d.logo}:{},
     content:[{columns:[{width:SW,stack:side,font:"Serif",fontSize:sideS+0.3,lineHeight:sb!=null?1.08:lhh},{width:"*",stack:main}],columnGap:6}],
     defaultStyle:{font:"Serif",fontSize:s,lineHeight:lhh,color:"#0D0D0D"},
     info:{title:(c.name||"CV")+" – CV",author:c.name||"",creator:"CV Tailor (open source, by __BRAND_NAME__)"}};
