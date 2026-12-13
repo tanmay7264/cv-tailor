@@ -5,6 +5,10 @@ Accounts (optional): CVT_BACKEND_URL (the Apps Script web app /exec URL) and CVT
 import base64, json, os
 from pathlib import Path
 R = Path(__file__).resolve().parent
+# site.env (optional) holds the public deployment settings for the hosted site: CVT_BACKEND_URL, CVT_GOOGLE_CLIENT_ID
+if (R / 'site.env').exists() and not os.environ.get('CVT_LOCAL'):
+    for ln in (R / 'site.env').read_text().splitlines():
+        if '=' in ln and not ln.startswith('#'): k, v = ln.split('=', 1); os.environ.setdefault(k.strip(), v.strip())
 fonts = {f.name: base64.b64encode(f.read_bytes()).decode() for f in sorted((R / 'fonts').glob('*.ttf'))}
 assert len(fonts) == 8, 'expected the 8 TTFs in fonts/'
 s = (R / 'src' / 'app.src.html').read_text()
@@ -17,5 +21,6 @@ for k, v in {'__FONTS__': json.dumps(fonts),
              '__REPO_URL__': os.environ.get('CVT_REPO_URL', 'https://github.com/tanmay7264/cv-tailor')}.items():
     assert k in s, k
     s = s.replace(k, v)
-(R / 'index.html').write_text(s)
-print('built index.html', len(s))
+out = Path(os.environ.get('CVT_OUT', R / 'index.html'))
+out.write_text(s)
+print('built', out.name, len(s))

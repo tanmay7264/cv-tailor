@@ -2128,7 +2128,7 @@ Return ONLY JSON with this exact shape:
 ${I.tail}`;}
 
 /* ---------- accounts: Sign in with Google + the Apps Script backend (Google Sheet). Off when no backend is configured. ---------- */
-const CLOUD={url:"",clientId:""};
+const CLOUD={url:"https://script.google.com/macros/s/AKfycbybRhl6-EpIozNJpybSQlOZPxuteoxFT2XQEoFphfY6aBZadceggqX0fsH0brEjY82D/exec",clientId:"1026297504551-uh0lc5v9sdip49srhd1n0pl6585p9f1c.apps.googleusercontent.com"};
 const cloudOn=()=>/^https:\/\//.test(CLOUD.url)&&/apps\.googleusercontent\.com$/.test(CLOUD.clientId);
 let USER=null, ME=null, IDT=null;
 const SK="cvtailor.session.v1";

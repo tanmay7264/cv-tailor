@@ -9,9 +9,7 @@ exec(_src[:_src.index('def route(page):')], _ns); MOCK, MAP, V = _ns['MOCK'], _n
 R = Path(__file__).resolve().parent; ROOT = R.parent; PORT = 8765
 BACKEND = 'https://script.google.com/macros/s/TESTDEPLOY/exec'; CID = 'test-client.apps.googleusercontent.com'
 env = dict(os.environ, CVT_BACKEND_URL=BACKEND, CVT_GOOGLE_CLIENT_ID=CID)
-subprocess.run(['python3', 'build.py'], cwd=ROOT, env=env, check=True, capture_output=True)
-html = (ROOT / 'index.html').read_text(); (R / 'index_cloud.html').write_text(html)
-subprocess.run(['python3', 'build.py'], cwd=ROOT, check=True, capture_output=True)  # restore local-mode build
+subprocess.run(['python3', 'build.py'], cwd=ROOT, env=dict(env, CVT_LOCAL='1', CVT_OUT=str(R / 'index_cloud.html')), check=True, capture_output=True)
 srv = subprocess.Popen(['node', str(R / 'gas_mock_server.js'), str(PORT)], stdout=subprocess.PIPE); time.sleep(1.2)
 def jwt(email, name):
     p = base64.urlsafe_b64encode(json.dumps({'aud': CID, 'email': email, 'name': name, 'exp': int(time.time()) + 3600}).encode()).decode().rstrip('=')

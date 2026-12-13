@@ -45,6 +45,7 @@ In Apps Script, open **Project Settings → Script Properties** and add these:
 4. After you change `Code.gs`, use **Deploy → Manage deployments → Edit → New version**. The URL stays the same.
 
 ### 5. Build the site with your backend
+Put the two values in `site.env` (it is read by `build.py`), or pass them as environment variables:
 ```bash
 CVT_BACKEND_URL="https://script.google.com/macros/s/…/exec" \
 CVT_GOOGLE_CLIENT_ID="….apps.googleusercontent.com" \

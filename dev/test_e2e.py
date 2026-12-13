@@ -50,6 +50,8 @@ def route(page):
         r.fulfill(path=str(V / MAP[u]), content_type='application/javascript')
     page.route('https://cdn.jsdelivr.net/npm/**', h)
 
+import subprocess, os
+subprocess.run(['python3','build.py'],cwd=ROOT,check=True,capture_output=True,env=dict(os.environ,CVT_LOCAL='1',CVT_OUT=str(R/'index_local.html')))
 ok = True
 def check(c, msg):
     global ok
@@ -60,7 +62,7 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={'width': 1400, 'height': 1000})
     errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
     route(pg); pg.add_init_script(MOCK)
-    pg.goto((ROOT / 'index.html').as_uri())
+    pg.goto((R / 'index_local.html').as_uri())
     pg.wait_for_selector('#setup:not([hidden])')
     check(pg.is_visible('#setupBody #suDemo'), 'first-time setup shown on a fresh browser')
     check('Tanmay Narnaware' in pg.inner_text('header.top') and 'tanmayportfolio.me' in pg.get_attribute('a.brand', 'href'), 'branding + portfolio link in header')
@@ -126,7 +128,7 @@ with sync_playwright() as p:
         check(bad not in calls, f'no "{bad}" in any AI prompt')
     check(not errs, 'no page errors ' + str(errs[:3]))
     # outside Claude: setup asks for a key
-    pg2 = b.new_page(); route(pg2); pg2.goto((ROOT / 'index.html').as_uri())
+    pg2 = b.new_page(); route(pg2); pg2.goto((R / 'index_local.html').as_uri())
     pg2.wait_for_selector('#setup:not([hidden])'); pg2.wait_for_timeout(500)
     check(pg2.is_visible('#suKey') and not pg2.is_visible('#suAiClaude'), 'outside Claude: API key fields shown')
     pg2.click('#suDemo'); pg2.click('#setupSave'); pg2.wait_for_timeout(300)
