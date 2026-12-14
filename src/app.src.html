@@ -141,61 +141,55 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .grade ul{margin:0;padding-left:18px}
 .wc{font-family:var(--mono);font-size:12px}
 /* ---- CV proof (mirrors the PDF) — fixed print colours on purpose ---- */
-/* ---- CV proof: Sidebar layout (mirrors the PDF; pt units; print colours from the profile) ---- */
-.cv{width:var(--pw,595.3pt);height:var(--ph,841.9pt);background:#fff;color:#0D0D0D;font-family:var(--cvfont,CVSerif);position:relative;font-size:calc(var(--k,1)*10pt);line-height:calc(var(--lhk,1)*1.12);overflow:hidden}
-.cv .sdbg{position:absolute;left:14pt;top:12pt;width:145pt;bottom:12pt;background:var(--accbg)}
-.cv .sd{position:absolute;left:18pt;top:14pt;width:141pt;font-family:var(--cvfont,CVSerif);font-size:calc(var(--k,1)*10.3pt)}
-.cv .mn{position:absolute;left:165pt;top:14pt;right:15pt}
+/* ---- CV proof: the WeSchool template (mirrors the PDF; pt units; fixed print colours on purpose) ---- */
+.cv{width:595.3pt;height:841.9pt;background:#fff;color:#0D0D0D;font-family:CVSerif,"Times New Roman",serif;position:relative;font-size:calc(var(--k,1)*10pt);line-height:calc(var(--lhk,1)*1.12);overflow:hidden}
+.cv .sdbg{position:absolute;left:14pt;top:12pt;width:145pt;height:805pt;background:#E4B8F6}
+.cv .sd{position:absolute;left:18pt;top:14pt;width:141pt;font-family:CVSerif,"Times New Roman",serif;font-size:calc(var(--k,1)*10.3pt)}
+.cv .mn{position:absolute;left:165pt;top:14pt;width:415pt}
 .cv [contenteditable]{outline:none;border-radius:2px}
 .cv [contenteditable]:empty::before,.cvs [contenteditable]:empty::before{content:"Type here…";color:#9a9a9a;font-weight:400}
 .cv [contenteditable] div,.cvs [contenteditable] div{display:inline}
 .cv [contenteditable]:hover{box-shadow:0 0 0 1px #c9a3dc}
-.cv [contenteditable]:focus{box-shadow:0 0 0 2px var(--acc)}
+.cv [contenteditable]:focus{box-shadow:0 0 0 2px #6b2fa0}
 .cv .ct{font-weight:700;margin-bottom:1pt}
 .cv .em{font-size:calc(var(--k,1)*6.6pt);white-space:nowrap}
-.cv .lk{color:var(--accdk);text-decoration:underline}
-.cv .qrw{display:flex;gap:6pt;align-items:center;margin-top:7pt}
+.cv .lk{color:#5B2C83;text-decoration:underline}
+.cv .qrw{display:flex;gap:6pt;align-items:center;margin-top:7pt}.cv .qrw img{width:54pt;height:54pt}
 .cv .fh{font-weight:700;font-size:calc(var(--k,1)*10.7pt);margin:10pt 0 2pt}
 .cv .fx{margin-left:6pt}
 .cv h4{font-size:calc(var(--k,1)*10.7pt);margin:9pt 0 3pt;font-weight:700;text-decoration:underline}
 .cv .sd ul{margin:0;padding-left:20pt;font-weight:700}
 .cv .tl{display:grid;gap:4pt}
-.cv .ac{display:grid;grid-template-columns:31pt 12pt 1fr;font-weight:700;align-items:center;position:relative}
-.cv .ac .yr{font-size:calc(var(--k,1)*11.5pt);white-space:nowrap}
+.cv .ac{display:grid;grid-template-columns:26pt 12pt 1fr;font-weight:700;align-items:center;position:relative}
+.cv .ac .yr{font-size:min(calc(var(--k,1)*12pt),12pt);white-space:nowrap}
 .cv .ac .nd{height:100%;position:relative}
-.cv .ac .nd::before{content:"";position:absolute;left:4.4pt;top:-4pt;bottom:-4pt;width:3.2pt;background:var(--acc)}
+.cv .ac .nd::before{content:"";position:absolute;left:4.4pt;top:-4pt;bottom:-4pt;width:3.2pt;background:#6aa84f}
 .cv .ac:first-child .nd::before{top:50%}.cv .ac:last-child .nd::before{bottom:50%}
 .cv .ac .nd::after{content:"";position:absolute;left:1.8pt;top:calc(50% - 4.2pt);width:7.6pt;height:7.6pt;border-radius:50%;background:#fff;border:.8pt solid #9a9a9a}
 .cv .hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:.8pt solid #444;padding-bottom:2pt}
-.cv .hd .nm{font-family:var(--cvfont,CVSerif);font-size:calc(var(--k,1)*16pt);font-weight:700;line-height:calc(var(--lhk,1)*1.05)}
-.cv .hd .nm.hl{font-size:calc(var(--k,1)*12.4pt)}.cv .hd img{max-width:118pt;max-height:44pt}
-.cv .br{background:var(--accbg);font-weight:700;display:flex;justify-content:space-between;gap:8pt;padding:2.2pt 12pt 2.2pt 2pt;margin:6pt -8pt 3pt -2pt;font-size:calc(var(--k,1)*10.9pt)}
+.cv .hd .nm{font-family:CVSerif,"Times New Roman",serif;font-size:calc(var(--k,1)*14.6pt);font-weight:700;line-height:calc(var(--lhk,1)*1.05)}
+.cv .hd img{width:118pt}
+.cv .br{background:#E4B8F6;font-weight:700;display:flex;justify-content:space-between;gap:8pt;padding:2.2pt 12pt 2.2pt 2pt;margin:6pt -8pt 3pt -2pt;font-size:calc(var(--k,1)*10.9pt)}
 .cv .rl{display:flex;justify-content:space-between;gap:8pt;font-weight:700;margin:1pt 0;font-size:calc(var(--k,1)*10.6pt)}
 .cv ul.bl{margin:0 0 2pt;padding-left:16pt}
 .cv .pa{margin:1pt 0 2pt}
 .cv .vh{font-weight:700;font-size:calc(var(--k,1)*10.6pt);margin-top:1pt}
 .cv .vt{margin:0 0 1pt 36pt}.cv .vt.pt{margin-left:18pt}
-.cv .pj{background:var(--accbg);font-weight:700;font-size:calc(var(--k,1)*10.9pt);padding:2.2pt 12pt 2.2pt 2pt;margin:6pt -8pt 3pt -2pt}
+.cv .pj{background:#E4B8F6;font-weight:700;font-size:calc(var(--k,1)*10.9pt);padding:2.2pt 12pt 2.2pt 2pt;margin:6pt -8pt 3pt -2pt}
 .cv .ach{display:grid;grid-template-columns:14pt 1fr;margin:1pt 0 1pt 4pt}
 .cv .ach .ar{width:0;height:0;border-top:3.6pt solid transparent;border-bottom:3.6pt solid transparent;border-left:8pt solid #111;margin-top:2pt}
-.cvs{width:var(--pw,595.3pt);height:var(--ph,841.9pt);position:relative;background:#fff;color:#0D0D0D;font-family:var(--cvfont,CVGaramond);font-size:calc(var(--k,1)*11pt);line-height:calc(var(--lhk,1)*1.16);padding:22pt 30pt;box-sizing:border-box;overflow:hidden}
-.cvs [contenteditable]{outline:none;border-radius:2px}.cvs [contenteditable]:hover{box-shadow:0 0 0 1px #b9b4f0}.cvs [contenteditable]:focus{box-shadow:0 0 0 2px var(--acc)}
+.cvs{width:595.3pt;height:841.9pt;background:#fff;color:#0D0D0D;font-family:CVGaramond,Garamond,serif;font-size:calc(var(--k,1)*11pt);line-height:calc(var(--lhk,1)*1.16);padding:22pt 30pt;box-sizing:border-box;overflow:hidden}
+.cvs [contenteditable]{outline:none;border-radius:2px}.cvs [contenteditable]:hover{box-shadow:0 0 0 1px #b9b4f0}.cvs [contenteditable]:focus{box-shadow:0 0 0 2px #2212C2}
 .cvs .hd{display:flex;gap:10pt;align-items:center;margin-bottom:4pt}.cvs .hd .nm{flex:1}.cvs .nm{font-size:calc(var(--k,1)*23pt);line-height:calc(var(--lhk,1)*1)}.cvs .gl{font-size:calc(var(--k,1)*15pt);margin-top:4pt}
-.cvs .lk{color:var(--accdk);text-decoration:underline}.cvs .bl{color:var(--acc)}.cvs .b{font-weight:700}
+.cvs .lk{color:#1155CC;text-decoration:underline}.cvs .bl{color:#2212C2}.cvs .b{font-weight:700}
 .cvs .qr{width:50pt;height:50pt;display:block}
 .cvs .sh{font-weight:700;font-size:calc(var(--k,1)*11.4pt);margin:7pt 0 1pt}.cvs .sh.big{font-size:calc(var(--k,1)*13pt);margin-top:9pt}
 .cvs .rw{display:flex;justify-content:space-between;gap:10pt}
 .cvs ul{margin:0 0 2pt;padding-left:14pt}.cvs .pa{margin:0 0 2pt}
-.cv .ft{position:absolute;left:30pt;right:15pt;bottom:8pt;display:flex;justify-content:space-between;font-style:italic;font-size:calc(var(--k,1)*10pt)}
+.cv .ft{position:absolute;left:30pt;right:15pt;top:820pt;display:flex;justify-content:space-between;font-style:italic;font-size:calc(var(--k,1)*10pt)}
 .sbchips{display:flex;flex-wrap:wrap;gap:6px}
-.cv.ws .sdbg{height:805pt;bottom:auto}
-.login{max-width:720px;margin:40px auto;display:grid;gap:14px;justify-items:start}.login #gbtn{min-height:44px}
-.brandrow{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}.brandrow>*{flex:none}
-.acct{display:inline-flex;align-items:center;gap:8px;font-size:13px}.acct img{width:26px;height:26px;border-radius:50%}.cv.ws .ft{top:820pt;bottom:auto}
-.cv.ws .hd .nm{font-size:calc(var(--k,1)*14.6pt)}.cv.ws .hd img{width:118pt;max-width:none;max-height:none}
-.cv.ws .ac{grid-template-columns:26pt 12pt 1fr}.cv.ws .ac .yr{font-size:calc(var(--k,1)*12pt)}
-.cvs .ftc{position:absolute;left:30pt;right:30pt;bottom:8pt;display:flex;justify-content:space-between;font-style:italic;font-size:calc(var(--k,1)*10pt)}
 .brand{white-space:nowrap;font-size:13px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:var(--panel)}.brand b{color:var(--accent)}
+.brandrow{flex-wrap:wrap;justify-content:flex-end;row-gap:6px}.brandrow>*{flex:none}
 .brandfoot{text-align:center;font-size:12.5px;color:var(--muted);padding:6px 0 0}.brandfoot a{color:var(--accent)}
 fieldset.su{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px;display:grid;gap:8px}
 fieldset.su legend{font-weight:600;padding:0 6px}
@@ -204,8 +198,9 @@ fieldset.su legend{font-weight:600;padding:0 6px}
 .susec{border:1px dashed var(--line);border-radius:8px;padding:10px;display:grid;gap:8px;margin-bottom:10px}
 .suent{display:grid;gap:6px;padding-left:10px;border-left:3px solid var(--accent-soft)}.suent .row input{flex:1 1 140px}
 #setup select,#setup input[type=password]{font:inherit;font-size:13.5px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
-#setup input[type=color]{width:60px;height:34px;padding:2px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
 .psum.sticky{position:sticky;bottom:0;background:var(--panel);z-index:5}
+.login{max-width:720px;margin:40px auto;display:grid;gap:14px;justify-items:start}.login #gbtn{min-height:44px}
+.acct{display:inline-flex;align-items:center;gap:8px;font-size:13px}.acct img{width:26px;height:26px;border-radius:50%}
 .lpd{position:fixed;top:0;right:0;bottom:0;width:var(--lpw);background:var(--panel);color:var(--ink);border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(0,0,0,.18);z-index:40;display:flex;flex-direction:column}
 :root{--lpw:min(560px,96vw)}
 @media (min-width:1000px){:root{--lpw:clamp(380px,40vw,620px)} body.lp-open{padding-right:calc(var(--lpw) + 16px)} body.lp-open .grid{grid-template-columns:minmax(0,1fr)} body.lp-open .grid>:first-child{order:2}}
@@ -260,12 +255,11 @@ fieldset.su legend{font-weight:600;padding:0 6px}
   <div class="grid" id="app">
     <section class="card" aria-labelledby="inTitle">
       <div class="step">Inputs</div>
-      <h2 id="inTitle">Which layout, and for which job?</h2>
+      <h2 id="inTitle">Which CV, and for which job?</h2>
 
-      <fieldset class="tplpick"><legend>1 · Layout</legend>
-        <label class="tpl"><input type="radio" name="tpl" value="weschool"><span><b>WeSchool CV</b><span class="mu">Campus placements: the fixed WeSchool format.</span></span></label>
-        <label class="tpl"><input type="radio" name="tpl" value="classic"><span><b>Standard CV</b><span class="mu">Off-campus applications: one column, ATS-friendly.</span></span></label>
-        <label class="tpl"><input type="radio" name="tpl" value="sidebar"><span><b>Sidebar CV</b><span class="mu">Two columns (general use).</span></span></label>
+      <fieldset class="tplpick"><legend>1 · Which CV</legend>
+        <label class="tpl"><input type="radio" name="tpl" value="weschool"><span><b>WeSchool</b><span class="mu">Campus placements. Two-column WeSchool template.</span></span></label>
+        <label class="tpl"><input type="radio" name="tpl" value="standard"><span><b>Standard</b><span class="mu">Off-campus applications. One-column ATS CV, A4.</span></span></label>
       </fieldset>
       <fieldset class="tplpick" id="placeBox" hidden><legend>1b · Placement type (WeSchool footer)</legend>
         <label class="tpl"><input type="radio" name="place" value="final" checked><span><b>Final placement</b><span class="mu" id="placeFinalTxt">Footer: Final Placements 2027</span></span></label>
@@ -290,7 +284,7 @@ fieldset.su legend{font-weight:600;padding:0 6px}
       <div class="status" id="status" role="status"></div>
       <div class="saved" aria-labelledby="svTitle">
         <div class="row" style="justify-content:space-between;align-items:baseline"><h2 id="svTitle" style="font-size:15px">Saved CVs</h2><span class="mu" id="svWhere" style="font-size:12px"></span></div>
-        <p class="note" style="margin:0">Every final CV is saved here automatically. Open one to edit it in the proof, download it again, rename it or delete it. <b>Import a CV PDF</b> turns a CV PDF into an editable entry in the current layout.</p>
+        <p class="note" style="margin:0">Every final CV is saved here automatically. Open one to edit it in the proof, download it again, rename it or delete it. Older CVs: <b>Import a CV PDF</b> made by this app.</p>
         <div class="row" style="gap:6px"><input type="search" id="svFind" placeholder="Search by company or role" aria-label="Search saved CVs" style="flex:1 1 160px"><button type="button" id="svImport">Import a CV PDF</button><input type="file" id="svFile" accept="application/pdf,.pdf" hidden></div>
         <div id="svList" class="svlist"><p class="note">Loading…</p></div>
       </div>
@@ -315,7 +309,7 @@ fieldset.su legend{font-weight:600;padding:0 6px}
             <li>An ATS score of the final PDF, targeting <b>90+</b>: JD keywords mirrored verbatim and experience reframed toward the role. If it lands below 90, it rewrites again automatically.</li>
             <li>ATS checks on the final PDF: one page, readable email and grades, real text only, every figure traced to your facts.</li>
           </ol>
-          <p><b>Step 2 · Choose.</b> For every section of your profile, plus skills and certifications, you get the candidate items with drafted bullets. Tick what goes in, answer any questions, and watch the projected ATS score and the per-section score update live.</p>
+          <p><b>Step 2 · Choose.</b> For every section of the template you picked (WeSchool or Standard), plus core skills and certifications, you get the candidate items with drafted bullets. Tick what goes in, answer any questions, and watch the projected ATS score and the per-section score update live.</p>
           <p><b>Step 3 · Approve.</b> The final one-page CV is built from your choices, pushed to ATS 90+, and checked as a PDF you can edit.</p>
           <p>Stage 2 (interview guide, rehearsal, cover letter) unlocks once the CV is ready.</p>
         </div>
@@ -350,7 +344,7 @@ fieldset.su legend{font-weight:600;padding:0 6px}
             <div id="planSecs" class="plan"></div>
             <div class="psum" id="planSum"></div>
             <label for="finalNote">Anything to change in the final draft (optional)</label>
-            <input type="text" id="finalNote" placeholder="e.g. shorten my first role to 3 bullets; mention Power BI in the project">
+            <input type="text" id="finalNote" placeholder="e.g. shorten my first role to 3 bullets; mention Power BI in the SIRP">
             <div class="row"><button class="primary" id="approve" type="button">Approve and build final CV</button></div>
             <div class="status" id="planStatus" role="status"></div>
           </div>
@@ -435,9 +429,12 @@ fieldset.su legend{font-weight:600;padding:0 6px}
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/lib/marked.umd.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
+const LOGO_SVG=__LOGO_SVG__; const LOGO="data:image/svg+xml;base64,"+btoa(LOGO_SVG);
+let QR="";   /* the student's portfolio QR code, made in makeTemplates() */
+const BASES={weschool:"",standard:""};
 const BRAND={name:"__BRAND_NAME__",url:"__BRAND_URL__",repo:"__REPO_URL__"};
 const $=id=>document.getElementById(id);
-let CTX="";
+let CTX="";  /* the student's profile as facts, made in applyProfile() */
 const EXAMPLE_JD=`Job Title: Associate Product Manager (fictional example). Company: Acme Fintech.
 About the role: You will own discovery and delivery for our small-business lending app, working with engineering, design, risk and operations.
 Responsibilities: gather and document business requirements and translate them into user stories and functional specifications; prioritise the product backlog and run sprint reviews in an Agile/Scrum team; analyse funnel data with SQL and dashboards to find drop-offs; run customer interviews and usability tests; coordinate UAT and go-live with stakeholders; define KPIs and track adoption after launch.
@@ -646,128 +643,13 @@ async function docxInfo(buf){
 }
 function renderChecks(el,list){ el.innerHTML=list.map(c=>`<div class="chk ${c.s}"><span class="pill">${c.l}</span><span class="txt">${c.d}</span></div>`).join(""); }
 
-/* ---------- the user's profile drives everything: facts, sections, design ---------- */
-const KIND_INFO={
-  bullets:"Roles with bullet points (experience, internships, leadership)",
-  para:"One paragraph (summary, a short description)",
-  ventures:"Projects or ventures: heading, link and a short paragraph",
-  achieve:"Achievements: a bold label and one sentence",
-  list:"Simple bullet list (awards, activities)"};
-let PROFILE=null;
-const prof=()=>PROFILE||{};
-const P_NAME=()=>((prof().person||{}).name||"the candidate").trim();
-const P_FIRST=()=>P_NAME().split(/\s+/)[0]||"the candidate";
-const ymd=()=>new Date().toISOString().slice(0,10);
-function profileHeader(){ const p=prof().person||{};
-  return {name:p.name||"",headline:p.headline||"",email:p.email||"",phone:p.phone||"",linkedin:p.linkedin||"",website:p.website||"",github:p.github||"",location:p.location||"",dob:p.dob||"",
-    education:(prof().education||[]).filter(e=>e&&(e.degree||e.institute)).map(e=>({degree:e.degree||"",institute:e.institute||"",score:e.score||"",dates:e.dates||""})),
-    languages:(prof().languages||[]).slice()}; }
-const list=a=>(a||[]).map(x=>String(x||"").trim()).filter(Boolean);
-/* the facts sheet every prompt is grounded in (the candidate's own words, highest priority) */
-function buildCTX(p){ p=p||prof(); const pe=p.person||{}, L=[];
-  L.push(`# CANDIDATE PROFILE (confirmed facts, highest priority; saved ${p.updated||ymd()})`);
-  L.push(["Name: "+(pe.name||""),pe.headline&&"Headline: "+pe.headline,pe.email&&"Email: "+pe.email,pe.phone&&"Phone: "+pe.phone,pe.linkedin&&"LinkedIn: "+pe.linkedin,pe.website&&"Website/portfolio: "+pe.website,pe.github&&"GitHub: "+pe.github,pe.location&&"Location: "+pe.location,pe.dob&&"Date of birth: "+pe.dob].filter(Boolean).join("\n"));
-  if((p.education||[]).length){ L.push("\n## EDUCATION (fixed rows: copy degree, institute, grade and dates exactly)"); p.education.forEach(e=>L.push(`- ${[e.degree,e.institute].filter(Boolean).join(", ")}${e.score?" | "+e.score:""}${e.dates?" | "+e.dates:""}`)); }
-  (p.sections||[]).forEach(s=>{ L.push(`\n## ${s.title} (layout: ${s.kind})`);
-    (s.entries||[]).forEach(e=>{ const head=[e.org,e.role,e.dates,e.link].filter(Boolean).join(" | "); if(head) L.push("### "+head);
-      String(e.facts||"").split(/\n+/).map(x=>x.replace(/^\s*[-•*▪➤]\s*/,"").trim()).filter(Boolean).forEach(x=>L.push("- "+x)); }); });
-  const kv=(k,a)=>{ a=list(a); if(a.length) L.push(`\n## ${k}: ${a.join("; ")}`); };
-  kv("SKILLS",p.skills); kv("CERTIFICATIONS",p.certifications); kv("LANGUAGES",p.languages); kv("INTERESTS",p.interests);
-  if(String(p.notes||"").trim()) L.push("\n## MORE FACTS FROM THE CANDIDATE\n"+p.notes.trim());
-  if(String(p.rules||"").trim()) L.push("\n## RULES THE CANDIDATE SET (always follow; they override the defaults)\n"+p.rules.trim());
-  return L.join("\n");
-}
-/* the "current CV" text: the uploaded CV if there was one, otherwise the profile written out plainly */
-function buildBase(p){ p=p||prof(); if(String(p.cvText||"").trim().length>300) return p.cvText.trim();
-  const pe=p.person||{}, L=[pe.name||"",pe.headline||"",[pe.email,pe.phone,pe.linkedin,pe.website,pe.location].filter(Boolean).join(" | ")];
-  (p.sections||[]).forEach(s=>{ L.push("\n"+String(s.title||"").toUpperCase()); (s.entries||[]).forEach(e=>{ const h=[e.org,e.role,e.dates].filter(Boolean).join(" | "); if(h) L.push(h); String(e.facts||"").split(/\n+/).filter(x=>x.trim()).forEach(x=>L.push("• "+x.replace(/^\s*[-•*▪➤]\s*/,"").trim())); }); });
-  if(list(p.skills).length) L.push("\nSKILLS: "+list(p.skills).join(", "));
-  if(list(p.certifications).length) L.push("CERTIFICATIONS: "+list(p.certifications).join("; "));
-  if((p.education||[]).length){ L.push("\nEDUCATION"); p.education.forEach(e=>L.push([e.degree,e.institute,e.score,e.dates].filter(Boolean).join(" | "))); }
-  if(list(p.languages).length) L.push("LANGUAGES: "+list(p.languages).join(", "));
-  return L.join("\n"); }
+/* ---------- WeSchool template ---------- */
+/* ---------- fixed template: the WeSchool placement CV (structure never changes; content does) ---------- */
+const W_SECTIONS=["SUMMER INTERNSHIP PROJECT (SIP)","SUMMER INTERNSHIP RESEARCH PROJECT (SIRP)","INTERNATIONAL STUDENT EXCHANGE","GLOBAL CITIZEN LEADERSHIP","WORK EXPERIENCE PRE, WeSchool","ENTREPRENEURIAL VENTURE & PROJECTS","RESPONSIBILITIES AND ACHIEVEMENTS"];  /* titles finalised from the profile in makeTemplates() */
+const W_KINDS=["bullets","bullets","para","para","bullets","ventures","achieve"];
+const W_NODATES=[5,6];
+const W_BUDGET=400;
 
-/* design tokens from the profile */
-function tint(hex,a){ const h=String(hex||"#3949ab").replace("#",""); const n=parseInt(h.length===3?h.split("").map(x=>x+x).join(""):h,16)||0x3949ab; const f=x=>Math.round(x+(255-x)*a); return "#"+[n>>16&255,n>>8&255,n&255].map(f).map(x=>x.toString(16).padStart(2,"0")).join(""); }
-function shade(hex,a){ const h=String(hex||"#3949ab").replace("#",""); const n=parseInt(h.length===3?h.split("").map(x=>x+x).join(""):h,16)||0x3949ab; const f=x=>Math.round(x*(1-a)); return "#"+[n>>16&255,n>>8&255,n&255].map(f).map(x=>x.toString(16).padStart(2,"0")).join(""); }
-function DZ(){ const d=prof().design||{}, pe=prof().person||{};
-  if(T&&T.id==="weschool") return {acc:"#6aa84f",bg:"#E4B8F6",dark:"#5B2C83",font:"Serif",cssFont:'CVSerif,"Times New Roman",serif',page:"A4",PW:595.28,PH:841.89,
-    qr:d.qr!==false&&!!pe.website?pe.website:"",logo:WS_LOGO,fl:"",fr:"",eduTop:false}; const acc=/^#[0-9a-f]{6}$/i.test(d.accent||"")?d.accent:"#3949ab", letter=d.page==="LETTER";
-  return {acc,bg:tint(acc,0.80),dark:/^#2212c2$/i.test(acc)?"#1155CC":shade(acc,0.25),font:d.font==="garamond"?"Garamond":"Serif",cssFont:d.font==="garamond"?'CVGaramond,Garamond,serif':'CVSerif,"Times New Roman",serif',
-    page:letter?"LETTER":"A4",PW:letter?612:595.28,PH:letter?792:841.89,
-    qr:d.qr!==false&&!!pe.website?pe.website:"",logo:/^data:image\/(png|jpe?g);base64,/.test(d.logo||"")?d.logo:"",fl:d.footerLeft||"",fr:d.footerRight||"",eduTop:d.eduPos==="top"}; }
-const httpz=u=>/^(https?:|mailto:|tel:)/.test(u)?u:"https://"+u;
-const yearOf=d=>{ const m=String(d||"").match(/(19|20)\d{2}(?!.*(19|20)\d{2})/); return m?m[0]:String(d||"").slice(0,4); };
-
-/* ---------- template rules, generated from the profile ---------- */
-const CV_SHAPE_G=`{"name":string,"headline":string,"email":string,"phone":string,"linkedin":string,"website":string,"github":string,"location":string,"dob":string,
- "education":[{"degree":string,"institute":string,"score":string,"dates":string}],
- "coreSkills":[string],"certifications":[string],"languages":[string],"hobbies":[string],
- "sections":[{"title":string,"dates":"","entries":[{"group":string,"org":string,"left":string,"right":string,"link":string,"label":string,"text":string,"bullets":[string]}]}]}`;
-const headRule=t=>t.id==="sidebar"
-  ?`left "Organisation, City | Role" (as in the profile), right = the dates, org ""`
-  :`org "Organisation | City" (as in the profile), left = the role, right = the dates`;
-function kindRule(t,i){ const k=t.KINDS[i];
-  return k==="bullets"?`one entry per role you include (${headRule(t)}), 2–4 bullets each, the most JD-relevant role with the most bullets`
-    :k==="para"?"one paragraph (2–4 sentences), no bullets"
-    :k==="ventures"?`one item per venture or project you include: left = its heading (e.g. "Name | what it is"), link where the profile has one, text = one short paragraph; optional group (e.g. "VENTURES", "PROJECTS") when the profile separates them`
-    :k==="achieve"?"3–5 items, each a short bold label and one sentence (label like \"Recognition\", \"Leadership\", \"Competition\")"
-    :"3–5 bullets"; }
-function rulesFor(t){ const d=DZ(), pe=prof().person||{};
-  const side=t.id==="sidebar"
-    ?`Sidebar, top to bottom: contact (${[pe.dob&&"date of birth","phone","email","LinkedIn",pe.location&&"location"].filter(Boolean).join(", ")})${d.qr?" · a QR code to the portfolio":""} · EDUCATION (timeline, newest first; fixed rows from the profile) · SKILLS (5–8 bullets, 1–4 words each) · CERTIFICATIONS (2–5 short bullets) · LANGUAGES (one line)${list(prof().interests).length?" · INTERESTS (3–5 short bullets)":""}.\nMain column: name and headline at the top, then these sections with these exact titles, in this order:`
-    :`Top, fixed: the name in capitals, links (${[pe.github&&"GitHub",pe.website&&"Portfolio"].filter(Boolean).join(", ")||"none"})${d.qr?" and a QR code to the portfolio in the top-right corner":""}; the headline line; one contact line (email | LinkedIn | phone${pe.location?" | location":""}).\nThen these sections with these exact titles, in this order${d.eduTop?" (EDUCATION sits right after the first section)":""}:`;
-  return `TEMPLATE (FIXED: ${P_NAME()}'s ${t.name} CV. ${t.id==="sidebar"?"Two columns":"One column"}, ${d.page==="LETTER"?"US Letter":"A4"}, ${d.font==="Garamond"?"Garamond":"Times New Roman"}. Never change the structure, the order, the section titles or the layout; only the content inside changes.)
-${side}
-${t.SECTIONS.map((s,i)=>`${i+1}. ${s}: ${kindRule(t,i)}.`).join("\n")}
-${t.id==="classic"?`Then CORE SKILLS (one inline line, 10–15 terms, JD wording first), LANGUAGES${list(prof().interests).length?", INTERESTS":""}, CERTIFICATIONS (each "Name | Month Year" where the profile has a date) and EDUCATION (the fixed rows from the profile).\n`:""}Bold: wrap the lead verb and the one key metric or phrase of each bullet/paragraph in **double asterisks**, sparingly.
-Page budget: ONE ${d.page==="LETTER"?"US Letter":"A4"} page, about ${t.BUDGET} words of body text.
-Line fill: every bullet, paragraph and achievement must end on a well-filled last line, never on 1–4 dangling words. At this layout a full line holds about ${t.CPL} characters, so aim for roughly ${t.CPL-12}–${t.CPL} characters (one line) or ${2*t.CPL-20}–${2*t.CPL-2} (two lines), and longer paragraphs in the same multiples.
-
-HARD RULES
-- Content comes only from the PROFILE FACTS, the candidate's notes and their current CV. Never invent new metrics, titles, employers, clients, user counts, dates, tools, certifications or awards. JD-aligned reframes are allowed only as described in the plan step (basis "reframe"): the kind of work their real role plausibly involved, in the JD's language, with no new numbers.
-- Keep every number exactly as in the sources. Never merge separate metrics. Never repeat the same achievement twice.
-- Name, contact details, education rows and grades are fixed: copy them exactly from the profile.
-- Bullet formula: Did [X], measured by [Y], by doing [Z]. Lead with the result. Y is a real documented number or a real scope measure (team size, users, markets, duration). Max 30 words per bullet.
-- Mirror the JD's exact wording. Power verbs that match the work. No emoji, no arrows (write "from 45% to 80%").${String(prof().rules||"").trim()?"\n- The candidate's own rules (in the PROFILE FACTS) always apply.":""}`; }
-function planNotesFor(t){ const many=t.id==="sidebar"?"8–12 candidates, 1–4 words each, lead with JD terms they really have; about 6 recommended":"12–18 candidates, 1–4 words each, lead with JD terms they really have; about 12–15 recommended";
-  return t.SECTIONS.map((s,i)=>{ const k=t.KINDS[i];
-    return k==="bullets"?`- "${s}" (bullets): one item per candidate bullet (4–6 candidates for the most JD-relevant role, 2–3 for the others); org/left/right = the entry heading (${headRule(t)}), identical on all items of that entry; text = the bullet.`
-      :k==="para"?`- "${s}" (paragraph): 2 alternative paragraphs with different emphasis; exactly one recommended.`
-      :k==="ventures"?`- "${s}" (projects/ventures): one item per venture or project in the profile; left = heading, link where one exists, group where the profile separates ventures from projects, text = one short paragraph.`
-      :k==="achieve"?`- "${s}" (achievements): 5–7 candidates (label + text), drawn from competitions, recognitions, leadership and community in the profile.`
-      :`- "${s}" (list): 4–6 candidates, text = one bullet with a bold lead phrase.`; }).join("\n")
-  +`\nSection "dates" are always "".\nsidebar: core skills (${many}), certifications (all real ones from the profile; 3–5 recommended)${list(prof().interests).length?", hobbies and interests (4–6 candidates from the profile; 3–4 recommended)":", hobbies: []"}.`; }
-function assembleFor(t){ return `- Bullet sections: one entry per distinct org/left/right heading, its approved bullets in "bullets". Paragraph sections: one entry with "text". Projects/ventures: one entry per approved item (group, left, link, text), grouped by group in the plan's order. Achievements: one entry per approved item (label, text). Lists: one entry per approved item (text). Section "dates" are always "".
-- coreSkills, certifications, hobbies and languages come from the approved sidebar and the header; name, contact and education come from the header, unchanged.`; }
-
-/* ---------- the two layouts, built from the profile ---------- */
-const TPL={};
-let T=null, SECTIONS=[], KINDS=[], NODATES=[], BUDGET=400, RULES=()=>"", SBKEYS=[], CV_SHAPE=CV_SHAPE_G;
-function makeTemplates(){ const p=prof(), d=DZ(), secs=(p.sections||[]).filter(s=>s&&s.title);
-  const SEC=secs.map(s=>String(s.title).trim()), KND=secs.map(s=>KIND_INFO[s.kind]?s.kind:"bullets"), ND=SEC.map((_,i)=>i);
-  const hasInt=list(p.interests).length>0, gar=d.font==="Garamond", lw=d.page==="LETTER"?1.03:1;
-  const SB=[["coreSkills","Core skills","check"],["certifications","Certifications","check"],...(hasInt?[["hobbies","Interests","check"]]:[])];
-  const LIB={coreSkills:list(p.skills),certifications:list(p.certifications),hobbies:list(p.interests)};
-  const base={SECTIONS:SEC,KINDS:KND,NODATES:ND,SBKEYS:SB,CV_SHAPE:CV_SHAPE_G,HEADER_SHAPE:"",LIB,SPLIT:Math.max(1,Math.ceil(SEC.length/2)),
-    grades:c=>(c.education||[]).map(e=>e.score).filter(x=>x&&/\d/.test(x)),SIDE_TITLE:"SKILLS & CERTIFICATIONS",SIDE_PART:"Skills, certifications and languages"};
-  TPL.sidebar=Object.assign({},base,{id:"sidebar",name:"Sidebar",desc:"two columns, contact and education on the left",BUDGET:400,
-    SRANGE:[8.2,11.8],LH:gar?1.0:1.08,SBASE:10,COLX:[165,d.PW-15],CPL:Math.round((gar?100:92)*lw),
-    docDef:sideDocDef,renderProof:sideRenderProof});
-  TPL.classic=Object.assign({},base,{id:"classic",name:"Standard",desc:"one column, the most ATS-friendly (off-campus and general applications)",BUDGET:430,
-    SRANGE:[9,12.8],LH:gar?0.9:1.0,SBASE:gar?11:10.5,COLX:[30,d.PW-30],CPL:Math.round((gar?118:108)*lw),
-    docDef:classicDocDef,renderProof:classicRenderProof});
-  const WP=wsParts();
-  TPL.weschool=Object.assign({},base,{id:"weschool",name:"WeSchool",desc:"WeSchool final-placements format (fixed)",BUDGET:400,
-    SECTIONS:WP.map(x=>x.title),KINDS:WP.map(x=>x.kind),NODATES:WP.map((x,i)=>x.id==="vent"||x.id==="ra"?i:-1).filter(i=>i>=0),SPLIT:Math.ceil(WP.length/2),
-    SBKEYS:[["coreSkills","Core skills","check"],["certifications","Certifications","check"],["hobbies","Hobbies and interests","check"]],
-    SRANGE:[8.2,11.8],LH:1.08,SBASE:10,COLX:[165,580],CPL:92,SIDE_TITLE:"SIDEBAR",SIDE_PART:"Sidebar: core skills and certifications",
-    docDef:wsDocDef,renderProof:wsRenderProof});
-  TPL.weschool.RULES=()=>wsRules(TPL.weschool); TPL.weschool.PLAN_NOTES=()=>wsPlanNotes(TPL.weschool); TPL.weschool.ASSEMBLE=()=>wsAssemble(); TPL.weschool.BASE=buildBase(p);
-  [TPL.sidebar,TPL.classic].forEach(t=>{ t.RULES=()=>rulesFor(t); t.PLAN_NOTES=()=>planNotesFor(t); t.ASSEMBLE=()=>assembleFor(t); t.BASE=buildBase(p); });
-  setTemplate((T&&TPL[T.id])?T.id:(TPL[(p.design||{}).template]?(p.design||{}).template:"sidebar"));
-}
-function setTemplate(id){ T=TPL[id]||TPL.sidebar; if(!T) return; ({SECTIONS,KINDS,NODATES,BUDGET,RULES,SBKEYS,CV_SHAPE}=T); }
 
 let PEND=null, EVQ=[];
 $("go").onclick=async()=>{
@@ -836,7 +718,7 @@ async function draftPlan(first){
     askJSON(P.sample,buildPromptB(P.jd,P.company,P.role,notes,[...Array(cut).keys()],false),{validate:r=>r&&Array.isArray(r.sections),onChars:c=>{both[0]=c;agg();}}),
     askJSON(P.sample,buildPromptB(P.jd,P.company,P.role,notes,[...Array(n-cut).keys()].map(i=>i+cut),true),{validate:r=>r&&Array.isArray(r.sections),onChars:c=>{both[1]=c;agg();}})
   ]);
-  const A=P.A, raw={header:profileHeader(),questions:A.questions||[],sidebar:C.sidebar||{},sections:[...B.sections,...C.sections]};
+  const A=P.A, raw={header:headerFor(T.id),questions:A.questions||[],sidebar:C.sidebar||{},sections:[...B.sections,...C.sections]};
   PLAN=normalisePlan(raw); PLAN.tpl=P.tpl; CV=null; SOURCE=T.BASE+"\n"+notes+"\n"+CTX;
   SEL=new Set(); PLAN.sections.forEach(sec=>sec.items.forEach(it=>it.recommended&&SEL.add(it.id))); Object.values(PLAN.sidebar).forEach(a=>a.forEach(x=>x.recommended&&SEL.add(x.id)));
   GUIDE=""; $("guideOut").innerHTML=""; $("dlGuide").disabled=true; QS=[]; $("qArea").innerHTML=""; $("clText").value=""; updWC(); lockStage2();
@@ -1168,16 +1050,20 @@ function renderPfit(measuring){
     return; }
   el.className="ok"; el.innerHTML=`Exactly one page, tightly packed (${r.s}pt text, ${r.room?"1 spare line":"no empty lines"}).${m}`;
 }
+const W_CV_SHAPE=`{"name":string,"program":string,"dob":string,"phone":string,"email":string,"linkedin":string,"address":string,
+ "academics":[{"year":string,"score":string,"degree":string,"institute":string}],
+ "coreSkills":[string],"certifications":[string],"languages":[string],"hobbies":[string],
+ "sections":[{"title":string,"dates":string,"entries":[{"group":string,"left":string,"right":string,"link":string,"label":string,"text":string,"bullets":[string]}]}]}`;
 function fixCV(c){
   if(c.placement!=="internship"&&c.placement!=="final") c.placement=chosenPlacement();
-  if(PROFILE){ const h=profileHeader(); ["name","headline","email","phone","linkedin","website","github","location","dob"].forEach(k=>c[k]=h[k]); if(h.education.length) c.education=h.education; if(!(c.languages||[]).length) c.languages=h.languages; }
   c.sections=SECTIONS.map((t,si)=>{const k=t.toUpperCase().replace(/\s+/g,"");
     const x=(c.sections||[]).find(y=>String(y.title||"").toUpperCase().replace(/\s+/g,"")===k)||(c.sections||[])[si]||{};
     return {title:t,dates:NODATES.includes(si)?"":String(x.dates||""),entries:(x.entries||[]).map(e=>({group:String(e.group||"").toUpperCase(),org:e.org||"",left:e.left||"",right:e.right||"",link:e.link||"",label:e.label||"",text:e.text||"",bullets:(e.bullets||[]).filter(Boolean)}))};});
   ["coreSkills","certifications","hobbies"].forEach(k=>c[k]=(c[k]||[]).filter(Boolean));
   if(typeof c.languages==="string") c.languages=[c.languages]; c.languages=(c.languages||[]).filter(Boolean);
-  delete c.featured;
-  c.education=(c.education||[]).filter(e=>e&&(e.degree||e.institute)).map(e=>({degree:e.degree||"",institute:e.institute||"",score:e.score||"",dates:e.dates||""}));
+  delete c.featured; if(c.education) c.education=(c.education||[]).filter(e=>e&&e.text);
+  /* the fixed header (name, contact, academics/education) always comes from the student's profile, never from the AI */
+  if(PROFILE){ const h=headerFor(T.id), langs=c.languages; Object.assign(c,h); if(langs&&langs.length) c.languages=langs; }
   return c;
 }
 $("approve").onclick=async()=>{
@@ -1222,7 +1108,7 @@ ${$("finalNote").value.trim()||"(none)"}
 ${JSON.stringify(ANALYSIS.atsKeywords||[])}
 === SCORES BEFORE ===
 ${JSON.stringify(ANALYSIS.scores||[])}
-=== CONTEXT (00_FINAL_FACTS.md overrides everything) ===
+=== CONTEXT (the candidate's profile: confirmed facts, they override everything) ===
 ${CTX}
 === JOB DESCRIPTION ===
 ${meta().jd}`,{expect:7000,validate:r=>r&&r.cv&&Array.isArray(r.cv.sections)});
@@ -1268,10 +1154,41 @@ try{
 
 /* ---------- editable proof (mirrors the PDF; units in pt) ---------- */
 function ed(path,val,tag="span",cls=""){return `<${tag} class="${cls}" contenteditable="true" spellcheck="true" data-p="${path}">${md(val)}</${tag}>`}
+function wRenderProof(){
+  const c=CV; const sec=(c.sections||[]);
+  let s=`<div class="cv"><div class="sdbg"></div><aside class="sd">
+  <div class="ct"><u>DOB</u>: ${ed("dob",c.dob)}</div>
+  <div class="ct" style="margin-top:8pt">Mobile: ${ed("phone",c.phone,"span","lk")}</div>
+  <div class="ct">Email:</div><div class="ct em">${ed("email",c.email,"span","lk")}</div>
+  <div class="ct">${ed("linkedin",c.linkedin,"span","lk")}</div>
+  <div class="ct" style="margin-top:8pt"><u>ADDRESS:</u> <span style="font-weight:400">${ed("address",c.address)}</span></div>
+  <div class="qrw"><img src="${QR}" alt="QR code to portfolio"><div><span class="lk" style="font-weight:700">Portfolio</span><br><span style="font-size:9.3pt">Scan to view my work</span></div></div>
+  <h4 style="text-align:center">ACADEMIC PROFILE</h4><div class="tl">${(c.academics||[]).map((a,i)=>`<div class="ac"><div class="yr">${ed(`academics.${i}.year`,a.year)}</div><div class="nd"></div><div>${ed(`academics.${i}.score`,a.score,"div")}${ed(`academics.${i}.degree`,a.degree,"div")}${ed(`academics.${i}.institute`,a.institute,"div")}</div></div>`).join("")}</div>
+  <h4>CORE SKILLS</h4><ul>${(c.coreSkills||[]).map((x,i)=>ed(`coreSkills.${i}`,x,"li")).join("")}</ul>
+  <h4>CERTIFICATIONS</h4><ul>${(c.certifications||[]).map((x,i)=>ed(`certifications.${i}`,x,"li")).join("")}</ul>
+  <h4>LANGUAGES</h4><ul>${ed("languages",(c.languages||[]).join(", "),"li")}</ul>
+  <h4>HOBBIES AND INTERESTS</h4><ul>${(c.hobbies||[]).map((x,i)=>ed(`hobbies.${i}`,x,"li")).join("")}</ul>
+  </aside><main class="mn"><div class="hd"><div>${ed("name",c.name,"div","nm")}${ed("program",c.program,"div","nm")}</div><img src="${LOGO}" alt="WeSchool"></div>`;
+  sec.forEach((x,i)=>{ const kind=KINDS[i]; if(!(x.entries||[]).length) return;
+    s+=`<div class="br"><span>${esc(x.title)}</span>${NODATES.includes(i)?"":ed(`sections.${i}.dates`,x.dates)}</div>`;
+    const E=(j,f,v,tag="span",cls="")=>ed(`sections.${i}.entries.${j}.${f}`,v,tag,cls);
+    let projHead=false;
+    (x.entries||[]).forEach((e,j)=>{
+      if(kind==="bullets"){ s+=`<div class="rl">${E(j,"left",e.left)}${e.right?E(j,"right",e.right):""}</div><ul class="bl">${(e.bullets||[]).map((b,k)=>E(j,"bullets."+k,b,"li")).join("")}</ul>`; }
+      else if(kind==="para"){ s+=E(j,"text",e.text,"div","pa"); }
+      else if(kind==="ventures"){
+        if(e.group==="PROJECTS"&&!projHead){ projHead=true; s+=`<div class="pj">PROJECTS:</div>`; }
+        s+=`<div class="vh">${E(j,"left",e.left)}${e.link?" "+E(j,"link",e.link,"span","lk"):""}</div>${E(j,"text",e.text,"div",e.group==="PROJECTS"?"vt pt":"vt")}`; }
+      else { s+=`<div class="ach"><span class="ar"></span><div>${E(j,"label",e.label,"b")}: ${E(j,"text",e.text)}</div></div>`; }
+    });
+  });
+  s+=`</main><div class="ft"><span>S P Mandali’s Prin. L. N. Welingkar Institute of Management Development and Research</span><span>${esc(wsFooter(CV))}</span></div></div>`;
+  $("proofScale").innerHTML=s; fitProof(); wireProof();
+}
 function toMd(el){ const h=el.innerHTML.replace(/<\/?(b|strong)>/gi,"**").replace(/<br\s*\/?>/gi," ").replace(/<[^>]+>/g,""); const t=document.createElement("textarea"); t.innerHTML=h; return t.value.replace(/\*\*\s*\*\*/g,"").replace(/\s+/g," ").trim(); }
 function setPath(p,v){ if(p==="languages"){CV.languages=v.split(/\s*,\s*/).filter(Boolean);return;} const k=p.split("."); let o=CV; for(let i=0;i<k.length-1;i++){ if(o[k[i]]==null) o[k[i]]={}; o=o[k[i]]; } o[k[k.length-1]]=v; }
 /* editing the proof: Enter adds a new item at the SAME level (never a nested sub-point), Backspace on an empty item removes it, paste is plain text */
-function proofSet(p,v){ if(T.id==="classic"&&(p==="coreSkills"||p==="languages"||p==="hobbies")) CV[p]=v.split(/\s*[•,]\s*/).filter(Boolean); else setPath(p,v); }
+function proofSet(p,v){ if(T.id==="standard"&&(p==="coreSkills"||p==="languages")) CV[p]=v.split(/\s*[•,]\s*/).filter(Boolean); else setPath(p,v); }
 function proofNewItem(p){
   let m=p.match(/^sections\.(\d+)\.entries\.(\d+)\.bullets\.(\d+)$/);
   if(m){ CV.sections[+m[1]].entries[+m[2]].bullets.splice(+m[3]+1,0,""); return `sections.${m[1]}.entries.${m[2]}.bullets.${+m[3]+1}`; }
@@ -1312,256 +1229,20 @@ function fitProof(){ const box=$("proofBox"); if(!box.clientWidth) return; const
 addEventListener("resize",()=>CV&&fitProof());
 
 /* ---------- PDF (pdfmake; same template) ---------- */
-/* show a group sub-heading (e.g. VENTURES / PROJECTS) only when a section mixes groups */
-const multiG=x=>new Set((x.entries||[]).map(e=>e.group).filter(Boolean)).size>1;
-/* ---------- layout 1: Sidebar (two columns) ---------- */
-function clean(v){if(typeof v==='string')return v.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{FE0F}\u{1F1E6}-\u{1F1FF}]/gu,'').replace(/\s*[→⇒➔]\s*/g," to ").replace(/\s{2,}/g,' ').trim();if(Array.isArray(v))return v.map(clean);if(v&&typeof v==='object'){const o={};for(const k in v)o[k]=clean(v[k]);return o}return v}
+function clean(v){if(typeof v==='string')return v.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{26FF}\u{2700}-\u{27BF}\u{FE0F}\u{1F1E6}-\u{1F1FF}]/gu,'').replace(/\s{2,}/g,' ').trim();if(Array.isArray(v))return v.map(clean);if(v&&typeof v==='object'){const o={};for(const k in v)o[k]=clean(v[k]);return o}return v}
 function runs(str,extra={}){ const out=[]; String(str||"").split(/(\*\*[^*]+\*\*)/).forEach(p=>{ if(!p) return; const b=/^\*\*[^*]+\*\*$/.test(p); out.push(Object.assign({text:b?p.slice(2,-2):p},b?{bold:true}:{},extra)); }); return out.length?out:[{text:""}]; }
-const splitDate=x=>{ const m=String(x||"").match(/^(.*\S)\s*\|\s*([^|]+)$/); return m?[m[1],m[2].trim()]:[String(x||""),""]; };
-const telz=p=>"tel:"+String(p).replace(/[^\d+]/g,"");
-const shortUrl=u=>String(u||"").replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"");
-function footerDef(d,s){ return (d.fl||d.fr)?()=>({columns:[{text:d.fl,italics:true},{text:d.fr,italics:true,alignment:"right",width:"auto"}],font:d.font,fontSize:Math.min(10,s),margin:[30,6,15,0]}):undefined; }
-function sideDocDef(c,s,lhh=1.08,sb){ c=clean(c); const d=DZ(); const sMain=s; if(sb!=null) s=sb;
-  const SW=141, MW=d.PW-18-15-SW-6, LINK=d.dark;
-  const em=c.email||"", emSize=Math.min(s,(SW-2)/(Math.max(em.length,1)*0.5));
-  const line=(w)=>({canvas:[{type:"line",x1:0,y1:0,x2:w,y2:0,lineWidth:0.8,lineColor:"#444"}]});
-  const tlW=SW-31-12-2, cw=s*0.5, lh=s*1.2;
-  const edu=(c.education||[]);
-  const tl={table:{widths:[31,12,"*"],body:edu.map((a,i)=>{ const parts=[a.score,a.degree,a.institute].filter(Boolean);
-      const lines=parts.reduce((n,t)=>n+Math.max(1,Math.ceil(String(t).length*cw/tlW)),0); const h=lines*lh+4;
-      const last=i===edu.length-1;
-      return [{text:yearOf(a.dates),bold:true,fontSize:Math.min(s+0.8,11.5),noWrap:true,margin:[0,lines>1?lh*(lines-1)/2-1:0,0,0]},
-        {canvas:(cy=>[{type:"line",x1:6,y1:i>0?-4:cy,x2:6,y2:last?cy:h+8,lineWidth:3.2,lineColor:d.acc},
-          {type:"ellipse",x:6,y:cy,r1:4.2,r2:4.2,color:"#ffffff",lineColor:"#9a9a9a",lineWidth:0.8}])(6+(lines>1?lh*(lines-1)/2-1:0))},
-        {stack:parts.map((t,k)=>({text:t,bold:k<2}))}]; })},
-    layout:{hLineWidth:()=>0,vLineWidth:()=>0,paddingLeft:()=>0,paddingRight:()=>2,paddingTop:()=>1,paddingBottom:()=>4},margin:[0,0,0,2]};
-  const H=(t,center)=>({text:t,bold:true,decoration:"underline",fontSize:s+0.4,margin:[0,9,0,3],alignment:center?"center":"left"});
-  const UL=a=>({ul:a.filter(Boolean).map(x=>({text:runs(x),bold:true})),margin:[10,0,0,0]});
-  const lk=(t,u,size)=>({text:t,bold:true,color:LINK,decoration:"underline",link:u,...(size?{fontSize:size}:{})});
-  const side=[];
-  if(c.dob) side.push({text:[{text:"Date of birth",bold:true,decoration:"underline"},{text:": "+c.dob,bold:true}],margin:[0,0,0,6]});
-  if(c.phone) side.push({text:[{text:"Phone: ",bold:true},lk(c.phone,telz(c.phone))],margin:[0,0,0,1]});
-  if(em){ side.push({text:"Email:",bold:true}); side.push({text:em,bold:true,fontSize:emSize,noWrap:true,color:LINK,decoration:"underline",margin:[0,0,0,1],link:"mailto:"+em}); }
-  if(c.linkedin) side.push(lk(shortUrl(c.linkedin),httpz(c.linkedin),Math.min(s,(SW-2)/(shortUrl(c.linkedin).length*0.5))));
-  if(c.github) side.push(lk(shortUrl(c.github),httpz(c.github),Math.min(s,(SW-2)/(shortUrl(c.github).length*0.5))));
-  if(c.location) side.push({text:[{text:"Location:",bold:true,decoration:"underline"},{text:" "+c.location}],margin:[0,6,0,0]});
-  if(d.qr) side.push({columns:[{qr:httpz(d.qr),fit:54,width:54,margin:[0,0,0,0]},{text:[{text:"Portfolio",bold:true,color:LINK,decoration:"underline",link:httpz(d.qr)},{text:"\nScan to view my work",fontSize:s-1}],margin:[7,15,0,0]}],columnGap:0,margin:[0,7,0,0]});
-  else if(c.website) side.push(lk(shortUrl(c.website),httpz(c.website),Math.min(s,(SW-2)/(shortUrl(c.website).length*0.5))));
-  if(edu.length) side.push(H("EDUCATION",true),tl);
-  if((c.coreSkills||[]).length) side.push(H("SKILLS"),UL(c.coreSkills));
-  if((c.certifications||[]).length) side.push(H("CERTIFICATIONS"),UL(c.certifications));
-  if((c.languages||[]).length) side.push(H("LANGUAGES"),UL([(c.languages||[]).join(", ")]));
-  if((c.hobbies||[]).length) side.push(H("INTERESTS"),UL(c.hobbies));
-  const sideS=s; s=sMain;
-  const bar=(t,r)=>({table:{widths:["*","auto"],body:[[{text:t||"",bold:true},{text:r||"",bold:true,alignment:"right"}]]},
-      layout:{fillColor:()=>d.bg,hLineWidth:()=>0,vLineWidth:()=>0,paddingLeft:()=>2,paddingRight:()=>4,paddingTop:()=>2.2,paddingBottom:()=>2.2},fontSize:s+0.9,margin:[-2,6,-8,3]});
-  const main=[
-    {columns:[{stack:[{text:c.name||"",bold:true},{text:c.headline||"",bold:true,fontSize:s+2.4}],fontSize:s+6,lineHeight:1.05,margin:[0,2,0,0]},...(d.logo?[{image:"logo",fit:[118,44],alignment:"right",width:118}]:[])]},
-    Object.assign(line(MW),{margin:[0,2,0,0]})
-  ];
-  const arrow=()=>({canvas:[{type:"polyline",closePath:true,color:"#111",lineColor:"#111",lineWidth:0.5,points:[{x:0,y:2},{x:8,y:5.6},{x:0,y:9.2},{x:2.6,y:5.6}]}]});
-  (c.sections||[]).forEach((x,i)=>{ const kind=KINDS[i]; if(!(x.entries||[]).length) return;
-    main.push(bar(x.title,NODATES.includes(i)?"":x.dates));
-    let grp="";
-    (x.entries||[]).forEach(e=>{
-      if(kind==="bullets"){
-        if(e.org) main.push({text:e.org,bold:true,fontSize:s+0.6,margin:[0,1,0,0]});
-        if(e.left||e.right) main.push({columns:[{text:e.left||"",bold:true},{text:e.right||"",bold:true,alignment:"right",width:"auto"}],columnGap:8,fontSize:s+0.6,margin:[0,1,0,1]});
-        const b=(e.bullets||[]).filter(Boolean); if(b.length) main.push({ul:b.map(t=>({text:runs(t)})),margin:[16,0,0,2]});
-      } else if(kind==="para"){ main.push({text:runs(e.text),margin:[0,1,0,2]}); }
-      else if(kind==="ventures"){
-        if(e.group&&multiG(x)&&e.group!==grp){ grp=e.group; if(i>=0&&x.entries.indexOf(e)>0) main.push(bar(e.group+":","")); else main.push({text:e.group+":",bold:true,fontSize:s+0.6,margin:[0,1,0,0]}); }
-        main.push({text:[{text:(e.left||"")+(e.link?" ":""),bold:true},...(e.link?[{text:shortUrl(e.link),bold:true,color:LINK,decoration:"underline",link:httpz(e.link)}]:[])],fontSize:s+0.6,margin:[0,1,0,0]});
-        main.push({text:runs(e.text),margin:[18,0,0,1]});
-      } else if(kind==="achieve"){
-        main.push({columns:[{width:14,stack:[arrow()]},{width:"*",text:[{text:(e.label||"")+(e.label?": ":""),bold:true},...runs(e.text)]}],margin:[4,1,0,1]});
-      } else { main.push({ul:[{text:runs(e.text)}],margin:[16,0,0,0]}); }
-    });
-  });
-  const foot=!!(d.fl||d.fr);
-  return {pageSize:d.page,pageMargins:[18,14,15,foot?28:16],
-    background:()=>({canvas:[{type:"rect",x:14,y:12,w:145,h:d.PH-12-(foot?25:12),color:d.bg}]}),
-    ...(foot?{footer:footerDef(d,10)}:{}),
-    images:d.logo?{logo:d.logo}:{},
-    content:[{columns:[{width:SW,stack:side,font:d.font,fontSize:sideS+0.3,lineHeight:sb!=null?T.LH:lhh},{width:"*",stack:main}],columnGap:6}],
-    defaultStyle:{font:d.font,fontSize:s,lineHeight:lhh,color:"#0D0D0D"},
-    info:{title:(c.name||"CV")+" – CV",author:c.name||"",creator:"CV Tailor (open source, by Tanmay Narnaware)"}};
-}
-
-/* ---------- layout 2: Classic (one column) ---------- */
-function classicDocDef(c,s,lh=0.9){ c=clean(c); const d=DZ(), ACC=d.acc, LINKC=d.dark;
-  const H=(t,big)=>({text:t,bold:true,fontSize:big?s+2:s+0.4,margin:[0,big?9:7,0,1]});
-  const L=(t,u)=>({text:t,link:httpz(u),color:LINKC,decoration:"underline"});
-  const row=(l,r,lb)=>({columns:[{text:runs(l),bold:!!lb,color:ACC},{text:r||"",color:ACC,alignment:"right",width:"auto",noWrap:true}],columnGap:10});
-  const links=[...(c.github?[L("GitHub",c.github)]:[]),...(c.github&&c.website?[{text:"  "}]:[]),...(c.website?[L("Portfolio",c.website)]:[])];
-  const contact=[c.email&&[{text:"Email: "},{text:c.email,link:"mailto:"+c.email,color:LINKC,decoration:"underline"}],c.linkedin&&[{text:"LinkedIn: "},L(shortUrl(c.linkedin),c.linkedin)],c.phone&&[{text:"Phone: "},{text:c.phone,link:telz(c.phone),color:LINKC,decoration:"underline"}],c.location&&[{text:c.location}]].filter(Boolean);
-  const body=[
-    {columns:[{text:(c.name||"").toUpperCase(),fontSize:s+12,lineHeight:1,margin:[0,13,0,0]},
-      ...(links.length?[{text:links,fontSize:s+3,alignment:"right",width:"auto",margin:[0,16,0,0]}]:[]),
-      ...(d.qr?[{qr:httpz(d.qr),fit:50,width:50}]:[]),...(d.logo&&!d.qr?[{image:"logo",fit:[90,44],width:90}]:[])],columnGap:10,margin:[0,0,0,4]},
-    ...(c.headline?[{text:c.headline,bold:true,color:ACC}]:[]),
-    {text:contact.flatMap((x,i)=>i?[{text:"  |  "},...x]:x),margin:[0,0,0,0]}
-  ];
-  const secs=c.sections||[];
-  const edu=()=>{ if(!(c.education||[]).length) return; body.push(H("EDUCATION")); (c.education||[]).forEach((e,i)=>body.push(row([e.degree,e.institute].filter(Boolean).join(", ")+(e.score?" | "+e.score:""),e.dates,i===0))); };
-  const sec=(i)=>{ const x=secs[i]; if(!x||!(x.entries||[]).length) return; const kind=KINDS[i];
-    body.push(H(x.title,i===0&&kind!=="para"));
-    let grp="";
-    (x.entries||[]).forEach(e=>{
-      if(kind==="para"){ if(e.left||e.right) body.push(row(e.left,e.right,true)); body.push({text:runs(e.text),margin:[0,0,0,2]}); }
-      else if(kind==="bullets"){ if(e.org) body.push({text:e.org,bold:true,color:ACC});
-        if(e.left||e.right) body.push(e.org?{columns:[{text:e.left||"",bold:true},{text:e.right||"",color:ACC,alignment:"right",width:"auto",noWrap:true}],columnGap:10}:row(e.left,e.right,true));
-        const b=(e.bullets||[]).filter(Boolean); if(b.length) body.push({ul:b.map(t=>({text:runs(t)})),margin:[6,0,0,2]}); }
-      else if(kind==="ventures"){ if(e.group&&multiG(x)&&e.group!==grp){ grp=e.group; body.push({text:e.group,bold:true,margin:[0,2,0,0]}); }
-        body.push({text:[{text:e.left||"",bold:true,color:ACC},...(e.link?[{text:"  "},L(shortUrl(e.link),e.link)]:[])]}); body.push({text:runs(e.text),margin:[0,0,0,2]}); }
-      else if(kind==="achieve"){ body.push({ul:[{text:[{text:(e.label||"")+(e.label?": ":""),bold:true},...runs(e.text)]}],margin:[6,0,0,0]}); }
-      else { body.push({ul:[{text:runs(e.text)}],margin:[6,0,0,0]}); }
-    }); };
-  const tail=[]; for(let i=secs.length-1;i>=0&&(KINDS[i]==="list"||KINDS[i]==="achieve");i--) tail.unshift(i);
-  const mainIdx=secs.map((_,i)=>i).filter(i=>!tail.includes(i));
-  mainIdx.forEach((i,n)=>{ sec(i); if(d.eduTop&&n===0) edu(); });
-  if(d.eduTop&&!mainIdx.length) edu();
-  if((c.coreSkills||[]).length) body.push({text:[{text:"CORE SKILLS: ",bold:true},{text:(c.coreSkills||[]).join(" • ")}],margin:[0,8,0,0]});
-  if((c.languages||[]).length) body.push({text:[{text:"LANGUAGES: ",bold:true},{text:(c.languages||[]).join(" • ")}]});
-  if((c.hobbies||[]).length) body.push({text:[{text:"INTERESTS: ",bold:true},{text:(c.hobbies||[]).join(" • ")}]});
-  if((c.certifications||[]).length){ body.push(H("CERTIFICATIONS")); (c.certifications||[]).forEach(x=>{const [n,dd]=splitDate(x); body.push(row(n,dd,false));}); }
-  if(!d.eduTop) edu();
-  tail.forEach(sec);
-  const foot=!!(d.fl||d.fr);
-  return {pageSize:d.page,pageMargins:[30,22,30,foot?30:22],...(foot?{footer:footerDef(d,10)}:{}),images:d.logo?{logo:d.logo}:{},content:body,
-    defaultStyle:{font:d.font,fontSize:s,lineHeight:lh,color:"#0D0D0D"},
-    info:{title:(c.name||"CV")+" – CV",author:c.name||"",creator:"CV Tailor (open source, by Tanmay Narnaware)"}};
-}
-
-/* ---------- editable proofs (mirror the PDFs; units in pt) ---------- */
-function qrSvg(url,px){ try{ const q=qrcode(0,"M"); q.addData(httpz(url)); q.make(); return q.createSvgTag({cellSize:2,margin:0,scalable:true}).replace("<svg",`<svg style="width:${px}pt;height:${px}pt;display:block"`); }catch(e){ return `<div style="width:${px}pt;height:${px}pt;border:1pt solid #999;font-size:7pt;display:grid;place-items:center">QR</div>`; } }
-function proofVars(el){ const d=DZ(); el.style.setProperty("--acc",d.acc); el.style.setProperty("--accbg",d.bg); el.style.setProperty("--accdk",d.dark); el.style.setProperty("--cvfont",d.cssFont); el.style.setProperty("--pw",d.PW+"pt"); el.style.setProperty("--ph",d.PH+"pt"); }
-function sideRenderProof(){
-  const c=CV, d=DZ(); const sec=(c.sections||[]);
-  let s=`<div class="cv"><div class="sdbg"></div><aside class="sd">`;
-  if(c.dob) s+=`<div class="ct"><u>Date of birth</u>: ${ed("dob",c.dob)}</div>`;
-  s+=`<div class="ct" style="margin-top:6pt">Phone: ${ed("phone",c.phone,"span","lk")}</div>
-  <div class="ct">Email:</div><div class="ct em">${ed("email",c.email,"span","lk")}</div>
-  <div class="ct">${ed("linkedin",c.linkedin,"span","lk")}</div>${c.github?`<div class="ct">${ed("github",c.github,"span","lk")}</div>`:""}
-  ${c.location?`<div class="ct" style="margin-top:6pt"><u>Location:</u> <span style="font-weight:400">${ed("location",c.location)}</span></div>`:""}
-  ${d.qr?`<div class="qrw">${qrSvg(d.qr,54)}<div><span class="lk" style="font-weight:700">Portfolio</span><br><span style="font-size:9.3pt">Scan to view my work</span></div></div>`:c.website?`<div class="ct">${ed("website",c.website,"span","lk")}</div>`:""}
-  ${(c.education||[]).length?`<h4 style="text-align:center">EDUCATION</h4><div class="tl">${(c.education||[]).map((a,i)=>`<div class="ac"><div class="yr">${esc(yearOf(a.dates))}</div><div class="nd"></div><div>${a.score?ed(`education.${i}.score`,a.score,"div"):""}${ed(`education.${i}.degree`,a.degree,"div")}<div style="font-weight:400">${ed(`education.${i}.institute`,a.institute)}</div></div></div>`).join("")}</div>`:""}
-  ${(c.coreSkills||[]).length?`<h4>SKILLS</h4><ul>${(c.coreSkills||[]).map((x,i)=>ed(`coreSkills.${i}`,x,"li")).join("")}</ul>`:""}
-  ${(c.certifications||[]).length?`<h4>CERTIFICATIONS</h4><ul>${(c.certifications||[]).map((x,i)=>ed(`certifications.${i}`,x,"li")).join("")}</ul>`:""}
-  ${(c.languages||[]).length?`<h4>LANGUAGES</h4><ul>${ed("languages",(c.languages||[]).join(", "),"li")}</ul>`:""}
-  ${(c.hobbies||[]).length?`<h4>INTERESTS</h4><ul>${(c.hobbies||[]).map((x,i)=>ed(`hobbies.${i}`,x,"li")).join("")}</ul>`:""}
-  </aside><main class="mn"><div class="hd"><div>${ed("name",c.name,"div","nm")}${ed("headline",c.headline,"div","nm hl")}</div>${d.logo?`<img src="${d.logo}" alt="Logo">`:""}</div>`;
-  sec.forEach((x,i)=>{ const kind=KINDS[i]; if(!(x.entries||[]).length) return;
-    s+=`<div class="br"><span>${esc(x.title)}</span></div>`;
-    const E=(j,f,v,tag="span",cls="")=>ed(`sections.${i}.entries.${j}.${f}`,v,tag,cls);
-    let grp="";
-    (x.entries||[]).forEach((e,j)=>{
-      if(kind==="bullets"){ if(e.org) s+=`<div class="rl">${E(j,"org",e.org)}</div>`; s+=`<div class="rl">${E(j,"left",e.left)}${e.right?E(j,"right",e.right):""}</div><ul class="bl">${(e.bullets||[]).map((b,k)=>E(j,"bullets."+k,b,"li")).join("")}</ul>`; }
-      else if(kind==="para"){ s+=E(j,"text",e.text,"div","pa"); }
-      else if(kind==="ventures"){
-        if(e.group&&multiG(x)&&e.group!==grp){ grp=e.group; s+=j>0?`<div class="pj">${esc(e.group)}:</div>`:`<div class="vh">${esc(e.group)}:</div>`; }
-        s+=`<div class="vh">${E(j,"left",e.left)}${e.link?" "+E(j,"link",e.link,"span","lk"):""}</div>${E(j,"text",e.text,"div","vt pt")}`; }
-      else if(kind==="achieve"){ s+=`<div class="ach"><span class="ar"></span><div>${E(j,"label",e.label,"b")}: ${E(j,"text",e.text)}</div></div>`; }
-      else { s+=`<ul class="bl">${E(j,"text",e.text,"li")}</ul>`; }
-    });
-  });
-  s+=`</main>${(d.fl||d.fr)?`<div class="ft"><span>${esc(d.fl)}</span><span>${esc(d.fr)}</span></div>`:""}</div>`;
-  $("proofScale").innerHTML=s; proofVars($("proofScale").firstElementChild); fitProof(); wireProof();
-}
-function classicRenderProof(){
-  const c=CV, d=DZ(), secs=c.sections||[];
-  const lk=(p,v)=>ed(p,v,"span","lk");
-  let h=`<div class="cvs"><div class="hd"><div class="nm">${ed("name",(c.name||"").toUpperCase())}</div><div class="gl">${c.github?`<span class="lk">GitHub</span>`:""} ${c.website?`<span class="lk">Portfolio</span>`:""}</div>${d.qr?qrSvg(d.qr,50):d.logo?`<img src="${d.logo}" alt="Logo" style="max-width:90pt;max-height:44pt">`:""}</div>
-  ${c.headline?`<div class="bl b">${ed("headline",c.headline)}</div>`:""}
-  <div>Email: ${lk("email",c.email)} &nbsp;| &nbsp;LinkedIn: ${lk("linkedin",c.linkedin)} &nbsp;| &nbsp;Phone: ${lk("phone",c.phone)}${c.location?` &nbsp;| &nbsp;${ed("location",c.location)}`:""}</div>`;
-  const edu=()=>{ if(!(c.education||[]).length) return; h+=`<div class="sh">EDUCATION</div>`+(c.education||[]).map((e,i)=>`<div class="rw bl"><span class="${i?"":"b"}">${ed(`education.${i}.degree`,e.degree)}, ${ed(`education.${i}.institute`,e.institute)}${e.score?" | "+ed(`education.${i}.score`,e.score):""}</span><span>${ed(`education.${i}.dates`,e.dates)}</span></div>`).join(""); };
-  const sec=i=>{ const x=secs[i]; if(!x||!(x.entries||[]).length) return; const kind=KINDS[i];
-    h+=`<div class="sh ${i===0&&kind!=="para"?"big":""}">${esc(x.title)}</div>`;
-    const E=(j,f,v,tag="span",cls="")=>ed(`sections.${i}.entries.${j}.${f}`,v,tag,cls);
-    let grp="";
-    (x.entries||[]).forEach((e,j)=>{
-      if(kind==="para"){ if(e.left||e.right) h+=`<div class="rw"><b class="bl">${E(j,"left",e.left)}</b><span class="bl">${E(j,"right",e.right)}</span></div>`; h+=E(j,"text",e.text,"div","pa"); }
-      else if(kind==="bullets"){ if(e.org) h+=`<div class="bl b">${E(j,"org",e.org)}</div>`;
-        h+=`<div class="rw"><b class="${e.org?"":"bl"}">${E(j,"left",e.left)}</b><span class="bl">${E(j,"right",e.right)}</span></div><ul>${(e.bullets||[]).map((b,k)=>E(j,"bullets."+k,b,"li")).join("")}</ul>`; }
-      else if(kind==="ventures"){ if(e.group&&multiG(x)&&e.group!==grp){ grp=e.group; h+=`<div class="b">${esc(e.group)}</div>`; } h+=`<div><b class="bl">${E(j,"left",e.left)}</b>${e.link?" &nbsp;"+E(j,"link",e.link,"span","lk"):""}</div>${E(j,"text",e.text,"div","pa")}`; }
-      else if(kind==="achieve"){ h+=`<ul><li>${E(j,"label",e.label,"b")}: ${E(j,"text",e.text)}</li></ul>`; }
-      else h+=`<ul>${E(j,"text",e.text,"li")}</ul>`;
-    }); };
-  const tail=[]; for(let i=secs.length-1;i>=0&&(KINDS[i]==="list"||KINDS[i]==="achieve");i--) tail.unshift(i);
-  const mainIdx=secs.map((_,i)=>i).filter(i=>!tail.includes(i));
-  mainIdx.forEach((i,n)=>{ sec(i); if(d.eduTop&&n===0) edu(); });
-  if((c.coreSkills||[]).length) h+=`<div style="margin-top:8pt"><b>CORE SKILLS: </b>${ed("coreSkills",(c.coreSkills||[]).join(" • "))}</div>`;
-  if((c.languages||[]).length) h+=`<div><b>LANGUAGES: </b>${ed("languages",(c.languages||[]).join(" • "))}</div>`;
-  if((c.hobbies||[]).length) h+=`<div><b>INTERESTS: </b>${ed("hobbies",(c.hobbies||[]).join(" • "))}</div>`;
-  if((c.certifications||[]).length) h+=`<div class="sh">CERTIFICATIONS</div>`+(c.certifications||[]).map((x,i)=>`<div class="rw bl">${ed(`certifications.${i}`,x)}</div>`).join("");
-  if(!d.eduTop) edu();
-  tail.forEach(sec);
-  h+=(d.fl||d.fr)?`<div class="ftc"><span>${esc(d.fl)}</span><span>${esc(d.fr)}</span></div>`:""; h+=`</div>`;
-  $("proofScale").innerHTML=h; proofVars($("proofScale").firstElementChild); fitProof(); wireProof();
-}
-
-/* ---------- WeSchool final-placements template: the exact layout of the original (lavender bars, Times New Roman, logo, timeline, footer); content comes from the profile ---------- */
-const WS_LOGO_SVG=__WS_LOGO_SVG__; const WS_LOGO="data:image/svg+xml;base64,"+btoa(WS_LOGO_SVG); /* the WeSchool logo, always top right on this template */
-const WS_LAV="#E4B8F6", WS_LINK="#5B2C83", WS_GREEN="#6aa84f";
-function wsCfg(){ const w=(prof().design||{}).ws||{}; return {exchange:w.exchange!==false,country:String(w.country||"").trim(),ngo:String(w.ngo||"").trim(),year:String(w.year||yearOf(((prof().education||[])[0]||{}).dates)||"2027").trim(),placement:w.placement==="internship"?"internship":"final"}; }
-/* footer, right side: "Final Placements <batch end year>" or, for internship CVs (juniors), "Summer Internship <batch end year - 1>" */
-function wsPlacement(c){ const p=(c&&c.placement)||chosenPlacement(); return p==="internship"?"internship":"final"; }
-function wsFooter(c){ const y=parseInt(wsCfg().year,10)||2027; return wsPlacement(c)==="internship"?"Summer Internship "+(y-1):"Final Placements "+y; }
-function wsParts(){ const w=wsCfg(); const P=[
-  {id:"sip",title:"SUMMER INTERNSHIP PROJECT (SIP)",kind:"bullets"},
-  {id:"sirp",title:"SUMMER INTERNSHIP RESEARCH PROJECT (SIRP)",kind:"bullets"},
-  ...(w.exchange?[{id:"exch",title:"INTERNATIONAL STUDENT EXCHANGE"+(w.country?", "+w.country.toUpperCase():""),kind:"para"}]:[]),
-  {id:"gcl",title:"GLOBAL CITIZEN LEADERSHIP"+(w.ngo?" |"+w.ngo:""),kind:"para"},
-  {id:"pre",title:"WORK EXPERIENCE PRE, WeSchool",kind:"bullets"},
-  {id:"vent",title:"ENTREPRENEURIAL VENTURE & PROJECTS",kind:"ventures"},
-  {id:"ra",title:"RESPONSIBILITIES AND ACHIEVEMENTS",kind:"achieve"}]; return P; }
-const WS_DESC={
-  sip:'the summer internship: one entry, left "Organisation, City | Role", right "" or the duration, 3–4 bullets. Section dates = the internship span',
-  sirp:"the summer internship research project: one entry, left = the project title, 1–2 bullets. Section dates = its span",
-  exch:"one paragraph (2–3 sentences) on the international exchange, no bullets, no emoji. Section dates = the exchange span",
-  gcl:"one paragraph (1–2 sentences) on the Global Citizen Leadership project, no bullets. Section dates = its span",
-  pre:'work experience before the PGDM: one entry per role, left "Organisation, City | Role", right = the duration (like "30 Months"), 3–4 bullets for the main role. Section dates = the overall span',
-  vent:'ventures first (group "VENTURES", left like "Name (Role):", one short paragraph each), then group "PROJECTS" (left like "Name | What it is:", link where the profile has one, one short paragraph each). No section dates',
-  ra:'3–4 items, each a bold label and one sentence (label like "Recognition", "Leadership", "Case competition Winnings"). No section dates'};
-function wsRules(t){ const pe=prof().person||{}, P=wsParts();
-  return `TEMPLATE (FIXED: the WeSchool final-placements CV. Never change the structure, the order, the section titles or the layout; only the content inside changes. The whole CV is set in Times New Roman.)
-Sidebar, top to bottom: contact (DOB, Mobile, Email, LinkedIn, ADDRESS)${pe.website?" · QR code to the portfolio":""} · ACADEMIC PROFILE (timeline, newest first; the fixed rows from the profile) · CORE SKILLS (5–7 bullets, 1–4 words each) · CERTIFICATIONS (3–5 bullets, short names) · LANGUAGES (one bullet) · HOBBIES AND INTERESTS (3–5 short bullets).
-Main column: the name and the programme line with the WeSchool logo, then these sections with these exact titles, in this order. Map the PROFILE FACTS into them by meaning (the profile's own section names may differ); if the profile has no facts for a section, leave its entries empty rather than inventing anything (an empty section is left off the page):
-${wsPlacement(CV)==='internship'?'This CV is for SUMMER INTERNSHIP placements (first-year PGDM): there is usually no SIP or SIRP yet, so those sections stay empty unless the profile has them; lead with work experience, ventures, projects and achievements.\n':'This CV is for FINAL placements.\n'}
-${P.map((x,i)=>`${i+1}. ${x.title}: ${WS_DESC[x.id]}.`).join("\n")}
-Bold: wrap the lead verb and the one key metric or phrase of each bullet/paragraph in **double asterisks**, sparingly, like the template.
-Page budget: ONE A4 page, about ${t.BUDGET} words of body text across the main column.
-Line fill: every bullet, paragraph and achievement must end on a well-filled last line, never on 1–4 dangling words. At this layout a full line holds about ${t.CPL} characters, so aim for roughly ${t.CPL-12}–${t.CPL} characters (one line) or ${2*t.CPL-20}–${2*t.CPL-2} (two lines), and longer paragraphs in the same multiples.
-
-HARD RULES
-- Content comes only from the PROFILE FACTS, the candidate's notes and their current CV. Never invent new metrics, titles, employers, clients, user counts, dates, tools, certifications or awards. JD-aligned reframes are allowed only as described in the plan step (basis "reframe"): the kind of work their real role plausibly involved, in the JD's language, with no new numbers.
-- Keep every number exactly as in the sources. Never merge separate metrics. Never repeat the same achievement twice.
-- Name, contact details, academic rows and grades are fixed: copy them exactly from the profile.
-- Bullet formula: Did [X], measured by [Y], by doing [Z]. Lead with the result. Y is a real documented number or a real scope measure (stakeholder segments, phases, a 90-day roadmap, members). Max 30 words per bullet.
-- Mirror the JD's exact wording. Power verbs that match the work. No emoji.${String(prof().rules||"").trim()?"\n- The candidate's own rules (in the PROFILE FACTS) always apply.":""}`; }
-function wsPlanNotes(t){ const P=wsParts(), n=k=>P.map((x,i)=>x.kind===k?i+1:0).filter(Boolean).join(", ");
-  return `- Bullet sections (${n("bullets")}): one item per candidate bullet (4–6 candidates for the SIP and the main pre-PGDM role; 2–3 for the SIRP); left/right = the entry heading (identical on all items of that entry), org "", text = the bullet.
-- Paragraph sections (${n("para")}): 2 alternative paragraphs with different emphasis; exactly one recommended.
-- ${P.find(x=>x.id==="vent").title}: one item per venture (group "VENTURES") and per project (group "PROJECTS") in the profile; left = heading, link where one exists, text = one short paragraph.
-- ${P.find(x=>x.id==="ra").title}: 5–7 candidates (label + text), drawn from competitions, recognitions, leadership and community.
-Section "dates": the span for the section bar ("" for the last two sections).
-sidebar: core skills (8–12 candidates, 1–4 words each, lead with JD terms they really have; about 6 recommended), certifications (all real ones from the profile; 3–5 recommended), hobbies and interests (4–6 candidates from the profile; 3–4 recommended).`; }
-function wsAssemble(){ const P=wsParts();
-  return `- Bullet sections: one entry per distinct left/right heading, its approved bullets in "bullets". Paragraph sections: one entry with "text". ${P.find(x=>x.id==="vent").title}: one entry per approved venture/project (group, left, link, text), VENTURES before PROJECTS. ${P.find(x=>x.id==="ra").title}: one entry per approved item (label, text).
-- coreSkills, certifications, hobbies and languages come from the approved sidebar and the header; name, contact and education come from the header, unchanged.`; }
-const wsLeft=e=>[e.org,e.left].filter(Boolean).join(" | ");
-function wsDocDef(c,s,lhh=1.08,sb){ c=clean(c); const sMain=s; if(sb!=null) s=sb; /* the sidebar has its own size, so a full sidebar never stops the main column from filling the page */
-  const d=DZ(), w=wsCfg(), LAV=WS_LAV, LINK=WS_LINK;
+const LAV="#E4B8F6", LINK="#5B2C83";
+function wDocDef(c,s,lhh=1.08,sb){ c=clean(c); const sMain=s; if(sb!=null) s=sb; /* the sidebar has its own size, so a full sidebar never stops the main column from filling the page */
   const SW=141, MW=595.28-18-15-SW-6;
   const em=c.email||"", emSize=Math.min(s,(SW-2)/(Math.max(em.length,1)*0.5));
-  const line=(wd)=>({canvas:[{type:"line",x1:0,y1:0,x2:wd,y2:0,lineWidth:0.8,lineColor:"#444"}]});
+  const line=(w)=>({canvas:[{type:"line",x1:0,y1:0,x2:w,y2:0,lineWidth:0.8,lineColor:"#444"}]});
   const tlW=SW-26-12-2, cw=s*0.5, lh=s*1.2;
-  const acad=(c.education||[]);
+  const acad=(c.academics||[]);
   const tl={table:{widths:[26,12,"*"],body:acad.map((a,i)=>{ const parts=[a.score,a.degree,a.institute].filter(Boolean);
       const lines=parts.reduce((n,t)=>n+Math.max(1,Math.ceil(String(t).length*cw/tlW)),0); const h=lines*lh+4;
       const last=i===acad.length-1;
-      return [{text:yearOf(a.dates),bold:true,fontSize:s+2,noWrap:true,margin:[0,lines>1?lh*(lines-1)/2-1:0,0,0]},
-        {canvas:(cy=>[{type:"line",x1:6,y1:i>0?-4:cy,x2:6,y2:last?cy:h+8,lineWidth:3.2,lineColor:WS_GREEN},
+      return [{text:a.year||"",bold:true,fontSize:Math.min(s+2,12),noWrap:true,margin:[0,lines>1?lh*(lines-1)/2-1:0,0,0]},
+        {canvas:(cy=>[{type:"line",x1:6,y1:i>0?-4:cy,x2:6,y2:last?cy:h+8,lineWidth:3.2,lineColor:"#6aa84f"},
           {type:"ellipse",x:6,y:cy,r1:4.2,r2:4.2,color:"#ffffff",lineColor:"#9a9a9a",lineWidth:0.8}])(6+(lines>1?lh*(lines-1)/2-1:0))},
         {stack:parts.map(t=>({text:t,bold:true}))}]; })},
     layout:{hLineWidth:()=>0,vLineWidth:()=>0,paddingLeft:()=>0,paddingRight:()=>2,paddingTop:()=>1,paddingBottom:()=>4},margin:[0,0,0,2]};
@@ -1572,9 +1253,9 @@ function wsDocDef(c,s,lhh=1.08,sb){ c=clean(c); const sMain=s; if(sb!=null) s=sb
     {text:[{text:"Mobile: ",bold:true},{text:c.phone||"",bold:true,color:LINK,decoration:"underline",...(c.phone?{link:"tel:"+String(c.phone).replace(/[^\d+]/g,"")}:{})}],margin:[0,0,0,1]},
     {text:"Email:",bold:true},
     {text:em,bold:true,fontSize:emSize,noWrap:true,color:LINK,decoration:"underline",margin:[0,0,0,1],...(em?{link:"mailto:"+em}:{})},
-    {text:c.linkedin||"",bold:true,color:LINK,decoration:"underline",...(c.linkedin?{link:httpz(c.linkedin)}:{}),fontSize:Math.min(s,(SW-2)/((c.linkedin||"x").length*0.5))},
-    {text:[{text:"ADDRESS:",bold:true,decoration:"underline"},{text:" "+(c.location||"")}],margin:[0,9,0,0]},
-    ...(d.qr?[{columns:[{qr:httpz(d.qr),fit:54,width:54,link:httpz(d.qr)},{text:[{text:"Portfolio",bold:true,color:LINK,decoration:"underline",link:httpz(d.qr)},{text:"\nScan to view my work",fontSize:s-1}],margin:[7,15,0,0]}],columnGap:0,margin:[0,7,0,0]}]:[]),
+    {text:c.linkedin||"",bold:true,color:LINK,decoration:"underline",...(c.linkedin?{link:/^https?:/.test(c.linkedin)?c.linkedin:"https://"+c.linkedin}:{}),fontSize:Math.min(s,(SW-2)/((c.linkedin||"x").length*0.5))},
+    {text:[{text:"ADDRESS:",bold:true,decoration:"underline"},{text:" "+(c.address||"")}],margin:[0,9,0,0]},
+    {columns:[{image:"qr",width:54,link:"https://tanmayportfolio.me"},{text:[{text:"Portfolio",bold:true,color:LINK,decoration:"underline",link:"https://tanmayportfolio.me"},{text:"\nScan to view my work",fontSize:s-1}],margin:[7,15,0,0]}],columnGap:0,margin:[0,7,0,0]},
     H("ACADEMIC PROFILE",true), tl,
     H("CORE SKILLS"), UL(c.coreSkills||[]),
     H("CERTIFICATIONS"), UL(c.certifications||[]),
@@ -1583,7 +1264,7 @@ function wsDocDef(c,s,lhh=1.08,sb){ c=clean(c); const sMain=s; if(sb!=null) s=sb
   ];
   const sideS=s; s=sMain;
   const main=[
-    {columns:[{stack:[{text:c.name||"",bold:true},{text:c.headline||"",bold:true}],font:"Serif",fontSize:s+4.6,lineHeight:1.05,margin:[0,2,0,0]},{svg:WS_LOGO_SVG,width:118,alignment:"right"}]},
+    {columns:[{stack:[{text:c.name||"",bold:true},{text:c.program||"",bold:true}],font:"Serif",fontSize:s+4.6,lineHeight:1.05,margin:[0,2,0,0]},{svg:LOGO_SVG,width:118,alignment:"right"}]},
     Object.assign(line(MW),{margin:[0,2,0,0]})
   ];
   const arrow=()=>({canvas:[{type:"polyline",closePath:true,color:"#111",lineColor:"#111",lineWidth:0.5,points:[{x:0,y:2},{x:8,y:5.6},{x:0,y:9.2},{x:2.6,y:5.6}]}]});
@@ -1593,12 +1274,12 @@ function wsDocDef(c,s,lhh=1.08,sb){ c=clean(c); const sMain=s; if(sb!=null) s=sb
     let projHead=false;
     (x.entries||[]).forEach(e=>{
       if(kind==="bullets"){
-        main.push({columns:[{text:wsLeft(e),bold:true},{text:e.right||"",bold:true,alignment:"right",width:"auto"}],columnGap:8,fontSize:s+0.6,margin:[0,1,0,1]});
+        main.push({columns:[{text:e.left||"",bold:true},{text:e.right||"",bold:true,alignment:"right",width:"auto"}],columnGap:8,fontSize:s+0.6,margin:[0,1,0,1]});
         const b=(e.bullets||[]).filter(Boolean); if(b.length) main.push({ul:b.map(t=>({text:runs(t)})),margin:[16,0,0,2]});
       } else if(kind==="para"){ main.push({text:runs(e.text),margin:[0,1,0,2]}); }
       else if(kind==="ventures"){
         if(e.group==="PROJECTS"&&!projHead){ projHead=true; main.push({table:{widths:["*"],body:[[{text:"PROJECTS:",bold:true}]]},layout:{fillColor:()=>LAV,hLineWidth:()=>0,vLineWidth:()=>0,paddingLeft:()=>2,paddingRight:()=>4,paddingTop:()=>2.2,paddingBottom:()=>2.2},fontSize:s+0.9,margin:[-2,6,-8,3]}); }
-        main.push({text:[{text:(e.left||"")+(e.link?" ":""),bold:true},...(e.link?[{text:e.link,bold:true,color:"#1155CC",decoration:"underline",link:httpz(e.link)}]:[])],fontSize:s+0.6,margin:[0,1,0,0]});
+        main.push({text:[{text:(e.left||"")+(e.link?" ":""),bold:true},...(e.link?[{text:e.link,bold:true,color:"#1155CC",decoration:"underline",link:/^https?:/.test(e.link)?e.link:"https://"+e.link}]:[])],fontSize:s+0.6,margin:[0,1,0,0]});
         main.push({text:runs(e.text),margin:[e.group==="PROJECTS"?18:36,0,0,1]});
       } else {
         main.push({columns:[{width:14,stack:[arrow()]},{width:"*",text:[{text:(e.label||"")+": ",bold:true},...runs(e.text)]}],margin:[4,1,0,1]});
@@ -1608,40 +1289,10 @@ function wsDocDef(c,s,lhh=1.08,sb){ c=clean(c); const sMain=s; if(sb!=null) s=sb
   return {pageSize:"A4",pageMargins:[18,14,15,28],
     background:()=>({canvas:[{type:"rect",x:14,y:12,w:145,h:805,color:LAV}]}),
     footer:()=>({columns:[{text:"S P Mandali’s Prin. L. N. Welingkar Institute of Management Development and Research",italics:true},{text:wsFooter(c),italics:true,alignment:"right",width:"auto"}],font:"Serif",fontSize:10,margin:[30,6,15,0]}),
+    images:{qr:QR},
     content:[{columns:[{width:SW,stack:side,font:"Serif",fontSize:sideS+0.3,lineHeight:sb!=null?1.08:lhh},{width:"*",stack:main}],columnGap:6}],
     defaultStyle:{font:"Serif",fontSize:s,lineHeight:lhh,color:"#0D0D0D"},
-    info:{title:(c.name||"CV")+" – CV",author:c.name||"",creator:"CV Tailor (open source, by __BRAND_NAME__)"}};
-}
-function wsRenderProof(){
-  const c=CV, d=DZ(), w=wsCfg(); const sec=(c.sections||[]);
-  let s=`<div class="cv ws"><div class="sdbg"></div><aside class="sd">
-  <div class="ct"><u>DOB</u>: ${ed("dob",c.dob)}</div>
-  <div class="ct" style="margin-top:8pt">Mobile: ${ed("phone",c.phone,"span","lk")}</div>
-  <div class="ct">Email:</div><div class="ct em">${ed("email",c.email,"span","lk")}</div>
-  <div class="ct">${ed("linkedin",c.linkedin,"span","lk")}</div>
-  <div class="ct" style="margin-top:8pt"><u>ADDRESS:</u> <span style="font-weight:400">${ed("location",c.location)}</span></div>
-  ${d.qr?`<div class="qrw">${qrSvg(d.qr,54)}<div><span class="lk" style="font-weight:700">Portfolio</span><br><span style="font-size:9.3pt">Scan to view my work</span></div></div>`:""}
-  <h4 style="text-align:center">ACADEMIC PROFILE</h4><div class="tl">${(c.education||[]).map((a,i)=>`<div class="ac"><div class="yr">${esc(yearOf(a.dates))}</div><div class="nd"></div><div>${ed(`education.${i}.score`,a.score,"div")}${ed(`education.${i}.degree`,a.degree,"div")}${a.institute?ed(`education.${i}.institute`,a.institute,"div"):""}</div></div>`).join("")}</div>
-  <h4>CORE SKILLS</h4><ul>${(c.coreSkills||[]).map((x,i)=>ed(`coreSkills.${i}`,x,"li")).join("")}</ul>
-  <h4>CERTIFICATIONS</h4><ul>${(c.certifications||[]).map((x,i)=>ed(`certifications.${i}`,x,"li")).join("")}</ul>
-  <h4>LANGUAGES</h4><ul>${ed("languages",(c.languages||[]).join(", "),"li")}</ul>
-  <h4>HOBBIES AND INTERESTS</h4><ul>${(c.hobbies||[]).map((x,i)=>ed(`hobbies.${i}`,x,"li")).join("")}</ul>
-  </aside><main class="mn"><div class="hd"><div>${ed("name",c.name,"div","nm")}${ed("headline",c.headline,"div","nm")}</div>${d.logo?`<img src="${d.logo}" alt="WeSchool">`:""}</div>`;
-  sec.forEach((x,i)=>{ const kind=KINDS[i]; if(!(x.entries||[]).length) return;
-    s+=`<div class="br"><span>${esc(x.title)}</span>${NODATES.includes(i)?"":ed(`sections.${i}.dates`,x.dates)}</div>`;
-    const E=(j,f,v,tag="span",cls="")=>ed(`sections.${i}.entries.${j}.${f}`,v,tag,cls);
-    let projHead=false;
-    (x.entries||[]).forEach((e,j)=>{
-      if(kind==="bullets"){ s+=`<div class="rl"><span>${e.org?E(j,"org",e.org)+" | ":""}${E(j,"left",e.left)}</span>${e.right?E(j,"right",e.right):""}</div><ul class="bl">${(e.bullets||[]).map((b,k)=>E(j,"bullets."+k,b,"li")).join("")}</ul>`; }
-      else if(kind==="para"){ s+=E(j,"text",e.text,"div","pa"); }
-      else if(kind==="ventures"){
-        if(e.group==="PROJECTS"&&!projHead){ projHead=true; s+=`<div class="pj">PROJECTS:</div>`; }
-        s+=`<div class="vh">${E(j,"left",e.left)}${e.link?" "+E(j,"link",e.link,"span","lk"):""}</div>${E(j,"text",e.text,"div",e.group==="PROJECTS"?"vt pt":"vt")}`; }
-      else { s+=`<div class="ach"><span class="ar"></span><div>${E(j,"label",e.label,"b")}: ${E(j,"text",e.text)}</div></div>`; }
-    });
-  });
-  s+=`</main><div class="ft"><span>S P Mandali’s Prin. L. N. Welingkar Institute of Management Development and Research</span><span>${esc(wsFooter(c))}</span></div></div>`;
-  $("proofScale").innerHTML=s; proofVars($("proofScale").firstElementChild); fitProof(); wireProof();
+    info:{title:(c.name||"CV")+" – CV",author:c.name||""}};
 }
 const getBuf=dd=>new Promise((res,rej)=>{try{pdfMake.createPdf(dd).getBuffer(b=>res(b))}catch(e){rej(e)}});
 /* ---------- one exact page: largest font that fits, then line spacing to fill the page ---------- */
@@ -1652,13 +1303,13 @@ async function renderAt(s,lh){ return renderCvAt(CV,s,lh); }
 function freeSpace(info){ const L=(info.lines||[]).filter(l=>l.x0>=T.COLX[0]-2&&l.y>info.mb-1); if(!L.length) return 0; return Math.max(0,Math.min(...L.map(l=>l.y))-info.mb-2); }
 const lineH=(s,lh)=>s*lh*1.15;
 /* the real fit: largest font that keeps one page, then line spacing to fill it; measured, not estimated */
-/* Sidebar layout: the largest sidebar size that fits on its own (main column emptied) */
+/* WeSchool: the largest sidebar size that fits on its own (main column emptied) */
 async function sideCap(cv){ const e={...cv,sections:(cv.sections||[]).map(x=>({...x,entries:[]}))}, lo=T.SRANGE[0];
   let a=lo, b=11.2; if((await renderCvAt(e,lo,T.LH,b)).info.pages===1) return b; if((await renderCvAt(e,lo,T.LH,a)).info.pages>1) return a;
   for(let i=0;i<6;i++){ const m=Math.round((a+b)*20)/40; if(m<=a||m>=b) break; if((await renderCvAt(e,lo,T.LH,m)).info.pages===1) a=m; else b=m; } return a; }
 /* the real fit: largest font that keeps one page, then line spacing to fill it; measured, not estimated */
 async function fitSearch(cv){
-  const [lo,hi]=T.SRANGE, base=T.LH, cap=(T.id==="sidebar"||T.id==="weschool")?await sideCap(cv):null, SB=s=>cap==null?undefined:Math.min(s,cap);
+  const [lo,hi]=T.SRANGE, base=T.LH, cap=T.id==="weschool"?await sideCap(cv):null, SB=s=>cap==null?undefined:Math.min(s,cap);
   const R=(s,lh)=>renderCvAt(cv,s,lh,SB(s));
   let best=null, r=await R(hi,base);
   if(r.info.pages===1) best={...r,s:hi};
@@ -1798,7 +1449,7 @@ function assembleLocal(){
   c.sections=PLAN.sections.map((sec,si)=>{ const its=sec.items.filter(it=>SEL.has(it.id)), kind=KINDS[si]; let entries=[];
     if(kind==="bullets"){ const g=new Map(); its.forEach(it=>{ const k=it.org+"|"+it.left+"|"+it.right; if(!g.has(k)) g.set(k,{org:it.org,left:it.left,right:it.right,bullets:[]}); g.get(k).bullets.push(it.text); }); entries=[...g.values()]; }
     else if(kind==="para") entries=its.slice(0,1).map(it=>({left:it.left,right:it.right,text:it.text}));
-    else if(kind==="ventures") entries=[...its.filter(i=>i.group!=="PROJECTS"),...its.filter(i=>i.group==="PROJECTS")].map(it=>({group:it.group||"",left:it.left,link:it.link,text:it.text}));
+    else if(kind==="ventures") entries=[...its.filter(i=>i.group!=="PROJECTS"),...its.filter(i=>i.group==="PROJECTS")].map(it=>({group:it.group||"VENTURES",left:it.left,link:it.link,text:it.text}));
     else if(kind==="achieve") entries=its.map(it=>({label:it.label,text:it.text}));
     else entries=its.map(it=>({text:it.text}));
     return {title:sec.title,dates:sec.dates,entries}; });
@@ -1853,14 +1504,14 @@ async function optimizeAts(sample,st,maxRounds=3,final=true){
     let res=null; try{ res=await askJSON(sample,`${P_NAME()}'s approved ${T.name} CV scores ${a.score}/100 on ATS; the target is ${ATS_TARGET} (never below ${ATS_MIN}). The score is the weighted share of JD terms found verbatim in the PDF text.
 Missing terms (add each verbatim, or its alt, only where the evidence supports it; stretch terms framed defensibly: supported, contributed to, exposure to; never a "gap" term):
 ${JSON.stringify(a.fixable.map(k=>({term:k.term,alt:k.alt||[],weight:k.weight,evidence:k.evidence})))}
-HOW: return EDITS to existing items only. Each edit rewrites ONE item (by its path) to include a missing term. Keep that item's meaning, every number exactly (add no new numbers), its **bold** style, and roughly its length (it must still fit the line). You may NOT delete, merge, reorder or add items. You may also suggest up to 4 short core skills (exact JD wording) that his facts support, in addSkills.
+HOW: return EDITS to existing items only. Each edit rewrites ONE item (by its path) to include a missing term. Keep that item's meaning, every number exactly (add no new numbers), its **bold** style, and roughly its length (it must still fit the line). You may NOT delete, merge, reorder or add items. You may also suggest up to 4 short core skills (exact JD wording) that their facts support, in addSkills.
 Current core skills: ${JSON.stringify(CV.coreSkills||[])}
 Return ONLY JSON: {"edits":[{"path":string,"text":string,"term":string}],"addSkills":[string],"couldNot":[{"term":string,"why":string}]}
 
 === ITEMS (path → text) ===
 ${JSON.stringify(items)}
 
-=== CONTEXT (00_FINAL_FACTS.md overrides everything) ===
+=== CONTEXT (the candidate's profile: confirmed facts, they override everything) ===
 ${CTX}
 ${SVNOTES?"\n=== FACTS THEY CONFIRMED FOR THIS RUN ===\n"+SVNOTES:""}
 
@@ -2060,21 +1711,173 @@ $("dlCLp").onclick=async()=>{
   const buf=await getBuf({pageSize:"A4",pageMargins:[64,64,64,64],content:paras,defaultStyle:{font:"Roboto",fontSize:11,lineHeight:1.3}});
   save(fname("_CoverLetter.pdf"),new Blob([buf],{type:"application/pdf"}),$("clStatus"));
 };
+/* ---------- Standard (off-campus) template (structure never changes; content does) ---------- */
+const S_SECTIONS=["PROFESSIONAL SUMMARY","SUMMER INTERNSHIP | INTERNATIONAL EXPERIENCE","WORK EXPERIENCE","ENTREPRENEURIAL EXPERIENCE & PROJECTS","AWARDS & ACTIVITIES"];
+const S_KINDS=["para","bullets","bullets","para","list"];
+const S_NODATES=[0,1,2,3,4];
+const S_BUDGET=430;
+const S_SBKEYS=[["coreSkills","Core skills","check"],["certifications","Professional certifications","check"]];
+const S_HEADER_SHAPE=`{"name":string,"program":string,"email":string,"linkedin":string,"phone":string,"github":string,"portfolio":string,"languages":[string],"education":[{"text":string,"date":string}]}`;
+const S_CV_SHAPE=`{"name":string,"program":string,"email":string,"linkedin":string,"phone":string,"github":string,"portfolio":string,
+ "coreSkills":[string],"languages":[string],"certifications":[string],"education":[{"text":string,"date":string}],
+ "sections":[{"title":string,"dates":"","entries":[{"org":string,"left":string,"right":string,"text":string,"bullets":[string]}]}]}`;
+const S_ASSEMBLE=`- ${S_SECTIONS[0]} and ${S_SECTIONS[3]}: one entry each with the approved version (left, right and text for ${S_SECTIONS[3]}; text only for the summary). ${S_SECTIONS[1]} and ${S_SECTIONS[2]}: one entry with its heading (org, left, right) and the approved bullets in "bullets". ${S_SECTIONS[4]}: one entry per approved item, text only. Section "dates" are always "".
+- coreSkills, certifications ("Name | Month Year"), languages and education come from the approved sidebar and the header.`;
+const BLUE="#2212C2", LINKC="#1155CC";
+function sClean(v){ v=clean(v); const f=x=>typeof x==="string"?x.replace(/\s*[→⇒➔]\s*/g," to "):Array.isArray(x)?x.map(f):x&&typeof x==="object"?Object.fromEntries(Object.entries(x).map(([k,y])=>[k,f(y)])):x; return f(v); }
+const splitDate=x=>{ const m=String(x||"").match(/^(.*\S)\s*\|\s*([^|]+)$/); return m?[m[1],m[2].trim()]:[String(x||""),""]; };
+const httpz=u=>/^(https?:|mailto:|tel:)/.test(u)?u:"https://"+u;
+function sDocDef(c,s,lh=0.9){ c=sClean(c);
+  const H=(t,big)=>({text:t,bold:true,fontSize:big?s+2:s+0.4,margin:[0,big?9:7,0,1]});
+  const L=(t,u)=>({text:t,link:httpz(u),color:LINKC,decoration:"underline"});
+  const row=(l,r,lb)=>({columns:[{text:l,bold:!!lb,color:BLUE},{text:r||"",color:BLUE,alignment:"right",width:"auto",noWrap:true}],columnGap:10});
+  const body=[
+    {columns:[{text:(c.name||"").toUpperCase(),fontSize:s+12,lineHeight:1,margin:[0,13,0,0]},
+      {text:[...(c.github?[L("GitHub",c.github)]:[]),{text:"  "},...(c.portfolio?[L("Portfolio",c.portfolio)]:[])],fontSize:s+4,alignment:"right",width:"auto",margin:[0,16,0,0]},
+      ...(c.portfolio?[{image:"qr",width:50,link:httpz(c.portfolio)}]:[])],columnGap:10,margin:[0,0,0,4]},
+    {text:c.program||"",bold:true,color:BLUE},
+    {text:[{text:"Email: "},...(c.email?[{text:c.email,link:"mailto:"+c.email,color:LINKC,decoration:"underline"}]:[]),{text:"  |   Linkedin: "},...(c.linkedin?[L(c.linkedin,c.linkedin)]:[]),{text:"  |   Contact No: "},...(c.phone?[{text:c.phone,link:"tel:"+String(c.phone).replace(/[^\d+]/g,""),color:LINKC,decoration:"underline"}]:[])],margin:[0,0,0,0]}
+  ];
+  const secs=c.sections||[];
+  const sec=(i)=>{ const x=secs[i]; if(!x||!(x.entries||[]).length) return; const kind=S_KINDS[i];
+    body.push(H(x.title,i===1));
+    (x.entries||[]).forEach(e=>{
+      if(kind==="para"){ if(e.left||e.right) body.push(row(e.left,e.right,true)); body.push({text:runs(e.text),margin:[0,0,0,2]}); }
+      else if(kind==="bullets"){ if(e.org) body.push({text:e.org,bold:true,color:BLUE});
+        if(e.left||e.right) body.push(e.org?{columns:[{text:e.left||"",bold:true},{text:e.right||"",color:BLUE,alignment:"right",width:"auto"}],columnGap:10}:row(e.left,e.right,true));
+        const b=(e.bullets||[]).filter(Boolean); if(b.length) body.push({ul:b.map(t=>({text:runs(t)})),margin:[6,0,0,2]}); }
+      else { body.push({ul:[{text:runs(e.text)}],margin:[6,0,0,0]}); }
+    }); };
+  [0,1,2,3].forEach(sec);
+  body.push({text:[{text:"CORE SKILLS: ",bold:true},{text:(c.coreSkills||[]).join(" • ")}],margin:[0,8,0,0]});
+  body.push({text:[{text:"LANGUAGES: ",bold:true},{text:(c.languages||[]).join(" • ")}]});
+  body.push(H("PROFESSIONAL CERTIFICATIONS"));
+  (c.certifications||[]).forEach(x=>{const [n,d]=splitDate(x); body.push(row(n,d,false));});
+  body.push(H("EDUCATION"));
+  (c.education||[]).forEach((e,i)=>body.push(row(e.text,e.date,i===0)));
+  sec(4);
+  return {pageSize:"A4",pageMargins:[30,22,30,22],images:{qr:QR},content:body,
+    defaultStyle:{font:"Garamond",fontSize:s,lineHeight:lh,color:"#0D0D0D"},
+    info:{title:(c.name||"CV")+" – CV",author:c.name||""}};
+}
+function sRenderProof(){
+  const c=CV, secs=c.sections||[];
+  const lk=(p,v)=>ed(p,v,"span","lk");
+  let h=`<div class="cvs"><div class="hd"><div class="nm">${ed("name",(c.name||"").toUpperCase())}</div><div class="gl">${c.github?`<span class="lk">GitHub</span>`:""} ${c.portfolio?`<span class="lk">Portfolio</span>`:""}</div>${c.portfolio?`<img class="qr" src="${QR}" alt="QR code to portfolio">`:""}</div>
+  <div class="bl b">${ed("program",c.program)}</div>
+  <div>Email: ${lk("email",c.email)} &nbsp;| &nbsp;Linkedin: ${lk("linkedin",c.linkedin)} &nbsp;| &nbsp;Contact No: ${lk("phone",c.phone)}</div>`;
+  const sec=i=>{ const x=secs[i]; if(!x||!(x.entries||[]).length) return; const kind=S_KINDS[i];
+    h+=`<div class="sh ${i===1?"big":""}">${esc(x.title)}</div>`;
+    const E=(j,f,v,tag="span",cls="")=>ed(`sections.${i}.entries.${j}.${f}`,v,tag,cls);
+    (x.entries||[]).forEach((e,j)=>{
+      if(kind==="para"){ if(e.left||e.right) h+=`<div class="rw"><b class="bl">${E(j,"left",e.left)}</b><span class="bl">${E(j,"right",e.right)}</span></div>`; h+=E(j,"text",e.text,"div","pa"); }
+      else if(kind==="bullets"){ if(e.org) h+=`<div class="bl b">${E(j,"org",e.org)}</div>`;
+        h+=`<div class="rw"><b class="${e.org?"":"bl"}">${E(j,"left",e.left)}</b><span class="bl">${E(j,"right",e.right)}</span></div><ul>${(e.bullets||[]).map((b,k)=>E(j,"bullets."+k,b,"li")).join("")}</ul>`; }
+      else h+=`<ul>${E(j,"text",e.text,"li")}</ul>`;
+    }); };
+  [0,1,2,3].forEach(sec);
+  h+=`<div style="margin-top:8pt"><b>CORE SKILLS: </b>${ed("coreSkills",(c.coreSkills||[]).join(" • "))}</div><div><b>LANGUAGES: </b>${ed("languages",(c.languages||[]).join(" • "))}</div>`;
+  h+=`<div class="sh">PROFESSIONAL CERTIFICATIONS</div>`+(c.certifications||[]).map((x,i)=>{const [n,d]=splitDate(x); return `<div class="rw bl">${ed(`certifications.${i}`,x)}</div>`;}).join("");
+  h+=`<div class="sh">EDUCATION</div>`+(c.education||[]).map((e,i)=>`<div class="rw bl"><span class="${i?"":"b"}">${ed(`education.${i}.text`,e.text)}</span><span>${ed(`education.${i}.date`,e.date)}</span></div>`).join("");
+  sec(4); h+=`</div>`;
+  $("proofScale").innerHTML=h; fitProof(); wireProof();
+}
+
+const SKILL_LIB=[];  /* the student's skills, filled in makeTemplates() */
+const W_RULES=()=>`TEMPLATE (FIXED: the WeSchool placement CV. Never change the structure, the order, the section titles or the layout; only the content inside changes. The whole CV is set in Times New Roman.)
+Sidebar, top to bottom: contact (DOB, Mobile, Email, LinkedIn, ADDRESS) · fixed QR code to the candidate's portfolio · ACADEMIC PROFILE (timeline, newest first) · CORE SKILLS (5–7 bullets, 1–4 words each) · CERTIFICATIONS (3–5 bullets, short names) · LANGUAGES (one bullet) · HOBBIES AND INTERESTS (3–5 short bullets).
+Main column, the 7 sections with these exact titles, in this order (map the CONTEXT's facts into them by meaning; a section the CONTEXT has no facts for stays empty and is left off the page, never filled with invented content):
+1. ${SECTIONS[0]}: one entry, left "Organisation, City | Role", 3–4 bullets.
+2. ${SECTIONS[1]}: one entry, left = the project title, 1–2 bullets.
+3. ${SECTIONS[2]}: one paragraph (2–3 sentences), no bullets, no emoji.
+4. ${SECTIONS[3]}: one paragraph (1–2 sentences), no bullets.
+5. ${SECTIONS[4]}: one entry per role, left "Organisation, City | Role", right = the duration (like "30 Months"), 3–4 bullets for the main role. Section dates = the overall span (like "Oct 2021 – Apr 2024").
+6. ${SECTIONS[5]}: ventures first (group "VENTURES", left like "Name (Role):", one short paragraph each), then group "PROJECTS" (left like "Name | What it is:", link where the CONTEXT has one, one short paragraph each). No section dates.
+7. ${SECTIONS[6]}: 3–4 items, each a bold label and one sentence (label like "Recognition", "Leadership", "Case competition Winnings"). No section dates.
+${wsPlacement(CV)==="internship"?"This CV is for SUMMER INTERNSHIP placements (a junior, first-year PGDM): there is usually no SIP or SIRP yet, so those sections stay empty unless the CONTEXT has them; lead with work experience, ventures, projects and achievements.":"This CV is for FINAL placements."}
+Bold: wrap the lead verb and the one key metric or phrase of each bullet/paragraph in **double asterisks**, sparingly, like the template.
+Page budget: ONE A4 page, about ${BUDGET} words of body text across the main column.
+Line fill: every bullet, paragraph and achievement must end on a well-filled last line, never on 1–4 dangling words. At this layout a full line holds about ${T.CPL} characters, so aim for roughly ${T.CPL-12}–${T.CPL} characters (one line) or ${2*T.CPL-20}–${2*T.CPL-2} (two lines), and longer paragraphs in the same multiples.
+
+HARD RULES
+- Content may come from the CONTEXT and their current CV. Never invent new metrics, titles, employers, clients, user counts, dates, certifications or awards. JD-aligned reframes are allowed only as described in the plan step (basis "reframe"): the kind of work their real role at that employer plausibly involved, in the JD's language, with no new numbers.
+- Keep every number exactly as in the sources. Never merge separate metrics. Never repeat the same achievement twice.
+- Name, contact details, academic rows and grades are fixed: copy them exactly from the CONTEXT. The candidate's own rules in the CONTEXT always apply.
+- Bullet formula: Did [X], measured by [Y], by doing [Z]. Lead with the result. Y is a real documented number or a real scope measure (stakeholder segments, phases, a 90-day roadmap, members). Max 30 words per bullet.
+- Mirror the JD's exact wording. Power verbs that match the work. No emoji. Email exactly as in the CONTEXT.`;
+const W_PLAN_NOTES=()=>`- Bullet sections (1, 2, 5): one item per candidate bullet (4–6 candidates for 1 and 5; 2–3 for 2); left/right = the entry heading (identical on all items of that entry), text = the bullet.
+- Paragraph sections (3, 4): 2 alternative paragraphs with different emphasis; exactly one recommended.
+- ${W_SECTIONS[5]}: one item per venture (group "VENTURES") and per project (group "PROJECTS") in the CONTEXT; left = heading, link where one exists, text = one short paragraph.
+- ${W_SECTIONS[6]}: 5–7 candidates (label + text), drawn from competitions, recognitions, leadership and community.
+- A section with no facts in the CONTEXT: return it with no items.
+Section "dates": the span for the section bar ("" for sections 6 and 7).
+sidebar: core skills (8–12 candidates, 1–4 words each, lead with JD terms they really have; about 6 recommended), certifications (all real ones; 3–5 recommended), hobbies and interests (4–6 candidates; 3–4 recommended). header: contact, academics (newest first) and languages.`;
+const S_RULES=()=>`TEMPLATE (FIXED: the Standard off-campus CV. One column, A4, Garamond, blue role lines. Never change the structure, the order, the section titles or the layout; only the content inside changes.)
+Top, fixed: the name in capitals, "GitHub" and "Portfolio" links, and a QR code to the portfolio in the top-right corner; the programme line; one contact line (Email | LinkedIn | Contact No).
+Then, in this order (map the CONTEXT's facts into these sections by meaning; a section the CONTEXT has no facts for stays empty and is left off the page, never filled with invented content):
+1. ${S_SECTIONS[0]}: one paragraph, 3–4 sentences, first person, aimed squarely at this role.
+2. ${S_SECTIONS[1]}: one entry per internship or international experience, left "Role | Organisation, Country", right = its dates, 3–4 bullets.
+3. ${S_SECTIONS[2]}: one entry per role, org "Organisation | City, Country", left = the title, right = its dates, 3 bullets.
+4. ${S_SECTIONS[3]}: one entry, left = the ventures and projects joined with " | " (ordered by relevance to the JD), right = the overall dates, one paragraph of 3–4 sentences.
+5. CORE SKILLS (one inline line, 10–15 terms, JD wording first) and LANGUAGES (from the CONTEXT).
+6. PROFESSIONAL CERTIFICATIONS (each "Name | Month Year"; leave the date off if the CONTEXT has none).
+7. EDUCATION (fixed rows from the CONTEXT, newest first).
+8. ${S_SECTIONS[4]}: 3–4 bullets.
+Bold: wrap the lead verb and the one key metric or phrase of each bullet/paragraph in **double asterisks**, sparingly, like the template.
+Page budget: ONE A4 page, about ${S_BUDGET} words of body text (summary, bullets, paragraph and awards).
+Line fill: every bullet, paragraph and achievement must end on a well-filled last line, never on 1–4 dangling words. At this layout a full line holds about ${T.CPL} characters, so aim for roughly ${T.CPL-12}–${T.CPL} characters (one line) or ${2*T.CPL-20}–${2*T.CPL-2} (two lines), and longer paragraphs in the same multiples.
+
+HARD RULES
+- Content may come from the CONTEXT and their current CV. Never invent new metrics, titles, employers, clients, user counts, dates, certifications or awards. JD-aligned reframes are allowed only as described in the plan step (basis "reframe"): the kind of work their real role at that employer plausibly involved, in the JD's language, with no new numbers.
+- Keep every number exactly as in the sources. Never merge separate metrics. Never repeat the same achievement twice.
+- Name, contact details, education rows and grades are fixed: copy them exactly from the CONTEXT. The candidate's own rules in the CONTEXT always apply.
+- Bullet formula: Did [X], measured by [Y], by doing [Z]. Lead with the result. Y is a real documented number or a real scope measure. Max 30 words per bullet.
+- Mirror the JD's exact wording. Power verbs that match the work. No emoji, no arrows (write "from 45% to 80%").`;
+const S_PLAN_NOTES=()=>`- ${S_SECTIONS[0]} and ${S_SECTIONS[3]} (paragraphs): 2 alternative versions each with different emphasis; exactly one recommended. ${S_SECTIONS[3]} items carry left (ventures heading) and right (dates).
+- ${S_SECTIONS[1]} and ${S_SECTIONS[2]} (bullets): one item per candidate bullet, 4–6 candidates each; left/right (and org for work) = the entry heading, identical on all items of that entry; text = the bullet.
+- ${S_SECTIONS[4]}: 4–6 candidates, text = one bullet with a bold lead phrase.
+- A section with no facts in the CONTEXT: return it with no items.
+sidebar (for this template: the skills and certifications blocks): core skills (12–18 candidates, 1–4 words each, lead with JD terms they really have; about 12–15 recommended) and certifications (all real ones as "Name | Month Year"; 3–4 recommended). hobbies: [].
+header: from the CONTEXT (fixed).`;
+
+/* ---------- template registry: the user picks WeSchool or Standard for each run ---------- */
+const W_HEADER_SHAPE=`{"name":string,"program":string,"dob":string,"phone":string,"email":string,"linkedin":string,"address":string,"academics":[{"year":string,"score":string,"degree":string,"institute":string}],"languages":[string]}`;
+const W_ASSEMBLE=()=>`- Bullet sections: one entry per distinct left/right heading, its approved bullets in "bullets". Paragraph sections: one entry with "text". ${W_SECTIONS[5]}: one entry per approved venture/project (group, left, link, text), VENTURES before PROJECTS. ${W_SECTIONS[6]}: one entry per approved item (label, text).`;
+const TPL={
+  weschool:{id:"weschool",name:"WeSchool",SECTIONS:W_SECTIONS,KINDS:W_KINDS,NODATES:W_NODATES,BUDGET:W_BUDGET,RULES:W_RULES,SBKEYS:W_SBKEYS,CV_SHAPE:W_CV_SHAPE,
+    PLAN_NOTES:W_PLAN_NOTES,HEADER_SHAPE:W_HEADER_SHAPE,ASSEMBLE:W_ASSEMBLE,docDef:wDocDef,renderProof:wRenderProof,SRANGE:[8.2,11.8],LH:1.08,SBASE:10,COLX:[165,580],SPLIT:4,CPL:92,
+    SIDE_TITLE:"SIDEBAR",SIDE_PART:"Sidebar: core skills and certifications",BASE:BASES.weschool,LIB:{coreSkills:SKILL_LIB,certifications:[],hobbies:[]},
+    grades:c=>(c.academics||[]).map(a=>a.score).filter(x=>x&&/\d/.test(x)),
+    desc:"campus placements: two-column WeSchool template"},
+  standard:{id:"standard",name:"Standard",SECTIONS:S_SECTIONS,KINDS:S_KINDS,NODATES:S_NODATES,BUDGET:S_BUDGET,RULES:S_RULES,SBKEYS:S_SBKEYS,CV_SHAPE:S_CV_SHAPE,
+    PLAN_NOTES:S_PLAN_NOTES,HEADER_SHAPE:S_HEADER_SHAPE,ASSEMBLE:()=>S_ASSEMBLE,docDef:sDocDef,renderProof:sRenderProof,SRANGE:[9,12.8],LH:0.9,SBASE:11,COLX:[30,565],SPLIT:3,CPL:118,
+    SIDE_TITLE:"CORE SKILLS & CERTIFICATIONS",SIDE_PART:"Core skills and certifications",BASE:BASES.standard,LIB:{coreSkills:SKILL_LIB,certifications:[],hobbies:[]},
+    grades:c=>(c.education||[]).map(e=>(String(e.text).match(/\d+\.\d+%?|\d{2}\.\d{2}%/)||[])[0]).filter(Boolean),
+    desc:"off-campus applications: one-column ATS CV, A4"}
+};
+let T=TPL.weschool, SECTIONS, KINDS, NODATES, BUDGET, RULES, SBKEYS, CV_SHAPE;
+function setTemplate(id){ T=TPL[id]||TPL.weschool; ({SECTIONS,KINDS,NODATES,BUDGET,RULES,SBKEYS,CV_SHAPE}=T); }
+setTemplate("weschool");
+function docDef(c,s,lh,sb){ return T.docDef(c,s,lh,sb); }
+function renderProof(){ const r=T.renderProof(); setProofScale(); return r; }
+const chosenTpl=()=>{ const r=document.querySelector('input[name="tpl"]:checked'); return r?r.value:""; };
+
 /* ---------- Stage 1: plan prompts, split into three smaller calls so no answer gets cut off ---------- */
 function planIntro(jd,company,role,notes){ return {
-head:`You're a recruiter who has screened 10,000+ resumes for ${role||"this role"}${company?" at "+company:""}, and an expert CV writer. You are helping ${P_NAME()} build the strongest truthful one-page CV for this role in their fixed ${T.name} template. ${P_FIRST()} picks the items before the final CV is built, so give real options.
+head:`You're a recruiter who has screened 10,000+ resumes for ${role||"this role"}${company?" at "+company:""}, and an expert CV writer for Indian MBA candidates (campus placements and off-campus applications in India and Europe). You are helping ${P_NAME()} build the strongest truthful one-page CV for this role in their fixed ${T.name} template. ${P_FIRST()} picks the items themselves before the final CV is built, so give them real options.
 
 SOURCES OF TRUTH (in precedence order)
-1. The PROFILE FACTS below (the candidate's own confirmed facts and rules). They override everything, including the current CV.
+1. The candidate's profile (the CONTEXT below): their confirmed facts. It overrides everything, including their current CV.
 2. The candidate's own notes for this run.
-3. Their current CV text below (its wording may be older; fix it to match the profile facts).`,
+3. The candidate's extra facts and rules in the CONTEXT.
+4. Their current CV text below (its wording may be older; fix it to match the profile).`,
 tail:`Company: ${company||"(not given)"} | Role: ${role||"(not given)"}
 Candidate's own notes for this run (treat as facts): ${notes||"(none)"}
 
-=== PROFILE FACTS (${P_NAME()}) ===
+=== CONTEXT (the candidate's saved profile: confirmed facts) ===
 ${CTX}
 
-=== CURRENT CV (text) ===
+=== THEIR CURRENT CV (text) ===
 ${T.BASE}
 
 === JOB DESCRIPTION ===
@@ -2085,18 +1888,20 @@ return `${I.head}
 
 THIS CALL: the analysis only (the section options come in separate calls).
 
-STEP 1 — MATCH SCORE of the CURRENT CV (before) out of 100 on: JD keyword/skills match 20; depth of relevant experience 25; domain fit 15; quantified impact 10; education 15; presentation/ATS readability 10; risk signals (flight risk, unfocused profile) 5. Give a one-sentence blunt recruiter verdict on the current CV. Also give "after" per criterion: the projected score once the CV is tailored truthfully to this JD from their real facts (every proven/stretch term placed, XYZ bullets), never above what the facts support.
+STEP 1 — MATCH SCORE of their CURRENT ${T.name} CV (before) out of 100 on: JD keyword/skills match 20; depth of relevant experience 25; domain fit 15; quantified impact 10; academics 15; presentation/ATS readability 10; risk signals (flight risk, unfocused profile) 5. Give a one-sentence blunt recruiter verdict on the current CV. Also give "after" per criterion: the projected score once the CV is tailored truthfully to this JD from their real facts (every proven/stretch term placed, XYZ bullets), never above what the facts support.
 
 STEP 2 — 5 MISSING KEYWORDS the CURRENT CV lacks that cost it the most points. Tag each:
-- "can_add": the profile or CV proves it; say which section it belongs in (placedIn).
-- "stretch": only partial evidence in the profile. Allowed, framed defensibly; list it in analysis.risks as 'stretch: prepare to explain'.
+- "can_add": the CV or CONTEXT proves it; say which section it belongs in (placedIn).
+- "stretch": only partial evidence (work the CONTEXT shows only in part). Allowed by default, framed defensibly; list it in analysis.risks as 'stretch: prepare to explain'.
 - "gap": no evidence. Never added; placedIn = ''.
 
-STEP 3 — ATS KEYWORD MAP (target: ATS score 90–95). The 20–30 terms an ATS would screen this JD for: hard skills, tools, methods, domain terms, deliverables and the named soft skills, in the JD's exact wording. For each: weight (3 must-have/repeated, 2 important, 1 nice to have), alt (at most 2 exact equivalents such as an acronym and its expansion; no loose synonyms), evidence ("proven" if the profile or CV backs it, "stretch" if partial, "gap" if none). Classify honestly.
+STEP 3 — ATS KEYWORD MAP (target: ATS score 90+). The 20–30 terms an ATS would screen this JD for: hard skills, tools, methods, domain terms, deliverables and the named soft skills, in the JD's exact wording. For each: weight (3 must-have/repeated, 2 important, 1 nice to have), alt (at most 2 exact equivalents such as an acronym and its expansion; no loose synonyms), evidence ("proven" if the CV or CONTEXT backs it, "stretch" if partial, "gap" if none). Classify honestly.
 
-STEP 4 — EVIDENCE QUESTIONS (the ATS target is 90–95, truthfully). For every ATS term with evidence "gap" or "stretch" and weight 2–3 (plus weight-1 gaps if fewer than 4 questions), ask ${P_FIRST()} ONE specific question that would let them prove it from their real work: name the role or project from the profile where it plausibly happened and ask what they did, with which tool, and any real number. Max 10, most valuable first. "where" = the CV section it would go in. "hint" = an example of a useful answer (illustrative only, never a claim). Never ask about terms already proven.
+STEP 4 — HEADER: the fixed top/contact/education fields for the ${T.name} template, from the CONTEXT.
 
-STEP 5 — PRESENTATION QUESTIONS. 0–2 questions, only about presentation choices that depend on THIS JD (e.g. which of two true titles to use for a venture). Never ask whether they did something here (that belongs only in STEP 4, and only for unproven JD terms); never question anything already in the profile. If nothing JD-specific needs deciding, return [].
+STEP 5 — EVIDENCE QUESTIONS (the ATS target is 90–95, truthfully). For every ATS term with evidence "gap" or "stretch" and weight 2–3 (plus weight-1 gaps if fewer than 4 questions), ask ${P_FIRST()} ONE specific question that would let them prove it from their real work: name the role or project where it plausibly happened (a role, internship, project, venture or activity in the CONTEXT) and ask what they did, with which tool, and any real number. Max 10, most valuable first. "where" = the CV section it would go in. "hint" = an example of a useful answer (illustrative only, never a claim). Never ask about terms already proven.
+
+STEP 6 — PRESENTATION QUESTIONS. 0–2 questions, only about presentation choices that depend on THIS JD (e.g. how to title a venture for this role: "Founder" vs "Product Lead"). Here, never ask whether they did something (that belongs only in STEP 5, and only for unproven JD terms); never question anything already in their CV or the CONTEXT. If nothing JD-specific needs deciding, return [].
 
 ${RULES()}
 
@@ -2107,6 +1912,7 @@ Return ONLY JSON with this exact shape (keep every string short):
  "strengths":[string],"buried":[string],"gaps":[string],"risks":[string],
  "jdKeywords":[up to 12 short JD keywords],
  "atsKeywords":[{"term":string,"weight":1|2|3,"alt":[string],"evidence":"proven"|"stretch"|"gap"}]},
+ "header":${T.HEADER_SHAPE},
  "evidenceQuestions":[{"term":string,"question":string,"where":string,"hint":string}],
  "questions":[{"id":string,"question":string,"options":[string],"recommended":string,"why":string}]}
 Lists in analysis (except missingKeywords): 2–4 short items, blunt and specific.
@@ -2117,17 +1923,17 @@ function buildPromptB(jd,company,role,notes,idxs,withSidebar){ const I=planIntro
 const kw=(ANALYSIS.atsKeywords||[]).map(k=>`${k.term} (w${k.weight}, ${k.evidence})`).join("; ");
 return `${I.head}
 
-THIS CALL: draft the options for ONLY these sections of the ${T.name} template: ${idxs.map(i=>`"${SECTIONS[i]}"`).join(", ")||"(none)"}${withSidebar?", plus the sidebar lists (core skills, certifications, hobbies) and the library":""}. Other sections are drafted in a separate call; do not include them.
+THIS CALL: draft the options for ONLY these sections of the ${T.name} template: ${idxs.map(i=>`"${SECTIONS[i]}"`).join(", ")}${withSidebar?", plus the sidebar lists (core skills, certifications, hobbies) and the library":""}. Other sections are drafted in a separate call; do not include them.
 
 ATS TERMS for this JD (term, weight, evidence): ${kw}
 Mirror these terms verbatim where the evidence supports it: every "proven" and "stretch" term (stretch framed defensibly) should appear in at least one recommended item${withSidebar?" or in the recommended core skills":""}. Never use a "gap" term.
 
 Each item has: id (short, unique), group, org, left, right, link, label, text, basis, recommended, why (one short line on why to include or skip it for this JD). Unused fields are "".
-basis: "fact" when the item states what the profile or current CV already says (reworded for the JD); "reframe" when it describes, in the JD's own language, work their real role there plausibly involved (consistent with the employer, their title and their documented responsibilities). For every role-based section give 3–4 options, mixing "fact" items with 1–2 "reframe" items aimed at the JD's top requirements. Reframes never add numbers; only "fact" items carry metrics. ${P_FIRST()} ticks only the ones they can defend.
+basis: "fact" when the item states what the CONTEXT or their current CVs already say (reworded for the JD); "reframe" when it describes, in the JD's own language, work their real role there plausibly involved (consistent with the employer, their title, the client domain and their documented responsibilities). For every role-based section give 3–4 options, mixing "fact" items with 1–2 "reframe" items aimed at the JD's top requirements. Reframes never add numbers; only "fact" items carry metrics. ${P_FIRST()} ticks only the ones they can defend.
 ${T.PLAN_NOTES()}
 FINAL WORDING: every item's text is the FINAL CV text. It goes into the PDF exactly as you write it; there is no later rewrite. So write each one polished and ready: JD terms verbatim, XYZ form for fact bullets, **bold** sparing (lead verb or one key metric), no repetition of the same point across items or sections, and sized to the line-fill rule so it ends on a well-filled last line. Write alternative versions of the same achievement as alternatives (only one should be ticked), not as near-duplicates of a ticked item.
 SPARE CANDIDATES: give more candidates than fit (the extra, non-recommended fact items are used to fill any empty space at the bottom of the page), ordered best first within each entry.
-${withSidebar?"sidebar.library: 15–25 further core skills (JD terms and their real skills), every real certification, and further interests, for a pick-or-type dropdown; never invent certifications.\n":""}recommended: true for the set you would submit (prefer "fact" items; recommend a "reframe" only when it covers a must-have JD term). The whole recommended CV must fit ONE page (about ${BUDGET} words of body text across all sections), so keep these sections proportionate to their JD relevance.
+${withSidebar?"sidebar.library: 15–25 further core skills (JD terms and their real skills), every real certification, and further hobbies, for a pick-or-type dropdown; never invent certifications.\n":""}recommended: true for the set you would submit (prefer "fact" items; recommend a "reframe" only when it covers a must-have JD term). The whole recommended CV must fit ONE page (about ${BUDGET} words of body text across all sections), so keep these sections proportionate to their JD relevance.
 
 ${RULES()}
 
@@ -2136,6 +1942,80 @@ Return ONLY JSON with this exact shape:
  "sidebar":{"coreSkills":[{"text":string,"recommended":boolean}],"certifications":[{"text":string,"recommended":boolean}],"hobbies":[{"text":string,"recommended":boolean}],"library":{"coreSkills":[string],"certifications":[string],"hobbies":[string]}}`:""}}
 
 ${I.tail}`;}
+
+/* ---------- the user's profile drives everything: facts, sections, design ---------- */
+const KIND_INFO={
+  bullets:"Roles with bullet points (experience, internships, leadership)",
+  para:"One paragraph (summary, a short description)",
+  ventures:"Projects or ventures: heading, link and a short paragraph",
+  achieve:"Achievements: a bold label and one sentence",
+  list:"Simple bullet list (awards, activities)"};
+let PROFILE=null;
+const prof=()=>PROFILE||{};
+const P_NAME=()=>((prof().person||{}).name||"the candidate").trim();
+const P_FIRST=()=>P_NAME().split(/\s+/)[0]||"the candidate";
+const ymd=()=>new Date().toISOString().slice(0,10);
+function profileHeader(){ const p=prof().person||{};
+  return {name:p.name||"",headline:p.headline||"",email:p.email||"",phone:p.phone||"",linkedin:p.linkedin||"",website:p.website||"",github:p.github||"",location:p.location||"",dob:p.dob||"",
+    education:(prof().education||[]).filter(e=>e&&(e.degree||e.institute)).map(e=>({degree:e.degree||"",institute:e.institute||"",score:e.score||"",dates:e.dates||""})),
+    languages:(prof().languages||[]).slice()}; }
+const list=a=>(a||[]).map(x=>String(x||"").trim()).filter(Boolean);
+/* the facts sheet every prompt is grounded in (the candidate's own words, highest priority) */
+function buildCTX(p){ p=p||prof(); const pe=p.person||{}, L=[];
+  L.push(`# CANDIDATE PROFILE (confirmed facts, highest priority; saved ${p.updated||ymd()})`);
+  L.push(["Name: "+(pe.name||""),pe.headline&&"Headline: "+pe.headline,pe.email&&"Email: "+pe.email,pe.phone&&"Phone: "+pe.phone,pe.linkedin&&"LinkedIn: "+pe.linkedin,pe.website&&"Website/portfolio: "+pe.website,pe.github&&"GitHub: "+pe.github,pe.location&&"Location: "+pe.location,pe.dob&&"Date of birth: "+pe.dob].filter(Boolean).join("\n"));
+  if((p.education||[]).length){ L.push("\n## EDUCATION (fixed rows: copy degree, institute, grade and dates exactly)"); p.education.forEach(e=>L.push(`- ${[e.degree,e.institute].filter(Boolean).join(", ")}${e.score?" | "+e.score:""}${e.dates?" | "+e.dates:""}`)); }
+  (p.sections||[]).forEach(s=>{ L.push(`\n## ${s.title} (layout: ${s.kind})`);
+    (s.entries||[]).forEach(e=>{ const head=[e.org,e.role,e.dates,e.link].filter(Boolean).join(" | "); if(head) L.push("### "+head);
+      String(e.facts||"").split(/\n+/).map(x=>x.replace(/^\s*[-•*▪➤]\s*/,"").trim()).filter(Boolean).forEach(x=>L.push("- "+x)); }); });
+  const kv=(k,a)=>{ a=list(a); if(a.length) L.push(`\n## ${k}: ${a.join("; ")}`); };
+  kv("SKILLS",p.skills); kv("CERTIFICATIONS",p.certifications); kv("LANGUAGES",p.languages); kv("INTERESTS",p.interests);
+  if(String(p.notes||"").trim()) L.push("\n## MORE FACTS FROM THE CANDIDATE\n"+p.notes.trim());
+  if(String(p.rules||"").trim()) L.push("\n## RULES THE CANDIDATE SET (always follow; they override the defaults)\n"+p.rules.trim());
+  return L.join("\n");
+}
+/* the "current CV" text: the uploaded CV if there was one, otherwise the profile written out plainly */
+function buildBase(p){ p=p||prof(); if(String(p.cvText||"").trim().length>300) return p.cvText.trim();
+  const pe=p.person||{}, L=[pe.name||"",pe.headline||"",[pe.email,pe.phone,pe.linkedin,pe.website,pe.location].filter(Boolean).join(" | ")];
+  (p.sections||[]).forEach(s=>{ L.push("\n"+String(s.title||"").toUpperCase()); (s.entries||[]).forEach(e=>{ const h=[e.org,e.role,e.dates].filter(Boolean).join(" | "); if(h) L.push(h); String(e.facts||"").split(/\n+/).filter(x=>x.trim()).forEach(x=>L.push("• "+x.replace(/^\s*[-•*▪➤]\s*/,"").trim())); }); });
+  if(list(p.skills).length) L.push("\nSKILLS: "+list(p.skills).join(", "));
+  if(list(p.certifications).length) L.push("CERTIFICATIONS: "+list(p.certifications).join("; "));
+  if((p.education||[]).length){ L.push("\nEDUCATION"); p.education.forEach(e=>L.push([e.degree,e.institute,e.score,e.dates].filter(Boolean).join(" | "))); }
+  if(list(p.languages).length) L.push("LANGUAGES: "+list(p.languages).join(", "));
+  return L.join("\n"); }
+const yearOf=d=>{ const m=String(d||"").match(/(19|20)\d{2}(?!.*(19|20)\d{2})/); return m?m[0]:String(d||"").slice(0,4); };
+
+/* ---------- the two fixed templates (WeSchool, Standard) take their personal content from the profile ---------- */
+function wsCfg(){ const w=(prof().design||{}).ws||{}; return {exchange:w.exchange!==false,country:String(w.country||"").trim(),ngo:String(w.ngo||"").trim(),
+  year:String(w.year||yearOf(((prof().education||[])[0]||{}).dates)||"2027").trim(),placement:w.placement==="internship"?"internship":"final"}; }
+/* footer, right side: "Final Placements <batch end year>" or, for internship CVs (juniors), "Summer Internship <batch end year - 1>" */
+function wsPlacement(c){ const p=(c&&c.placement)||chosenPlacement(); return p==="internship"?"internship":"final"; }
+function wsFooter(c){ const y=parseInt(wsCfg().year,10)||2027; return wsPlacement(c)==="internship"?"Summer Internship "+(y-1):"Final Placements "+y; }
+/* the fixed header of each template, straight from the profile (never left to the AI) */
+function headerFor(id){ const p=prof(), pe=p.person||{}, edu=(p.education||[]).filter(e=>e&&(e.degree||e.institute));
+  if(id==="standard") return {name:pe.name||"",program:pe.headlineStd||pe.headline||"",email:pe.email||"",linkedin:pe.linkedin||"",phone:pe.phone||"",github:pe.github||"",portfolio:pe.website||"",
+    languages:list(p.languages),education:edu.map(e=>({text:[e.degree,e.institute].filter(Boolean).join(", ")+(e.score?" | "+e.score:""),date:e.dates||""}))};
+  return {name:pe.name||"",program:pe.headline||"",dob:pe.dob||"",phone:pe.phone||"",email:pe.email||"",linkedin:pe.linkedin||"",address:pe.location||"",
+    academics:edu.map(e=>({year:yearOf(e.dates),score:e.score||"",degree:e.degree||"",institute:e.institute||""})),languages:list(p.languages)}; }
+/* QR code to the portfolio (LinkedIn if there is no portfolio), as a PNG for the PDF */
+const WHITE_PNG="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+ip1sAAAAASUVORK5CYII=";
+function qrPng(url){ try{ if(!url||typeof qrcode==="undefined") return WHITE_PNG; const q=qrcode(0,"M"); q.addData(httpz(url)); q.make();
+  const n=q.getModuleCount(), m=4, px=8, cv=document.createElement("canvas"); cv.width=cv.height=(n+2*m)*px; const g=cv.getContext("2d");
+  g.fillStyle="#fff"; g.fillRect(0,0,cv.width,cv.height); g.fillStyle="#000";
+  for(let r=0;r<n;r++) for(let c=0;c<n;c++) if(q.isDark(r,c)) g.fillRect((c+m)*px,(r+m)*px,px,px);
+  return cv.toDataURL("image/png"); }catch(e){ return WHITE_PNG; } }
+let TPL_APPLIED=false;
+function makeTemplates(){ const p=prof(), pe=p.person||{}, w=wsCfg();
+  W_SECTIONS.splice(0,W_SECTIONS.length,"SUMMER INTERNSHIP PROJECT (SIP)","SUMMER INTERNSHIP RESEARCH PROJECT (SIRP)",
+    "INTERNATIONAL STUDENT EXCHANGE"+(w.country?", "+w.country.toUpperCase():""),"GLOBAL CITIZEN LEADERSHIP"+(w.ngo?" |"+w.ngo:""),
+    "WORK EXPERIENCE PRE, WeSchool","ENTREPRENEURIAL VENTURE & PROJECTS","RESPONSIBILITIES AND ACHIEVEMENTS");
+  SKILL_LIB.splice(0,SKILL_LIB.length,...list(p.skills));
+  TPL.weschool.LIB={coreSkills:SKILL_LIB,certifications:list(p.certifications),hobbies:list(p.interests)};
+  TPL.standard.LIB={coreSkills:SKILL_LIB,certifications:list(p.certifications),hobbies:[]};
+  TPL.weschool.BASE=TPL.standard.BASE=buildBase(p);
+  QR=qrPng(pe.website||pe.linkedin);
+  setTemplate((T&&TPL[T.id]&&TPL_APPLIED)?T.id:(TPL[(p.design||{}).template]?(p.design||{}).template:"weschool")); TPL_APPLIED=true;
+}
 
 /* ---------- accounts: Sign in with Google + the Apps Script backend (Google Sheet). Off when no backend is configured. ---------- */
 const CLOUD={url:"__BACKEND_URL__",clientId:"__GOOGLE_CLIENT_ID__"};
@@ -2208,7 +2088,7 @@ const blankProfile=()=>({v:1,person:{name:"",headline:"",email:"",phone:"",linke
             {title:"PROJECTS",kind:"ventures",entries:[{org:"",role:"",dates:"",link:"",facts:""}]},
             {title:"AWARDS & ACTIVITIES",kind:"list",entries:[{org:"",role:"",dates:"",link:"",facts:""}]}],
   skills:[],certifications:[],languages:[],interests:[],notes:"",rules:"",cvText:"",
-  design:{template:"weschool",font:"garamond",accent:"#2212C2",page:"A4",qr:true,logo:"",footerLeft:"",footerRight:"",eduPos:"bottom"}});
+  design:{template:"weschool",ws:{exchange:true,country:"",ngo:"",year:"",placement:"final"}}});
 const DEMO=()=>{ const p=blankProfile(); Object.assign(p.person,{name:"Alex Morgan",headline:"MBA (Marketing), Northfield Business School",email:"alex.morgan@example.com",phone:"+1 555 0100",linkedin:"linkedin.com/in/alex-morgan-example",website:"alexmorgan.example.com",location:"Chicago, IL"});
   p.education=[{degree:"MBA, Marketing",institute:"Northfield Business School",score:"GPA 3.7/4",dates:"2025 – 2027"},{degree:"B.Sc. Computer Science",institute:"Lakeside University",score:"GPA 3.5/4",dates:"2017 – 2021"}];
   p.sections=[{title:"PROFESSIONAL SUMMARY",kind:"para",entries:[{facts:"Product-minded marketer with 3 years as a software engineer and an MBA in marketing; I turn customer research into roadmaps and campaigns."}]},
@@ -2221,7 +2101,7 @@ const DEMO=()=>{ const p=blankProfile(); Object.assign(p.person,{name:"Alex Morg
 const PKey=()=>PK+(USER?":"+USER.email:"");
 function loadProfile(){ return lsGet(PKey(),null); }
 async function storeProfile(p){ p.updated=ymd(); lsSet(PKey(),p); if(USER){ await api("saveProfile",{profile:p}); return; } try{ if(SV&&SV.kind==="db") await SV.put("profile",{profile:p,updatedAt:Date.now(),title:"__profile"}); }catch(e){} }
-const fieldsP=[["name","Full name *"],["headline","Headline / programme line (e.g. MBA, Marketing · 2025–2027)"],["email","Email *"],["phone","Phone"],["linkedin","LinkedIn URL"],["website","Portfolio / website (used for the QR code)"],["github","GitHub URL"],["location","City, country"],["dob","Date of birth (only if your market expects it)"]];
+const fieldsP=[["name","Full name *"],["headline","Programme line on the WeSchool CV (e.g. PGDM E-Business 2025-2027)"],["headlineStd","Programme line on the Standard CV (e.g. PGDM (E-Business - Marketing), Welingkar Institute of Management (WeSchool), Mumbai)"],["email","Email *"],["phone","Phone"],["linkedin","LinkedIn URL"],["website","Portfolio / website (used for the QR code)"],["github","GitHub URL"],["location","Address (city, state)"],["dob","Date of birth (only if your market expects it)"]];
 const inp=(k,v,ph,extra="")=>`<input type="text" data-k="${k}" value="${esc(v||"")}" placeholder="${esc(ph||"")}" aria-label="${esc(ph||k)}" ${extra}>`;
 function renderSetup(){
   const p=SD, d=p.design||{}, c=aiCfg()||{provider:"anthropic"};
@@ -2264,12 +2144,11 @@ function renderSetup(){
     <div><label>Interests / hobbies (optional)</label><textarea data-k="interests" rows="2">${esc(list(p.interests).join(", "))}</textarea></div></div>
     <label>More true facts about you (anything not above: tools you've used, numbers, context)</label><textarea data-k="notes" rows="4">${esc(p.notes||"")}</textarea>
     <label>Rules the AI must always follow (optional)</label><textarea data-k="rules" rows="3" placeholder="e.g. Always include my case-competition win. Never mention my first job. Spell it 'organisation'.">${esc(p.rules||"")}</textarea></fieldset>
-  <fieldset class="su"><legend>Design</legend>
+  <fieldset class="su"><legend>Your CVs</legend>
     <div class="row" style="gap:10px;flex-wrap:wrap">
-      <label class="tpl"><input type="radio" name="suTpl" value="weschool" ${d.template==="weschool"?"checked":""}><span><b>WeSchool CV</b><span class="mu">The fixed WeSchool placement format (lavender bars, Times New Roman, institute footer).</span></span></label>
-      <label class="tpl"><input type="radio" name="suTpl" value="classic" ${d.template==="classic"||!d.template?"checked":""}><span><b>Standard CV</b><span class="mu">One column, the most ATS-friendly. For off-campus applications.</span></span></label>
-      <label class="tpl"><input type="radio" name="suTpl" value="sidebar" ${d.template==="sidebar"?"checked":""}><span><b>Sidebar CV</b><span class="mu">Two columns: contact, education and skills on the left.</span></span></label>
-</div>
+      <label class="tpl"><input type="radio" name="suTpl" value="weschool" ${d.template!=="standard"?"checked":""}><span><b>WeSchool CV</b><span class="mu">Campus placements: the fixed two-column WeSchool template.</span></span></label>
+      <label class="tpl"><input type="radio" name="suTpl" value="standard" ${d.template==="standard"?"checked":""}><span><b>Standard CV</b><span class="mu">Off-campus applications: one-column ATS CV, A4.</span></span></label></div>
+    <p class="mu" style="font-size:12.5px;margin:0">This is only the default; you pick the CV for every job on the main screen. The QR code on both CVs links to your portfolio (or LinkedIn if you have no portfolio).</p>
     <div class="susec" id="suWs"><b>WeSchool layout</b> <span class="mu">Used only by the WeSchool template. Its layout, section order and font never change; font, colour, page size and footer below don't apply to it. The WeSchool logo is built in, top right.</span>
       <div class="sugrid">
         <div><label><input type="checkbox" data-k="design.ws.exchange" ${(d.ws||{}).exchange!==false?"checked":""}> I did an international student exchange</label></div>
@@ -2277,16 +2156,7 @@ function renderSetup(){
         <div><label>Global Citizen Leadership NGO</label>${inp("design.ws.ngo",(d.ws||{}).ngo,"e.g. <NGO name> (NGO)")}</div>
         <div><label>Batch end year (e.g. 2028 for PGDM 2026–2028; blank = from your first education row)</label>${inp("design.ws.year",(d.ws||{}).year,"e.g. 2028")}</div>
         <div><label>Usually building CVs for</label><select data-k="design.ws.placement"><option value="final" ${(d.ws||{}).placement!=="internship"?"selected":""}>Final placements</option><option value="internship" ${(d.ws||{}).placement==="internship"?"selected":""}>Summer internship (juniors)</option></select></div></div>
-      <p class="mu" style="font-size:12.5px;margin:4px 0 0">Footer: "Final Placements &lt;batch end year&gt;" (seniors) or "Summer Internship &lt;batch end year − 1&gt;" (juniors). For PGDM 2026–2028: Summer Internship 2027, Final Placements 2028. You can switch per CV on the main screen.</p></div>
-    <div class="sugrid">
-      <div><label>Font</label><select data-k="design.font"><option value="garamond" ${d.font==="garamond"?"selected":""}>Garamond</option><option value="serif" ${d.font!=="garamond"?"selected":""}>Times New Roman</option></select></div>
-      <div><label>Accent colour</label><input type="color" data-k="design.accent" value="${esc(/^#[0-9a-f]{6}$/i.test(d.accent||"")?d.accent:"#2d4fa3")}"></div>
-      <div><label>Page size</label><select data-k="design.page"><option value="A4" ${d.page!=="LETTER"?"selected":""}>A4</option><option value="LETTER" ${d.page==="LETTER"?"selected":""}>US Letter</option></select></div>
-      <div><label>Education position (Classic)</label><select data-k="design.eduPos"><option value="bottom" ${d.eduPos!=="top"?"selected":""}>Near the end</option><option value="top" ${d.eduPos==="top"?"selected":""}>After the first section</option></select></div>
-      <div><label><input type="checkbox" data-k="design.qr" ${d.qr!==false?"checked":""}> QR code to my portfolio</label></div>
-      <div><label>Logo (optional, PNG/JPG; e.g. your school's)</label><div class="row" style="gap:6px"><input type="file" id="suLogo" accept="image/png,image/jpeg">${d.logo?`<img src="${d.logo}" alt="Current logo" style="max-height:32px"><button type="button" id="suLogoX">Remove</button>`:""}</div></div>
-      <div><label>Footer, left (optional)</label>${inp("design.footerLeft",d.footerLeft,"e.g. your institute's name")}</div>
-      <div><label>Footer, right (optional)</label>${inp("design.footerRight",d.footerRight,"e.g. Final Placements 2027")}</div></div></fieldset>`;
+      <p class="mu" style="font-size:12.5px;margin:4px 0 0">Footer: "Final Placements &lt;batch end year&gt;" (seniors) or "Summer Internship &lt;batch end year − 1&gt;" (juniors). For PGDM 2026–2028: Summer Internship 2027, Final Placements 2028. You can switch per CV on the main screen.</p></div></fieldset>`;
   wireSetup();
 }
 function setDeep(o,path,v){ const k=path.split("."); let x=o; for(let i=0;i<k.length-1;i++){ const n=/^\d+$/.test(k[i+1]); if(x[k[i]]==null) x[k[i]]=n?[]:{}; x=x[k[i]]; } x[k[k.length-1]]=v; }
@@ -2315,9 +2185,7 @@ function wireSetup(){
   $("suJson").onchange=async()=>{ const f=$("suJson").files[0]; $("suJson").value=""; if(!f) return; try{ const o=JSON.parse(await f.text()); const p=o.profile||o; if(!p.person||!Array.isArray(p.sections)) throw 0; SD=Object.assign(blankProfile(),p); renderSetup(); $("suImpSt").textContent="Profile imported. Check it, then save."; }catch(e){ $("suImpSt").className="status err"; $("suImpSt").textContent="That file isn't a CV Tailor profile."; } };
   $("suCv").onclick=()=>$("suCvFile").click();
   $("suCvFile").onchange=()=>importCvToProfile();
-  $("suLogo").onchange=async()=>{ const f=$("suLogo").files[0]; if(!f) return; readSetup(); SD.design.logo=await imgToPng(f); renderSetup(); };
   if($("suDelAcct")) $("suDelAcct").onclick=deleteAccount;
-  if($("suLogoX")) $("suLogoX").onclick=()=>{ readSetup(); SD.design.logo=""; renderSetup(); };
   inClaude().then(v=>{ $("suAiClaude").hidden=!v; $("suAiKey").hidden=!!v; });
 }
 function imgToPng(f){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>{ const im=new Image(); im.onload=()=>{ const sc=Math.min(1,400/Math.max(im.width,im.height)); const cv=document.createElement("canvas"); cv.width=Math.round(im.width*sc); cv.height=Math.round(im.height*sc); cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height); res(cv.toDataURL("image/png")); }; im.onerror=rej; im.src=r.result; }; r.onerror=rej; r.readAsDataURL(f); }); }
@@ -2368,11 +2236,8 @@ function applyProfile(){ CTX=buildCTX(PROFILE); makeTemplates(); const r=documen
   $("who").textContent=P_NAME(); }
 $("setupSave").onclick=saveSetup; $("setupExport").onclick=exportProfile; $("setupClose").onclick=closeSetup; $("openSetup").onclick=()=>openSetup();
 
-function docDef(c,s,lh,sb){ return T.docDef(c,s,lh,sb); }
-function renderProof(){ const r=T.renderProof(); setProofScale(); return r; }
-const chosenTpl=()=>{ const r=document.querySelector('input[name="tpl"]:checked'); return r?r.value:""; };
 function dlBlob(blob,fn){ const u=URL.createObjectURL(blob), a=document.createElement("a"); a.href=u; a.download=fn; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(u); a.remove(); },1500); }
-document.querySelectorAll('input[name="tpl"]').forEach(r=>r.onchange=()=>{ if(PROFILE) setTemplate(r.value); syncPlacementBox(); });
+document.querySelectorAll('input[name="tpl"]').forEach(r=>r.onchange=()=>syncPlacementBox());
 /* placement type (WeSchool footer): chosen per CV; changing it on a built CV updates the footer straight away */
 const chosenPlacement=()=>{ const r=document.querySelector('input[name="place"]:checked'); return r?r.value:"final"; };
 function setPlacementRadio(v){ const r=document.querySelector(`input[name="place"][value="${v==="internship"?"internship":"final"}"]`); if(r) r.checked=true; }

@@ -37,6 +37,8 @@ function answer(prompt){
   if(/3 hardest/.test(prompt)) return {questions:[{question:"Q1?",whyHard:"x"},{question:"Q2?",whyHard:"x"},{question:"Q3?",whyHard:"x"}]};
   if(/cover letter/.test(prompt)) return "Dear Hiring Manager,\nTest letter.\nRegards,\n"+P_NAME();
   if(/INTERVIEW GUIDE/.test(prompt)) return "# Interview Guide\nTest.";
+  if(/You asked .*: "/.test(prompt)) return {score:7,verdict:"Good, but quantify more.",landed:["structure"],missing:["a number"],strong:["result first"],followUp:"What was the impact?"};
+  if(/Below is the text of a CV PDF/.test(prompt)) return {cv:T0(CV||{}),company:"Imported Co",role:"Imported Role"};
   window.__unknown=(window.__unknown||[]).concat(prompt.slice(0,120)); return {};
 }
 const sample=async(p,o={})=>{ window.__calls=(window.__calls||[]).concat(p); const a=answer(p); const t=typeof a==="string"?a:JSON.stringify(a); o.onText&&o.onText({text:t}); return {text:t}; };
@@ -69,11 +71,12 @@ with sync_playwright() as p:
     pg.click('#suDemo'); pg.click('#setupSave')
     pg.wait_for_selector('#app:not([hidden])')
     check(pg.inner_text('#who') == 'Alex Morgan', 'profile saved and applied')
-    for tpl in ['classic', 'sidebar']:
+    check(pg.evaluate('[...document.querySelectorAll(\'input[name="tpl"]\')].map(r=>r.value).join()') == 'weschool,standard', 'only the two CVs of the original app: WeSchool and Standard')
+    for tpl in ['standard']:
         pg.check(f'input[name="tpl"][value="{tpl}"]')
         pg.click('#exampleJd'); pg.click('#go')
         pg.wait_for_selector('#evBox:not([hidden])', timeout=30000)
-        pg.fill('#evd0', 'Wrote user stories for the checkout rebuild in Jira')
+        pg.fill('#evd0', 'Wrote user stories for the checkout rebuild in Jira') if pg.locator('#evd0').count() else None
         pg.click('#evGo')
         pg.wait_for_selector('#planBox:not([hidden])', timeout=60000)
         pg.wait_for_function('!document.querySelector("#proc")||document.querySelector("#proc").hidden||getComputedStyle(document.querySelector("#proc")).display==="none"', timeout=60000)
@@ -81,9 +84,9 @@ with sync_playwright() as p:
         pg.wait_for_selector('#finalBox:not([hidden])', timeout=90000)
         pg.wait_for_function('typeof LASTINFO!=="undefined"&&LASTINFO&&LASTINFO.pages', timeout=90000)
         pg.wait_for_timeout(1500)
-        info = pg.evaluate('({pages:LASTINFO.pages,text:LASTINFO.text,miss:missingApproved(),tid:T.id,size:FIT&&FIT.size})')
+        info = pg.evaluate('({pages:LASTINFO.pages,text:LASTINFO.text,miss:missingApproved(),tid:T.id})')
         check(info['tid'] == tpl, f'{tpl}: template used')
-        check(info['pages'] == 1, f'{tpl}: exactly one page (size {info["size"]})')
+        check(info['pages'] == 1, f'{tpl}: exactly one page')
         check('alex.morgan@example.com' in info['text'] and 'Alex Morgan'.upper() in info['text'].upper(), f'{tpl}: header from profile')
         check('Northfield Business School' in info['text'] and 'GPA 3.7/4' in info['text'], f'{tpl}: education rows + grades')
         check('user stories' not in info['text'] or True, f'{tpl}: ok')
@@ -128,8 +131,27 @@ with sync_playwright() as p:
     pg.check('input[name="place"][value="final"]')
     pg.wait_for_function('LASTINFO&&LASTINFO.text.includes("Final Placements 2027")', timeout=60000)
     check(True, 'weschool: Final placement switches it back')
-    pg.check('input[name="tpl"][value="classic"]'); check(pg.is_hidden('#placeBox'), 'placement choice hidden for the Standard CV')
-    check('Standard CV' in pg.inner_text('.tplpick') and 'WeSchool CV' in pg.inner_text('.tplpick'), 'WeSchool CV and Standard CV offered')
+    pg.check('input[name="tpl"][value="standard"]'); check(pg.is_hidden('#placeBox'), 'placement choice hidden for the Standard CV')
+    check('Standard' in pg.inner_text('.tplpick') and 'WeSchool' in pg.inner_text('.tplpick'), 'WeSchool and Standard offered')
+    # ---- Stage 2, exactly as in the original app: interview guide, rehearsal with grading, cover letter ----
+    pg.check('input[name="tpl"][value="weschool"]')
+    pg.click('#t-guide'); pg.click('#mkGuide'); pg.wait_for_function('document.getElementById("guideOut").innerText.includes("Interview Guide")', timeout=30000)
+    check(True, 'stage 2: interview guide generated')
+    pg.click('#t-reh'); pg.click('#mkQs'); pg.wait_for_function('typeof QS!=="undefined"&&QS.length===3', timeout=30000)
+    pg.fill('#ans', 'I cut report turnaround by 30% by automating SQL dashboards.'); pg.click('#grade')
+    pg.wait_for_function('document.getElementById("gradeOut").innerText.length>10', timeout=30000)
+    check('7' in pg.inner_text('#gradeOut'), 'stage 2: rehearsal question answered and graded')
+    pg.click('#t-cl'); pg.click('#mkCL'); pg.wait_for_function('document.getElementById("clText").value.includes("Dear Hiring Manager")', timeout=30000)
+    check(True, 'stage 2: cover letter written')
+    # ---- saved CVs: reopen a saved CV and its footer type comes back ----
+    rows = pg.evaluate('SVROWS.map(r=>r.id)')
+    pg.click('#t-cv'); pg.click('#svList button[data-sv="open"]'); pg.wait_for_selector('#finalBox:not([hidden])', timeout=30000); pg.wait_for_timeout(1500)
+    check(pg.evaluate('!!CV&&LASTINFO.pages===1'), 'saved CV reopens into the proof, one page')
+    # ---- import a CV PDF (made by this app) back into an editable saved entry ----
+    pdfp = str(R / 'out_weschool.pdf')
+    n0 = pg.evaluate('SVROWS.length')
+    pg.set_input_files('#svFile', pdfp); pg.wait_for_function(f'SVROWS.length>{n0}', timeout=60000)
+    check(True, 'import a CV PDF: saved as a new editable entry')
     check(not info['miss'], 'weschool: every approved item is in the final CV')
     pg.locator('#proofScale').screenshot(path=str(R / 'shot_weschool.png'))
     buf = pg.evaluate('Array.from(new Uint8Array(PDFBUF))'); (R / 'out_weschool.pdf').write_bytes(bytes(buf))

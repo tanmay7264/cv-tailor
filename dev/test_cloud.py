@@ -44,7 +44,7 @@ try:
         d = dump(); prof = d['book']['Profiles']
         check(len(prof) == 2 and prof[1][0] == 'student1@college.edu' and 'Alex Morgan' in ''.join(map(str, prof[1][7:])), 'profile saved to the Sheet')
         check(d['book']['Users'][1][0] == 'student1@college.edu', 'user row created right under the header (even with checkbox rows below)')
-        pg.check('input[name="tpl"][value="classic"]'); pg.click('#exampleJd'); pg.click('#go')
+        pg.check('input[name="tpl"][value="standard"]'); pg.click('#exampleJd'); pg.click('#go')
         pg.wait_for_selector('#evBox:not([hidden])', timeout=30000); pg.click('#evSkip')
         pg.wait_for_selector('#planBox:not([hidden])', timeout=60000)
         pg.wait_for_function('!document.querySelector("#proc")||document.querySelector("#proc").hidden||getComputedStyle(document.querySelector("#proc")).display==="none"', timeout=60000)

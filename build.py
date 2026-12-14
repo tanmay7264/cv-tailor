@@ -13,7 +13,7 @@ fonts = {f.name: base64.b64encode(f.read_bytes()).decode() for f in sorted((R / 
 assert len(fonts) == 8, 'expected the 8 TTFs in fonts/'
 s = (R / 'src' / 'app.src.html').read_text()
 for k, v in {'__FONTS__': json.dumps(fonts),
-             '__WS_LOGO_SVG__': json.dumps((R / 'assets' / 'weschool-logo.svg').read_text()).replace('</', '<\\/'),
+             '__LOGO_SVG__': json.dumps((R / 'assets' / 'weschool-logo.svg').read_text()).replace('</', '<\\/'),
              '__BACKEND_URL__': os.environ.get('CVT_BACKEND_URL', ''),
              '__GOOGLE_CLIENT_ID__': os.environ.get('CVT_GOOGLE_CLIENT_ID', ''),
              '__BRAND_NAME__': os.environ.get('CVT_BRAND_NAME', 'Tanmay Narnaware'),
