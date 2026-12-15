@@ -449,6 +449,8 @@ function errMsg(e){if(typeof CLOUD_MSG!=="undefined"&&e&&CLOUD_MSG[e.code]) retu
   :e&&e.code==="cancelled"?"Stopped."
   :e&&e.code==="auth"?"The AI provider rejected the key. Check it under Profile & settings → AI access."
   :e&&e.code==="model"?"The AI provider doesn't know that model id. Fix it under Profile & settings → AI access."
+  :e&&e.code==="timeout"?"The AI provider took too long ("+(e.message||"no answer")+"). Try again; if it keeps happening, pick a faster model under Profile & settings → AI access."
+  :e&&e.code==="empty_completion"?"The AI provider sent back an empty answer. Try again, or pick another model under Profile & settings → AI access."
   :e&&e.code==="no_key"?"Add an AI key under Profile & settings → AI access."
   :e&&e.code==="network"?"Couldn't reach the AI provider ("+(e.message||"network error")+"). Check your connection, or the base URL."
   :"Something went wrong ("+(e&&e.code||"error")+(e&&e.message?": "+e.message:"")+"). Try again.";}
@@ -466,38 +468,70 @@ const AIKey=()=>AIK+(typeof USER!=="undefined"&&USER?":"+USER.email:"");
 const aiCfg=()=>lsGet(AIKey(),null);
 let IN_CLAUDE=null;
 async function inClaude(){ if(IN_CLAUDE!=null) return IN_CLAUDE; if(!(window.claude&&window.claude.use)) return IN_CLAUDE=false; try{ IN_CLAUDE=!!(await CL.use("sample")); }catch(e){ IN_CLAUDE=false; } return IN_CLAUDE; }
-async function sseRead(res,onDelta,signal){
+async function sseRead(res,onDelta,idle){
   const rd=res.body.getReader(), dec=new TextDecoder(); let buf="";
-  while(true){ const {value,done}=await rd.read(); if(done) break; buf+=dec.decode(value,{stream:true});
-    let i; while((i=buf.indexOf("\n"))>=0){ const ln=buf.slice(0,i).trim(); buf=buf.slice(i+1); if(!ln.startsWith("data:")) continue; const data=ln.slice(5).trim(); if(!data||data==="[DONE]") continue; try{ onDelta(JSON.parse(data)); }catch(e){} } }
+  while(true){ idle&&idle.kick(); const {value,done}=await rd.read(); if(done) break; buf+=dec.decode(value,{stream:true});
+    let i; while((i=buf.indexOf("\n"))>=0){ const ln=buf.slice(0,i).trim(); buf=buf.slice(i+1); if(!ln.startsWith("data:")) continue; const data=ln.slice(5).trim(); if(!data||data==="[DONE]") continue;
+      let j; try{ j=JSON.parse(data); }catch(e){ continue; }
+      onDelta(j); } }   // a provider error event inside the stream now surfaces instead of being swallowed
 }
+/* Every AI call has a deadline, so nothing can sit on "Testing…" or a spinner forever:
+   - wait  : longest wait for the provider to start answering (thinking models can be slow to start)
+   - idle  : longest silence once the answer is streaming */
+const AI_WAIT=120000, AI_IDLE=90000;
+function aiTimer(ms,ctl){ let t=0, fired=false; const kick=()=>{ clearTimeout(t); t=setTimeout(()=>{ fired=true; ctl.abort(); },ms); };
+  return {kick,set:m=>{ ms=m; kick(); },stop:()=>clearTimeout(t),get fired(){ return fired; }}; }
+function aiReq(c,prompt,{stream,maxTokens}){
+  const prov=c.provider||"anthropic", model=(c.model||AI_PROV[prov].model||"").trim(), key=String(c.key||"").trim();
+  if(!model) throw {code:"model",message:"No model id is set."};
+  if(/[^\x21-\x7e]/.test(key)) throw {code:"auth",message:"The key contains spaces or hidden characters. Copy it again from your provider."};
+  if(prov==="anthropic") return {url:"https://api.anthropic.com/v1/messages",headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+    body:{model,max_tokens:maxTokens||16000,stream,messages:[{role:"user",content:prompt}]}};
+  if(prov==="gemini") return {url:`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:${stream?"streamGenerateContent?alt=sse":"generateContent"}`,headers:{"content-type":"application/json","x-goog-api-key":key},
+    body:{contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:maxTokens?{}:{maxOutputTokens:16000}}};
+  const base=prov==="openai"?"https://api.openai.com/v1":String(c.base||AI_PROV.compat.base).replace(/\/+$/,"");
+  if(!/^https?:\/\//.test(base)) throw {code:"network",message:"The base URL must start with https://"};
+  return {url:base+"/chat/completions",headers:{"content-type":"application/json","authorization":"Bearer "+key},body:{model,stream,messages:[{role:"user",content:prompt}]}};
+}
+async function aiFail(res){ let msg=""; try{ const t=await res.text(); try{ const j=JSON.parse(t); const e=Array.isArray(j)?j[0]&&j[0].error:j.error; msg=(e&&(e.message||e))||j.message||t; }catch(e){ msg=t; } }catch(e){}
+  msg=String(msg||res.statusText||"").replace(/\s+/g," ").slice(0,240);
+  throw {code:res.status===401||res.status===403?"auth":res.status===429?"rate_limited":res.status===404?"model":res.status===400&&/model/i.test(msg)?"model":"upstream_error",message:msg||("HTTP "+res.status),status:res.status}; }
 async function httpText(prompt,{signal,onText}={}){
   const c=aiCfg(); if(!c||!c.key) throw {code:"no_key",message:"Add an AI key under Profile & settings → AI access."};
-  const prov=c.provider||"anthropic", model=(c.model||AI_PROV[prov].model||"").trim(); let text="";
+  const prov=c.provider||"anthropic"; let text="";
   const push=t=>{ if(!t) return; text+=t; onText&&onText({text,delta:t}); };
-  const fail=async res=>{ let msg=""; try{ const j=await res.json(); msg=(j.error&&(j.error.message||j.error))||j.message||""; }catch(e){}
-    throw {code:res.status===401||res.status===403?"auth":res.status===429?"rate_limited":res.status===404?"model":"upstream_error",message:String(msg).slice(0,240)}; };
+  const ctl=new AbortController(), timer=aiTimer(AI_WAIT,ctl);
+  const onOuter=()=>ctl.abort(); if(signal){ if(signal.aborted) throw {code:"cancelled"}; signal.addEventListener("abort",onOuter); }
   try{
-    if(prov==="anthropic"){
-      const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",signal,headers:{"content-type":"application/json","x-api-key":c.key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
-        body:JSON.stringify({model,max_tokens:16000,stream:true,messages:[{role:"user",content:prompt}]})});
-      if(!res.ok) await fail(res);
-      await sseRead(res,j=>{ if(j.type==="content_block_delta"&&j.delta&&j.delta.text) push(j.delta.text); if(j.type==="error") throw {code:"upstream_error",message:(j.error||{}).message}; },signal);
-    } else if(prov==="gemini"){
-      const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,{method:"POST",signal,headers:{"content-type":"application/json","x-goog-api-key":c.key},
-        body:JSON.stringify({contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:{maxOutputTokens:16000}})});
-      if(!res.ok) await fail(res);
-      await sseRead(res,j=>{ ((((j.candidates||[])[0]||{}).content||{}).parts||[]).forEach(p=>push(p.text)); },signal);
-    } else {
-      const base=prov==="openai"?"https://api.openai.com/v1":String(c.base||AI_PROV.compat.base).replace(/\/+$/,"");
-      const res=await fetch(base+"/chat/completions",{method:"POST",signal,headers:{"content-type":"application/json","authorization":"Bearer "+c.key},
-        body:JSON.stringify({model,stream:true,messages:[{role:"user",content:prompt}]})});
-      if(!res.ok) await fail(res);
-      await sseRead(res,j=>{ const d=((j.choices||[])[0]||{}).delta||{}; push(d.content); },signal);
-    }
-  }catch(e){ if(e&&e.name==="AbortError") throw {code:"cancelled"}; if(e&&e.code) throw e; throw {code:"network",message:String(e&&e.message||e).slice(0,200)}; }
-  if(!text.trim()) throw {code:"empty_completion"};
+    const q=aiReq(c,prompt,{stream:true}); timer.kick();
+    const res=await fetch(q.url,{method:"POST",signal:ctl.signal,headers:q.headers,body:JSON.stringify(q.body)});
+    if(!res.ok) await aiFail(res);
+    timer.set(AI_IDLE);
+    const idle={kick:timer.kick};
+    if(prov==="anthropic") await sseRead(res,j=>{ if(j.type==="content_block_delta"&&j.delta&&j.delta.text) push(j.delta.text); if(j.type==="error") throw {code:/overload/i.test((j.error||{}).type||"")?"rate_limited":"upstream_error",message:(j.error||{}).message}; },idle);
+    else if(prov==="gemini") await sseRead(res,j=>{ if(j.error) throw {code:"upstream_error",message:j.error.message}; ((((j.candidates||[])[0]||{}).content||{}).parts||[]).forEach(p=>{ if(!p.thought) push(p.text); }); },idle);
+    else await sseRead(res,j=>{ if(j.error) throw {code:"upstream_error",message:j.error.message||String(j.error)}; const d=((j.choices||[])[0]||{}).delta||{}; push(d.content); },idle);
+  }catch(e){
+    if(timer.fired) throw {code:"timeout",message:text?"The AI provider stopped sending in the middle of the answer.":"The AI provider didn't start answering in time."};
+    if(e&&e.name==="AbortError") throw {code:"cancelled"}; if(e&&e.code) throw e; throw {code:"network",message:String(e&&e.message||e).slice(0,200)};
+  }finally{ timer.stop(); if(signal) signal.removeEventListener("abort",onOuter); }
+  if(!text.trim()) throw {code:"empty_completion",message:"The provider answered with no text."};
   return text;
+}
+/* Key check: one tiny, non-streaming request with a hard 30-second limit. Always ends in a clear message. */
+async function aiPing(c,ms=30000){
+  const ctl=new AbortController(), timer=aiTimer(ms,ctl); timer.kick();
+  try{
+    const q=aiReq(c,'Reply with exactly: OK',{stream:false,maxTokens:2000});
+    const res=await fetch(q.url,{method:"POST",signal:ctl.signal,headers:q.headers,body:JSON.stringify(q.body)});
+    if(!res.ok) await aiFail(res);
+    const j=await res.json();
+    const t=j.content?(j.content.find(x=>x.type==="text")||{}).text:j.candidates?((((j.candidates[0]||{}).content||{}).parts||[]).map(p=>p.text||"").join("")):((((j.choices||[])[0]||{}).message||{}).content);
+    return {ok:true,text:String(t||"")};
+  }catch(e){
+    if(timer.fired) throw {code:"timeout",message:`No answer within ${Math.round(ms/1000)} seconds.`};
+    if(e&&e.code) throw e; throw {code:"network",message:String(e&&e.message||e).slice(0,200)};
+  }finally{ timer.stop(); }
 }
 function parseLooseJSON(t){ let s=String(t||"").trim().replace(/^```(?:json)?\s*/i,"").replace(/```\s*$/,"").trim();
   const a=s.search(/[\[{]/); if(a>0) s=s.slice(a);
@@ -512,6 +546,17 @@ async function getSample(st){
   if(ME&&ME.ownerKey) return cloudSample;
   if(st){ st.className="status err"; st.textContent="Add an AI key first: Profile & settings → AI access (or open this tool inside Claude, where no key is needed)."; }
   openSetup("ai"); return null; }
+/* What the key check says, per failure: specific enough for a student to fix it alone */
+function keyErr(e){
+  const c=e&&e.code, m=e&&e.message?` (${String(e.message).replace(/[.\s]+$/,"")})`:"";
+  if(/credit|billing|quota|insufficient|payment|exceeded your current/i.test(e&&e.message||"")) return "The key works, but the account has no credit or quota left"+m+". Add billing or credit on your provider's site, then test again.";
+  if(c==="auth") return "The provider rejected this key"+m+". Copy the key again (no spaces), and check it belongs to the provider selected above.";
+  if(c==="model") return "The key may be fine, but the provider doesn't accept this model id"+m+". Fix the Model field, or use the provider's default.";
+  if(c==="rate_limited") return "The provider says limit reached"+m+". New keys often need billing or credit set up first; check your provider's billing page.";
+  if(c==="timeout") return "No answer from the provider within 30 seconds. Check your internet connection (office or college Wi-Fi sometimes blocks AI sites), then test again.";
+  if(c==="network") return "Couldn't reach the provider"+m+". Check your internet connection, an ad-blocker or VPN, or the base URL for OpenAI-compatible providers.";
+  return "The test failed"+m+". Try again.";
+}
 
 /* ---------- processing overlay: an interactive 3D "thinking" globe that turns into a page being written ---------- */
 const Proc=(()=>{
@@ -2178,8 +2223,17 @@ function wireSetup(){
   $("suAddEdu").onclick=()=>{ readSetup(); SD.education.push({degree:"",institute:"",score:"",dates:""}); renderSetup(); };
   $("suAddSec").onclick=()=>{ readSetup(); SD.sections.push({title:"NEW SECTION",kind:"bullets",entries:[{org:"",role:"",dates:"",link:"",facts:""}]}); renderSetup(); };
   $("suProv").onchange=()=>{ const v=$("suProv").value; $("suModel").value=AI_PROV[v].model; $("suBaseRow").hidden=v!=="compat"; $("suKeyLink").href=AI_PROV[v].keyUrl||"#"; };
-  $("suTest").onclick=async()=>{ const st=$("suAiSt"); lsSet(AIKey(),readAi()); st.className="status"; st.textContent="Testing…";
-    try{ const r=await httpSample.json('Return {"ok":true}'); st.textContent=r&&r.ok?"Works. You're set.":"Connected, but the answer was unexpected. It may still work."; }catch(e){ st.className="status err"; st.textContent=errMsg(e); } };
+  $("suTest").onclick=async()=>{ const st=$("suAiSt"), btn=$("suTest"); let iv=0;
+    try{
+      const c=readAi(); lsSet(AIKey(),c);
+      if(!c.key){ st.className="status err"; st.textContent="Paste your API key first."; return; }
+      const who=AI_PROV[c.provider].label.replace(/ \(.*/,"")+" · "+(c.model||"no model");
+      btn.disabled=true; st.className="status"; const t0=Date.now();
+      const tick=()=>{ st.textContent=`Testing ${who}… ${Math.round((Date.now()-t0)/1000)}s`; }; tick(); iv=setInterval(tick,1000);
+      await aiPing(c);
+      st.className="status ok"; st.textContent=`✓ Works: ${who} answered. You're set.`;
+    }catch(e){ st.className="status err"; st.textContent=keyErr(e); }
+    finally{ clearInterval(iv); btn.disabled=false; } };
   $("suDemo").onclick=()=>{ SD=DEMO(); renderSetup(); $("suImpSt").textContent="Demo profile loaded (fictional). Replace it with your own facts before you use it for real."; };
   $("suImp").onclick=()=>$("suJson").click();
   $("suJson").onchange=async()=>{ const f=$("suJson").files[0]; $("suJson").value=""; if(!f) return; try{ const o=JSON.parse(await f.text()); const p=o.profile||o; if(!p.person||!Array.isArray(p.sections)) throw 0; SD=Object.assign(blankProfile(),p); renderSetup(); $("suImpSt").textContent="Profile imported. Check it, then save."; }catch(e){ $("suImpSt").className="status err"; $("suImpSt").textContent="That file isn't a CV Tailor profile."; } };
