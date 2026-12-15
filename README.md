@@ -66,6 +66,7 @@ The step-by-step setup (Sheet, Apps Script, OAuth client ID, deploy, build) is i
 
 | Provider | Default model | Get a key |
 |---|---|---|
+| **Groq (free key, the default)** | `openai/gpt-oss-120b` | console.groq.com/keys — free; per-minute limits apply, the tool waits and retries when Groq asks |
 | Anthropic (Claude) | `claude-sonnet-5-5` | console.anthropic.com |
 | OpenAI | `gpt-6.2-sol` | platform.openai.com |
 | Google Gemini | `gemini-flash-latest` | aistudio.google.com |

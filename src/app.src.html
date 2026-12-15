@@ -449,6 +449,7 @@ function errMsg(e){if(typeof CLOUD_MSG!=="undefined"&&e&&CLOUD_MSG[e.code]) retu
   :e&&e.code==="cancelled"?"Stopped."
   :e&&e.code==="auth"?"The AI provider rejected the key. Check it under Profile & settings → AI access."
   :e&&e.code==="model"?"The AI provider doesn't know that model id. Fix it under Profile & settings → AI access."
+  :e&&e.code==="too_large"?"This step is bigger than your AI key's per-minute limit ("+(e.message||"request too large")+"). Free Groq keys allow about 8,000 tokens a minute. Pick a model with a higher limit, or a paid or Gemini key, under Profile & settings → AI access."
   :e&&e.code==="timeout"?"The AI provider took too long ("+(e.message||"no answer")+"). Try again; if it keeps happening, pick a faster model under Profile & settings → AI access."
   :e&&e.code==="empty_completion"?"The AI provider sent back an empty answer. Try again, or pick another model under Profile & settings → AI access."
   :e&&e.code==="no_key"?"Add an AI key under Profile & settings → AI access."
@@ -457,6 +458,8 @@ function errMsg(e){if(typeof CLOUD_MSG!=="undefined"&&e&&CLOUD_MSG[e.code]) retu
 /* ---------- AI access: Claude's own runtime when this page runs inside Claude, otherwise the user's own key ---------- */
 const CL=(window.claude&&typeof window.claude.use==="function")?window.claude:{use:async()=>null};
 const AI_PROV={
+  groq:{label:"Groq (free key)",model:"openai/gpt-oss-120b",base:"https://api.groq.com/openai/v1",keyUrl:"https://console.groq.com/keys",free:true,
+    hint:"Free: sign in at console.groq.com, open API Keys, create a key (starts with gsk_). Free keys have a per-minute limit; if a step hits it, the tool waits and retries by itself."},
   anthropic:{label:"Anthropic (Claude)",model:"claude-sonnet-5-5",keyUrl:"https://console.anthropic.com/settings/keys"},
   openai:{label:"OpenAI (ChatGPT models)",model:"gpt-6.2-sol",keyUrl:"https://platform.openai.com/api-keys"},
   gemini:{label:"Google Gemini",model:"gemini-flash-latest",keyUrl:"https://aistudio.google.com/apikey"},
@@ -489,15 +492,27 @@ function aiReq(c,prompt,{stream,maxTokens}){
     body:{model,max_tokens:maxTokens||16000,stream,messages:[{role:"user",content:prompt}]}};
   if(prov==="gemini") return {url:`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:${stream?"streamGenerateContent?alt=sse":"generateContent"}`,headers:{"content-type":"application/json","x-goog-api-key":key},
     body:{contents:[{role:"user",parts:[{text:prompt}]}],generationConfig:maxTokens?{}:{maxOutputTokens:16000}}};
-  const base=prov==="openai"?"https://api.openai.com/v1":String(c.base||AI_PROV.compat.base).replace(/\/+$/,"");
+  const base=prov==="openai"?"https://api.openai.com/v1":prov==="groq"?AI_PROV.groq.base:String(c.base||AI_PROV.compat.base).replace(/\/+$/,"");
   if(!/^https?:\/\//.test(base)) throw {code:"network",message:"The base URL must start with https://"};
-  return {url:base+"/chat/completions",headers:{"content-type":"application/json","authorization":"Bearer "+key},body:{model,stream,messages:[{role:"user",content:prompt}]}};
+  return {url:base+"/chat/completions",headers:{"content-type":"application/json","authorization":"Bearer "+key},body:Object.assign({model,stream,messages:[{role:"user",content:prompt}]},prov==="groq"&&/gpt-oss/.test(model)?{reasoning_effort:"low"}:{})};
 }
+function waitSecs(res,msg){ const h=Number(res.headers&&res.headers.get&&res.headers.get("retry-after")); if(h>0) return h;
+  const m=/try again in (?:(\d+)m)?\s*([\d.]+)\s*(ms|s)?/i.exec(msg||""); if(!m) return 0; return (Number(m[1]||0)*60)+(m[3]==="ms"?Number(m[2])/1000:Number(m[2])); }
 async function aiFail(res){ let msg=""; try{ const t=await res.text(); try{ const j=JSON.parse(t); const e=Array.isArray(j)?j[0]&&j[0].error:j.error; msg=(e&&(e.message||e))||j.message||t; }catch(e){ msg=t; } }catch(e){}
   msg=String(msg||res.statusText||"").replace(/\s+/g," ").slice(0,240);
+  if(res.status===413||/request too large|tokens per minute|\(TPM\)/i.test(msg)) throw {code:res.status===429&&!/request too large/i.test(msg)?"rate_limited":"too_large",message:msg,status:res.status,wait:waitSecs(res,msg)};
+  if(res.status===429) throw {code:"rate_limited",message:msg,status:429,wait:waitSecs(res,msg)};
   if(res.status===400&&/api key not valid|invalid api key|incorrect api key|api_key_invalid/i.test(msg)) throw {code:"auth",message:msg,status:400};
   throw {code:res.status===401||res.status===403?"auth":res.status===429?"rate_limited":res.status===404?"model":res.status===400&&/model/i.test(msg)?"model":"upstream_error",message:msg||("HTTP "+res.status),status:res.status}; }
-async function httpText(prompt,{signal,onText}={}){
+async function httpText(prompt,opts={}){
+  for(let tries=0;;tries++){
+    try{ return await httpTextOnce(prompt,opts); }
+    catch(e){ const w=e&&e.wait; if(tries>=2||!(e&&e.code==="rate_limited")||!(w>0&&w<=65)) throw e;
+      if(opts.signal&&opts.signal.aborted) throw {code:"cancelled"};
+      await new Promise(r=>setTimeout(r,Math.ceil(w*1000)+500)); }
+  }
+}
+async function httpTextOnce(prompt,{signal,onText}={}){
   const c=aiCfg(); if(!c||!c.key) throw {code:"no_key",message:"Add an AI key under Profile & settings → AI access."};
   const prov=c.provider||"anthropic"; let text="";
   const push=t=>{ if(!t) return; text+=t; onText&&onText({text,delta:t}); };
@@ -561,7 +576,8 @@ function keyErr(e){
   if(/credit|billing|quota|insufficient|payment|exceeded your current/i.test(e&&e.message||"")) return "The key works, but the account has no credit or quota left"+m+". Add billing or credit on your provider's site, then test again.";
   if(c==="auth") return "The provider rejected this key"+m+". Copy the key again (no spaces), and check it belongs to the provider selected above.";
   if(c==="model") return "The key may be fine, but the provider doesn't accept this model id"+m+". Fix the Model field, or use the provider's default.";
-  if(c==="rate_limited") return "The provider says limit reached"+m+". New keys often need billing or credit set up first; check your provider's billing page.";
+  if(c==="rate_limited") return e.wait?"The key works; the free per-minute limit was just reached"+m+". Wait a minute and test again.":"The provider says limit reached"+m+". New keys often need billing or credit set up first; check your provider's billing page.";
+  if(c==="too_large") return "The key works"+m+".";
   if(c==="timeout") return "No answer from the provider within 30 seconds. Check your internet connection (office or college Wi-Fi sometimes blocks AI sites), then test again.";
   if(c==="network") return "Couldn't reach the provider"+m+". Check your internet connection, an ad-blocker or VPN, or the base URL for OpenAI-compatible providers.";
   return "The test failed"+m+". Try again.";
@@ -2158,7 +2174,7 @@ async function storeProfile(p){ p.updated=ymd(); lsSet(PKey(),p); if(USER){ awai
 const fieldsP=[["name","Full name *"],["headline","Programme line on the WeSchool CV (e.g. PGDM E-Business 2025-2027)"],["headlineStd","Programme line on the Standard CV (e.g. PGDM (E-Business - Marketing), Welingkar Institute of Management (WeSchool), Mumbai)"],["email","Email *"],["phone","Phone"],["linkedin","LinkedIn URL"],["website","Portfolio / website (used for the QR code)"],["github","GitHub URL"],["location","Address (city, state)"],["dob","Date of birth (only if your market expects it)"]];
 const inp=(k,v,ph,extra="")=>`<input type="text" data-k="${k}" value="${esc(v||"")}" placeholder="${esc(ph||"")}" aria-label="${esc(ph||k)}" ${extra}>`;
 function renderSetup(){
-  const p=SD, d=p.design||{}, c=aiCfg()||{provider:"anthropic"};
+  const p=SD, d=p.design||{}, c=aiCfg()||{provider:"groq"};
   const kinds=Object.entries(KIND_INFO).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join("");
   $("setupBody").innerHTML=`
   <fieldset class="su" id="su-import"><legend>Start fast</legend>
@@ -2169,12 +2185,13 @@ function renderSetup(){
   <fieldset class="su" id="su-ai"><legend>AI access</legend>
     <div id="suAiClaude" class="note" hidden><b>Running inside Claude:</b> no key needed. Claude does the writing.</div>
     ${ME&&ME.ownerKey?`<div class="note"><b>Shared key available:</b> your account can use the shared AI key (${esc(ME.cap)} AI calls a day; a CV takes about 5–8). Add your own key below for unlimited use; your own key is used first.</div>`:""}
-    <div id="suAiKey"><p class="note">This tool runs in your browser. Bring your own API key: it is stored only in this browser and sent only to the provider you pick. Or open the tool inside Claude, where no key is needed.</p>
+    <div id="suAiKey"><p class="note">This tool runs in your browser. Bring your own API key (Groq gives one free): it is stored only in this browser and sent only to the provider you pick. Or open the tool inside Claude, where no key is needed.</p>
     <div class="row"><div><label for="suProv">Provider</label><select id="suProv">${Object.entries(AI_PROV).map(([k,v])=>`<option value="${k}" ${c.provider===k?"selected":""}>${esc(v.label)}</option>`).join("")}</select></div>
-    <div><label for="suModel">Model</label><input type="text" id="suModel" value="${esc(c.model||AI_PROV[c.provider||"anthropic"].model)}" placeholder="model id"></div></div>
+    <div><label for="suModel">Model</label><input type="text" id="suModel" value="${esc(c.model||AI_PROV[c.provider||"groq"].model)}" placeholder="model id"></div></div>
     <div id="suBaseRow" ${c.provider==="compat"?"":"hidden"}><label for="suBase">Base URL</label><input type="text" id="suBase" value="${esc(c.base||AI_PROV.compat.base)}"></div>
     <label for="suKey">API key</label><input type="password" id="suKey" value="${esc(c.key||"")}" placeholder="paste your key" autocomplete="off">
-    <div class="row" style="gap:8px"><button type="button" id="suTest">Test the key</button><a id="suKeyLink" class="link" target="_blank" rel="noopener" href="${esc(AI_PROV[c.provider||"anthropic"].keyUrl||"#")}">Where do I get a key?</a></div>
+    <div class="row" style="gap:8px"><button type="button" id="suTest">Test the key</button><a id="suKeyLink" class="link" target="_blank" rel="noopener" href="${esc(AI_PROV[c.provider||"groq"].keyUrl||"#")}">Where do I get a key?</a></div>
+    <p class="note" id="suProvHint" ${AI_PROV[c.provider||"groq"].hint?"":"hidden"}>${esc(AI_PROV[c.provider||"groq"].hint||"")}</p>
     <div class="status" id="suAiSt" role="status"></div></div></fieldset>
   ${USER?`<fieldset class="su"><legend>Account</legend><p class="note">Signed in as <b>${esc(USER.email)}</b>. Your profile and saved CVs are stored on the CV Tailor server (a Google Sheet run by the app's owner) so you can use them on any device. Your AI key stays in this browser only. PDFs download to your device.</p><div><button type="button" class="del" id="suDelAcct">Delete my account and all my data</button></div></fieldset>`:""}
   <fieldset class="su"><legend>About you</legend><div class="sugrid">${fieldsP.map(([k,ph])=>`<div><label>${esc(ph)}</label>${inp("person."+k,(p.person||{})[k],ph)}</div>`).join("")}</div></fieldset>
@@ -2231,7 +2248,7 @@ function wireSetup(){
   B.querySelectorAll('select[data-k$=".kind"]').forEach(s=>s.onchange=re);
   $("suAddEdu").onclick=()=>{ readSetup(); SD.education.push({degree:"",institute:"",score:"",dates:""}); renderSetup(); };
   $("suAddSec").onclick=()=>{ readSetup(); SD.sections.push({title:"NEW SECTION",kind:"bullets",entries:[{org:"",role:"",dates:"",link:"",facts:""}]}); renderSetup(); };
-  $("suProv").onchange=()=>{ const v=$("suProv").value; $("suModel").value=AI_PROV[v].model; $("suBaseRow").hidden=v!=="compat"; $("suKeyLink").href=AI_PROV[v].keyUrl||"#"; };
+  $("suProv").onchange=()=>{ const v=$("suProv").value; $("suModel").value=AI_PROV[v].model; $("suBaseRow").hidden=v!=="compat"; $("suKeyLink").href=AI_PROV[v].keyUrl||"#"; $("suProvHint").textContent=AI_PROV[v].hint||""; $("suProvHint").hidden=!AI_PROV[v].hint; };
   $("suTest").onclick=async()=>{ const st=$("suAiSt"), btn=$("suTest"); let iv=0;
     try{
       const c=readAi(); lsSet(AIKey(),c);
